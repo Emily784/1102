@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>淡江校園生態與生活植物智慧圖鑑｜實拍探索版</title>
+  <title>淡江校園生態與生活植物智慧圖鑑｜實拍探索與後台數據版</title>
   <!-- 載入 Google Fonts (Noto Sans TC & Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,26 +69,36 @@
 </head>
 <body class="min-h-screen flex justify-center items-start font-sans antialiased">
 
-  <!-- 主應用程式外殼：手機滿版 (w-full)，平板/電腦螢幕自動展開為寬版大畫面 (md:max-w-3xl lg:max-w-5xl)，並可隨時切換手機模擬尺寸 -->
+  <!-- 主應用程式外殼：手機滿版 (w-full)，平板/電腦螢幕自動展開為寬版大畫面 (md:max-w-3xl lg:max-w-5xl) -->
   <div id="app-shell" class="w-full md:max-w-3xl lg:max-w-5xl min-h-screen bg-cream shadow-2xl relative flex flex-col overflow-x-hidden transition-all duration-300">
 
     <!-- 頂部狀態／品牌微導覽列 -->
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#E5E0D8] px-4 md:px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchPage('home')">
-        <div class="w-9 h-9 rounded-xl bg-morandi text-white flex items-center justify-center shadow-sm">
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#E5E0D8] px-4 md:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchPage('home')">
+        <div class="w-9 h-9 rounded-xl bg-morandi text-white flex items-center justify-center shadow-sm shrink-0">
           <i class="fa-solid fa-leaf text-sm"></i>
         </div>
-        <div>
-          <h1 class="text-sm md:text-base font-bold tracking-tight text-ink leading-tight">淡江植物智慧圖鑑</h1>
-          <p class="text-[11px] text-muted">TKU Campus Eco-Field Guide</p>
+        <div class="min-w-0">
+          <h1 class="text-sm md:text-base font-bold tracking-tight text-ink leading-tight truncate">淡江植物智慧圖鑑</h1>
+          <p class="text-[11px] text-muted truncate">TKU Campus Eco-Field Guide</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+
+      <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
+        <!-- 前後台切換按鈕 -->
+        <button id="admin-toggle-btn" onclick="toggleAdminView()" title="切換後台資料管理畫面" class="flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-ink hover:border-morandi hover:text-morandi-dark shadow-2xs active:scale-95 transition">
+          <i id="admin-toggle-icon" class="fa-solid fa-database text-[11px] text-morandi"></i>
+          <span id="admin-toggle-label">後台數據</span>
+        </button>
+
+        <!-- 電腦寬版 / 手機窄版切換按鈕 -->
         <button id="viewport-toggle-btn" onclick="toggleViewportMode()" title="切換電腦寬版 / 手機窄版檢視" class="hidden md:flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-3 py-1.5 rounded-full text-xs font-medium text-muted hover:text-morandi-dark shadow-2xs active:scale-95 transition">
           <i id="viewport-toggle-icon" class="fa-solid fa-desktop text-[11px] text-morandi"></i>
           <span id="viewport-toggle-label">電腦寬版</span>
         </button>
-        <div id="header-progress-pill" onclick="switchPage('dex')" class="cursor-pointer bg-white border border-[#E5E0D8] px-3 py-1.5 rounded-full text-xs font-bold text-morandi-dark flex items-center gap-1.5 shadow-2xs active:scale-95 transition">
+
+        <!-- 收集進度膠囊 -->
+        <div id="header-progress-pill" onclick="switchPage('dex')" class="cursor-pointer bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-morandi-dark flex items-center gap-1.5 shadow-2xs active:scale-95 transition">
           <i class="fa-solid fa-camera text-[11px] text-morandi"></i>
           <span id="header-count">0 / 9</span>
         </div>
@@ -100,7 +110,7 @@
       <!-- 由 JavaScript 動態渲染 -->
     </main>
 
-    <!-- 底部固定導覽列 -->
+    <!-- 底部固定導覽列（前台探索模式顯示） -->
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full md:max-w-3xl lg:max-w-5xl z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E0D8] px-2 md:px-6 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] transition-all duration-300">
       <div class="grid grid-cols-5 items-center text-center">
         <button onclick="switchPage('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-morandi transition">
@@ -165,7 +175,7 @@
       <p class="text-xs text-white/70 mt-1">結合淡江校園生態資料庫分析中</p>
     </div>
 
-    <!-- 內建即時相機拍攝視窗 (解決部分手機瀏覽器只開相簿的問題) -->
+    <!-- 內建即時相機拍攝視窗 -->
     <div id="live-camera-modal" class="fixed inset-0 z-50 bg-black hidden flex-col justify-between">
       <div class="p-4 flex items-center justify-between text-white bg-gradient-to-b from-black/80 to-transparent z-10">
         <button type="button" onclick="closeLiveCamera()" class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold flex items-center gap-1.5">
@@ -179,7 +189,6 @@
 
       <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
         <video id="live-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
-        <!-- 取景輔助框 -->
         <div class="pointer-events-none absolute inset-8 border-2 border-white/40 rounded-3xl flex items-end justify-center pb-4">
           <span class="bg-black/55 text-white/90 text-[11px] px-3 py-1 rounded-full backdrop-blur-xs">
             請將植物葉片或花朵對準畫面中央
@@ -235,13 +244,12 @@
     <!-- 專屬探索成果卡彈窗 -->
     <div id="share-card-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
       <div class="w-full max-w-sm my-auto space-y-3">
-        <!-- 直式探索成果卡主體 -->
         <div id="export-card-content" class="bg-cream rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
           <div class="bg-gradient-to-br from-morandi to-morandi-dark p-5 text-white relative overflow-hidden">
             <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
             <div class="flex items-center justify-between text-[11px] text-white/85 mb-1">
               <span><i class="fa-solid fa-leaf mr-1"></i>淡江大學校園生態探索認證</span>
-              <span id="card-date">2026/11/30</span>
+              <span id="card-date">2026/12/13</span>
             </div>
             <h2 class="text-lg font-bold tracking-tight">淡江植物智慧探索成果卡</h2>
             <div class="mt-2 inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold">
@@ -251,7 +259,6 @@
           </div>
 
           <div class="p-4 space-y-4">
-            <!-- 數據摘要列 -->
             <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-3 text-center shadow-2xs border border-[#EAE5DC]">
               <div>
                 <div id="card-stat-plants" class="text-base font-bold text-morandi-dark">0 / 9</div>
@@ -267,18 +274,14 @@
               </div>
             </div>
 
-            <!-- 實拍植物照片網格 -->
             <div>
               <div class="text-xs font-bold text-ink mb-2 flex items-center justify-between">
                 <span><i class="fa-solid fa-images text-morandi mr-1.5"></i>我的校園實拍足跡</span>
                 <span class="text-[10px] text-muted font-normal">每張皆為實地拍攝紀錄</span>
               </div>
-              <div id="card-photo-grid" class="grid grid-cols-3 gap-1.5">
-                <!-- 由 JS 動態生成實拍縮圖 -->
-              </div>
+              <div id="card-photo-grid" class="grid grid-cols-3 gap-1.5"></div>
             </div>
 
-            <!-- 精選觀察筆記 -->
             <div class="bg-white rounded-2xl p-3 border border-[#EAE5DC]">
               <div class="text-[11px] font-bold text-morandi-dark mb-1">
                 <i class="fa-solid fa-quote-left mr-1"></i>精選實地微觀察筆記
@@ -288,12 +291,9 @@
               </p>
             </div>
 
-            <!-- 已解鎖徽章列 -->
             <div>
               <div class="text-[11px] font-bold text-ink mb-1.5">已獲得能力認證徽章</div>
-              <div id="card-badges-list" class="flex flex-wrap gap-1.5">
-                <!-- 由 JS 動態生成 -->
-              </div>
+              <div id="card-badges-list" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
 
@@ -302,7 +302,6 @@
           </div>
         </div>
 
-        <!-- 關閉與提示按鈕 -->
         <div class="flex gap-2">
           <button type="button" onclick="closeShareCardModal()" class="flex-1 py-3 rounded-2xl bg-white text-ink font-bold text-xs shadow-lg">
             關閉預覽
@@ -319,7 +318,7 @@
   <!-- 核心應用程式資料與邏輯 -->
   <script>
     /**
-     * 1. 內建高清晰度向量生態參考圖 (SVG Data URL，免外部圖床且離線秒開)
+     * 1. 內建高清晰度向量生態參考圖 (SVG Data URL)
      */
     function createSvgDataUrl(svgBody) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">${svgBody}</svg>`;
@@ -546,7 +545,7 @@
         campusSpots: '克難坡兩側濃密樹蔭下、校園建築物後方陰濕坡地與覺軒花園水池周邊。',
         seasonalNote: '全年常綠生長，春夏雨季葉片特別碩大茂盛，偶爾抽出佛焰苞花序與鮮紅漿果（同樣有毒不可食）。',
         microclimateAdapt: '克難坡林下陽光被高大喬木遮蔽，姑婆芋演化出寬大如傘的葉片面積，最大化捕捉林隙中的微弱散射光，並適應高濕度環境。',
-        safetyWarning: '全株汁液含有「草酸鈣針晶」與生物鹼，具強烈刺激性！誤食會導致口腔、咽喉劇痛、紅腫麻木甚至呼吸困難；皮膚接觸汁液也會引發紅腫發癢。若不慎誤觸，請立即用大量清水沖洗並盡速就醫，切勿催吐。',
+        safetyWarning: '全株汁液含有「草酸鈣針晶」與生物鹼，具強烈刺激性！誤食會導致口腔、咽喉劇痛、紅腫麻木甚至呼吸困難；皮膚接觸汁液也會引發紅腫發癢。若不慎誤觸，請立即用大量流動清水沖洗並盡速就醫，切勿催吐。',
         lookalikeTip: '【野外求生必學：姑婆芋 vs. 可食用芋頭】1. 滴水測試：水滴在姑婆芋葉面會「散開成一片水膜」；水滴在芋頭葉面會「凝結成滾動的水珠」。2. 葉柄位置：姑婆芋葉柄連在「葉緣凹口」；芋頭葉柄連在「葉背中央（盾狀著生）」。',
         lifeApplications: [
           '野外健行防中毒必備技能：台灣每年皆有民眾誤將姑婆芋當成芋頭烹煮或包食物而中毒，學會水滴測試能保護自己與親友。',
@@ -726,7 +725,7 @@
     ];
 
     /**
-     * 3. 18 題生活情境決策問答題庫（每種植物 2 題高度貼近大學生日常的情境題）
+     * 3. 18 題生活情境決策問答題庫
      */
     const quizData = [
       {
@@ -948,7 +947,7 @@
     ];
 
     /**
-     * 4. 集滿全 9 種植物後的「終極生活綜合總測驗」（5 題跨植物實戰決策）
+     * 4. 集滿全 9 種植物後的「終極生活綜合總測驗」
      */
     const finalExamQuestions = [
       {
@@ -1142,6 +1141,7 @@
 
     // 全域互動狀態變數
     let currentPage = 'home';
+    let lastFrontendPage = 'home';
     let currentDexFilter = '全部';
     let selectedDetailPlantId = 'azalea';
     let selectedDetailTab = 'microclimate';
@@ -1242,6 +1242,47 @@
       if (el) el.textContent = `${count} / ${plantsData.length}`;
     }
 
+    function toggleAdminView() {
+      if (currentPage === 'admin') {
+        switchPage(lastFrontendPage || 'home');
+      } else {
+        lastFrontendPage = currentPage;
+        switchPage('admin');
+      }
+    }
+
+    function updateAdminHeaderUI(isAdmin) {
+      const btn = document.getElementById('admin-toggle-btn');
+      const label = document.getElementById('admin-toggle-label');
+      const icon = document.getElementById('admin-toggle-icon');
+      const bottomNav = document.getElementById('bottom-nav');
+      const main = document.getElementById('main-content');
+
+      if (!btn || !label || !icon) return;
+
+      if (isAdmin) {
+        btn.classList.remove('bg-white', 'text-ink', 'border-[#E5E0D8]');
+        btn.classList.add('bg-ink', 'text-white', 'border-ink');
+        icon.className = 'fa-solid fa-mobile-screen-button text-[11px] text-emerald-400';
+        label.textContent = '返回前台';
+        if (bottomNav) bottomNav.classList.add('hidden');
+        if (main) {
+          main.classList.remove('pb-24');
+          main.classList.add('pb-10');
+        }
+      } else {
+        btn.classList.remove('bg-ink', 'text-white', 'border-ink');
+        btn.classList.add('bg-white', 'text-ink', 'border-[#E5E0D8]');
+        icon.className = 'fa-solid fa-database text-[11px] text-morandi';
+        label.textContent = '後台數據';
+        if (bottomNav) bottomNav.classList.remove('hidden');
+        if (main) {
+          main.classList.remove('pb-10');
+          main.classList.add('pb-24');
+        }
+      }
+    }
+
     function openConfirmModal(options = {}) {
       const modal = document.getElementById('confirm-modal');
       const titleEl = document.getElementById('confirm-title');
@@ -1280,7 +1321,11 @@
       pendingPhotoBase64 = '';
       updateHeaderProgress();
       showToast('已重置所有實拍進度與測驗紀錄', 'fa-rotate-left', 'text-sky-400');
-      switchPage('home');
+      if (currentPage === 'admin') {
+        renderAdminPage(document.getElementById('main-content'));
+      } else {
+        switchPage('home');
+      }
     }
 
     /**
@@ -1299,20 +1344,17 @@
       });
     }
 
-    function executeRecollectSinglePlant(plantId) {
+    function executeRecollectSinglePlant(plantId, redirectToCamera = true) {
       const plant = plantsData.find(p => p.id === plantId);
       if (!plant) return;
 
-      // 1. 刪除該植物實拍與筆記紀錄
       delete appState.collected[plantId];
 
-      // 2. 清除該植物對應的問答作答紀錄
       const plantQs = quizData.filter(q => q.plantId === plantId);
       plantQs.forEach(q => {
         delete appState.quizAnswers[q.id];
       });
 
-      // 3. 重新計算總答對題數
       let recalculatedScore = 0;
       quizData.forEach(q => {
         if (appState.quizAnswers[q.id] === q.correctIndex) {
@@ -1321,28 +1363,38 @@
       });
       appState.quizScore = recalculatedScore;
 
-      // 4. 若不足 9 種植物，重設終極總測驗狀態並重新校準徽章
       if (Object.keys(appState.collected).length < plantsData.length) {
         appState.finalExamCompleted = false;
       }
       evaluateBadges(false);
       saveState();
 
-      // 5. 預選該植物特徵並跳轉至相機辨識頁方便重新拍攝
-      pendingPhotoBase64 = '';
-      pendingZone = plant.zone;
-      pendingType = plant.type;
-      pendingFeature = plant.featureKey;
-      pendingQuickZoneFilter = '全部';
-      pendingSelectedPlantId = plant.id;
-      showingReferenceToggle = false;
+      if (redirectToCamera) {
+        pendingPhotoBase64 = '';
+        pendingZone = plant.zone;
+        pendingType = plant.type;
+        pendingFeature = plant.featureKey;
+        pendingQuickZoneFilter = '全部';
+        pendingSelectedPlantId = plant.id;
+        showingReferenceToggle = false;
 
-      showToast(`已清除「${plant.name}」紀錄，請重新實拍收集！`, 'fa-camera-rotate', 'text-sky-400');
-      switchPage('camera', { presetPlantId: plant.id });
+        showToast(`已清除「${plant.name}」紀錄，請重新實拍收集！`, 'fa-camera-rotate', 'text-sky-400');
+        switchPage('camera', { presetPlantId: plant.id });
+      } else {
+        showToast(`已從後台移除「${plant.name}」資料紀錄`, 'fa-trash-can', 'text-amber-400');
+        if (currentPage === 'admin') {
+          renderAdminPage(document.getElementById('main-content'));
+        }
+      }
     }
 
     function switchPage(pageName, params = {}) {
       currentPage = pageName;
+      if (pageName !== 'admin') {
+        lastFrontendPage = pageName;
+      }
+
+      updateAdminHeaderUI(pageName === 'admin');
 
       // 更新底部導覽列樣式
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1374,6 +1426,7 @@
       else if (pageName === 'detail') renderDetailPage(main);
       else if (pageName === 'quiz') renderQuizPage(main);
       else if (pageName === 'badges') renderBadgesPage(main);
+      else if (pageName === 'admin') renderAdminPage(main);
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1464,7 +1517,7 @@
             </button>
           </div>
 
-          <!-- 三大微氣候區域探索卡片（電腦版三欄並排） -->
+          <!-- 三大微氣候區域探索卡片 -->
           <section class="space-y-3 pt-1">
             <div class="flex items-center justify-between px-0.5">
               <h3 class="text-sm md:text-base font-bold text-ink">三大校園微氣候探索區</h3>
@@ -1497,69 +1550,13 @@
             </div>
           </section>
 
-          <!-- 總收集進度卡片 -->
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC]">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-ink flex items-center gap-1.5">
-                <i class="fa-solid fa-seedling text-morandi"></i>我的實拍植物收集進度
-              </span>
-              <span class="text-sm font-bold text-morandi-dark">${collectedCount} / ${totalCount} <span class="text-xs font-normal text-muted">種植物</span></span>
-            </div>
-            <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
-              <div class="h-full bg-morandi rounded-full transition-all duration-500" style="width: ${percent}%"></div>
-            </div>
-            <div class="mt-2.5 flex items-center justify-between text-[11px] text-muted">
-              <span>${collectedCount === 0 ? '尚未拍攝任何植物，快開啟相機出發吧！' : collectedCount === 9 ? '🎉 恭喜集滿全部 9 種淡江代表植物！' : `已完成 ${percent}%，實拍照片將成為專屬封面`}</span>
-              ${collectedCount > 0 ? `<button onclick="switchPage('badges'); openShareCardModal();" class="text-morandi-dark font-bold underline shrink-0 ml-2">生成成果卡</button>` : ''}
-            </div>
-            ${collectedCount === 9 ? `
-              <button onclick="openFinalExamModal()" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-                <i class="fa-solid fa-crown"></i>
-                <span>${appState.finalExamCompleted ? '再次挑戰：全圖鑑終極生活總測驗' : '解鎖挑戰：開啟全圖鑑終極生活總測驗！'}</span>
-              </button>
-            ` : ''}
-          </section>
-
-          <!-- 主行動按鈕 (CTA) -->
-          <button onclick="switchPage('camera')" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg shadow-morandi/25 flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
-            <i class="fa-solid fa-camera text-base"></i>
-            <span>開啟相機實拍植物</span>
-          </button>
-
-          <!-- 三大微氣候區域探索卡片 -->
-          <section class="space-y-2.5 pt-1">
-            <div class="flex items-center justify-between px-0.5">
-              <h3 class="text-sm font-bold text-ink">三大校園微氣候探索區</h3>
-              <span class="text-[11px] text-muted">點擊篩選區域圖鑑</span>
-            </div>
-
-            ${zones.map(z => {
-              const zonePlants = plantsData.filter(p => p.zone === z.name);
-              const zoneCollected = zonePlants.filter(p => Boolean(appState.collected[p.id])).length;
-              return `
-                <div onclick="switchPage('dex', { dexFilter: '${z.name}' })" class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] active:scale-[0.99] transition cursor-pointer flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-xl ${z.badgeBg} flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid ${z.icon} text-base"></i>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between gap-2">
-                      <h4 class="text-sm font-bold text-ink truncate">${z.name}</h4>
-                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cream text-morandi-dark shrink-0">
-                        ${zoneCollected}/${zonePlants.length} 已拍
-                      </span>
-                    </div>
-                    <div class="text-[11px] font-medium text-morandi-dark mt-0.5">${z.subtitle}</div>
-                    <p class="text-xs text-muted mt-1 leading-relaxed">${z.desc}</p>
-                  </div>
-                  <i class="fa-solid fa-chevron-right text-xs text-muted/60 self-center"></i>
-                </div>
-              `;
-            }).join('')}
-          </section>
-
-          <!-- 底部 Demo 重置按鈕 -->
-          <div class="pt-4 pb-2 text-center">
-            <button onclick="openConfirmModal()" class="text-[11px] text-muted/70 hover:text-rose-600 underline transition py-1 px-3">
+          <!-- 底部 Demo 重置與後台入口按鈕 -->
+          <div class="pt-4 pb-2 flex items-center justify-center gap-4 text-[11px]">
+            <button onclick="switchPage('admin')" class="text-morandi-dark hover:underline font-medium py-1 px-2">
+              <i class="fa-solid fa-database mr-1"></i>開啟後台資料管理畫面
+            </button>
+            <span class="text-muted/40">|</span>
+            <button onclick="openConfirmModal()" class="text-muted/70 hover:text-rose-600 underline transition py-1 px-2">
               重置所有測試進度
             </button>
           </div>
@@ -1641,11 +1638,10 @@
                   <input id="album-file-input" type="file" accept="image/*" onchange="handlePhotoSelected(event)" class="hidden" />
                 </label>
               </div>
-              <!-- 隱藏的原生系統相機備援輸入（僅當 WebRTC 無法啟動時呼叫） -->
               <input id="native-camera-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" class="hidden" />
             </section>
 
-            <!-- 步驟 2：看圖一鍵點選配對植物（免填複雜篩選題） -->
+            <!-- 步驟 2：看圖一鍵點選配對植物 -->
             <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-ink flex items-center gap-1.5">
@@ -1655,7 +1651,7 @@
                 <span class="text-[11px] font-bold text-morandi-dark">已選：${selectedPlantObj.name}</span>
               </div>
 
-              <!-- 選填：位置快速篩選膠囊 -->
+              <!-- 位置快速篩選膠囊 -->
               <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${quickZones.map(z => `
                   <button type="button" onclick="pendingQuickZoneFilter = '${z}'; renderCameraPage(document.getElementById('main-content'))" class="px-3 py-1 rounded-full text-[11px] whitespace-nowrap transition ${pendingQuickZoneFilter === z ? 'bg-morandi-light text-morandi-dark font-bold border border-morandi/40' : 'bg-cream text-muted'}">
@@ -1664,7 +1660,7 @@
                 `).join('')}
               </div>
 
-              <!-- 視覺圖卡網格：看圖直接點選 -->
+              <!-- 視覺圖卡網格 -->
               <div class="grid grid-cols-3 gap-2">
                 ${candidatePlants.map(item => {
                   const isSelected = pendingSelectedPlantId === item.id;
@@ -1692,7 +1688,6 @@
                 }).join('')}
               </div>
 
-              <!-- 所選植物的一句話現場確認提示 -->
               <div class="bg-cream rounded-xl p-2.5 text-[11px] text-ink flex items-start gap-2">
                 <i class="fa-solid fa-eye text-morandi mt-0.5 shrink-0"></i>
                 <span><strong>快速確認：</strong>${selectedPlantObj.featureLabel}</span>
@@ -1700,7 +1695,6 @@
             </section>
           </div>
 
-          <!-- 生成觀察卡按鈕 -->
           <button type="button" onclick="submitCameraAnalysis()" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
             <i class="fa-solid fa-sparkles"></i>
             <span>確認為「${selectedPlantObj.name}」並建立觀察卡</span>
@@ -1724,7 +1718,7 @@
     }
 
     /**
-     * 內建 WebRTC 即時相機控制 (直接呼叫手機後置鏡頭拍照)
+     * 內建 WebRTC 即時相機控制
      */
     let liveCameraStream = null;
     let currentFacingMode = 'environment';
@@ -1812,7 +1806,6 @@
       matchedPlantForRecord = matched;
       selectedRecordTags = [...(matched.suggestedTags || [])];
 
-      // 顯示 0.8 秒分析動畫
       const overlay = document.getElementById('analyzing-overlay');
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
@@ -1838,14 +1831,12 @@
             <i class="fa-solid fa-arrow-left"></i>重新拍攝或調整特徵
           </button>
 
-          <!-- 實拍照大圖 ＋ 角落系統標準參考圖比對 -->
           <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EAE5DC]">
             <div class="relative h-60 bg-ink">
               <img src="${pendingPhotoBase64}" alt="你的實拍照片" class="w-full h-full object-cover" />
               <div class="absolute top-3 left-3 bg-morandi/95 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
                 <i class="fa-solid fa-camera mr-1"></i>你的實地拍攝封面
               </div>
-              <!-- 角落小縮圖：系統標準參考圖 -->
               <div class="absolute bottom-3 right-3 w-24 rounded-xl overflow-hidden border-2 border-white shadow-lg bg-white">
                 <img src="${plant.referenceImg}" alt="標準參考圖" class="w-full h-14 object-cover" />
                 <div class="bg-ink/85 text-white text-[9px] text-center py-0.5 font-medium">標準參考圖</div>
@@ -1866,7 +1857,6 @@
             </div>
           </section>
 
-          <!-- 實地微觀察任務 -->
           <section class="bg-softpink-light border border-softpink rounded-2xl p-4">
             <div class="flex items-center gap-2 text-softpink-dark font-bold text-xs mb-1.5">
               <i class="fa-solid fa-magnifying-glass"></i>
@@ -1877,7 +1867,6 @@
             </p>
           </section>
 
-          <!-- 快速生活標籤 + 觀察筆記輸入框 -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3.5">
             <div>
               <label class="block text-xs font-bold text-ink mb-2">勾選你的生活應用標籤（可多選）：</label>
@@ -1901,7 +1890,6 @@
             </div>
           </section>
 
-          <!-- 儲存並建立專屬圖鑑按鈕 -->
           <button type="button" onclick="saveObservationRecord()" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
             <i class="fa-solid fa-bookmark"></i>
             <span>儲存並建立我的專屬圖鑑</span>
@@ -1947,7 +1935,6 @@
       selectedDetailPlantId = plant.id;
 
       showToast(`已將「${plant.name}」實拍封面收入圖鑑！`);
-      // 記錄完成後立即跳出該植物的專屬生活情境連環問答
       openPostRecordQuizModal(plant.id);
     }
 
@@ -1968,7 +1955,6 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
 
-      // 檢查是否剛好集滿全部 9 種植物，若集滿且尚未完成終極總測驗，自動啟動終極總測驗
       const collectedCount = Object.keys(appState.collected).length;
       if (collectedCount >= plantsData.length && !appState.finalExamCompleted) {
         setTimeout(() => {
@@ -1997,7 +1983,6 @@
       const optionOrder = getShuffledOptionOrder(`prq_${q.id}`, q.options.length);
 
       body.innerHTML = `
-        <!-- 剛拍下的實拍照連動題圖 -->
         <div class="relative h-36 rounded-2xl overflow-hidden bg-ink border border-[#EAE5DC]">
           <img src="${record ? record.photo : plant.referenceImg}" alt="${plant.name}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
@@ -2104,7 +2089,6 @@
       const isCorrect = isAnswered && (userChoice === q.correctIndex);
       const optionOrder = getShuffledOptionOrder(`fe_${q.id}`, q.options.length);
 
-      // 取得相關植物的實拍照作為題圖
       const relatedRecord = q.relatedPlantIds
         .map(id => appState.collected[id])
         .find(Boolean);
@@ -2205,7 +2189,6 @@
             <p class="text-xs text-muted">實地拍攝後，你的照片將直接成為專屬圖鑑封面</p>
           </div>
 
-          <!-- 區域篩選膠囊列 -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
             ${filters.map(f => `
               <button onclick="currentDexFilter = '${f}'; renderDexPage(document.getElementById('main-content'))" class="px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition ${currentDexFilter === f ? 'bg-morandi text-white font-bold shadow-2xs' : 'bg-white text-muted border border-[#E5E0D8]'}">
@@ -2214,7 +2197,6 @@
             `).join('')}
           </div>
 
-          <!-- 植物卡片列表（手機單欄、平板雙欄、電腦三欄網格） -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             ${filteredPlants.map(plant => {
               const record = appState.collected[plant.id];
@@ -2226,11 +2208,9 @@
                     <div class="relative h-44 bg-ink">
                       <img src="${record.photo}" alt="${plant.name}實拍封面" class="w-full h-full object-cover" />
                       <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                      <!-- 右上角安全/有毒小標 -->
                       <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${plant.isToxic ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">
                         ${plant.isToxic ? '⚠️ 具毒性' : '✅ 無毒'}
                       </span>
-                      <!-- 右下角押上拍攝日期與地點標籤 -->
                       <div class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-xs text-white text-[10px] px-2.5 py-1 rounded-lg">
                         <i class="fa-solid fa-camera mr-1 text-morandi-light"></i>${record.date} · ${record.zone}
                       </div>
@@ -2277,7 +2257,7 @@
     }
 
     /**
-     * 14. 頁面 4-B：植物詳細頁（3 分頁籤：外觀與微氣候 / 安全與生活應用 / 宿舍植栽指南 ＋ 重新收集功能）
+     * 14. 頁面 4-B：植物詳細頁
      */
     function renderDetailPage(container) {
       const plant = plantsData.find(p => p.id === selectedDetailPlantId) || plantsData[0];
@@ -2294,7 +2274,6 @@
 
       container.innerHTML = `
         <div class="p-4 space-y-4 page-enter">
-          <!-- 頂部返回列 -->
           <div class="flex items-center justify-between">
             <button onclick="showingReferenceToggle = false; switchPage('dex')" class="text-xs text-morandi-dark font-bold flex items-center gap-1.5">
               <i class="fa-solid fa-arrow-left"></i>返回圖鑑庫
@@ -2302,7 +2281,6 @@
             <span class="text-[11px] text-muted">${plant.zone}</span>
           </div>
 
-          <!-- 頂部照片區 ＋ 切換對照圖／重新拍攝／重新收集按鈕 -->
           <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EAE5DC]">
             <div class="relative h-56 bg-ink">
               <img src="${displayPhoto}" alt="${plant.name}" class="w-full h-full object-cover ${!isCollected ? 'grayscale opacity-80' : ''}" />
@@ -2321,7 +2299,6 @@
               </div>
             </div>
 
-            <!-- 操作按鈕列 -->
             <div class="p-3 bg-cream/60 border-t border-[#EAE5DC] space-y-2">
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="showingReferenceToggle = !showingReferenceToggle; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-3 rounded-xl bg-white border border-[#E5E0D8] text-xs font-semibold text-ink flex items-center justify-center gap-1.5 active:scale-95 transition">
@@ -2342,7 +2319,6 @@
             </div>
           </section>
 
-          <!-- 3 個分頁籤 Tab 切換 -->
           <div class="grid grid-cols-3 bg-white p-1 rounded-2xl border border-[#EAE5DC] shadow-2xs">
             <button onclick="selectedDetailTab = 'microclimate'; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-1 rounded-xl text-xs transition ${selectedDetailTab === 'microclimate' ? 'bg-morandi text-white font-bold shadow-2xs' : 'text-muted font-medium'}">
               外觀與微氣候
@@ -2355,10 +2331,8 @@
             </button>
           </div>
 
-          <!-- Tab 動態內容區（結構化分卡，閱讀清晰整齊） -->
           <section class="space-y-3">
             ${selectedDetailTab === 'microclimate' ? `
-              <!-- 卡片 1：形態外觀與辨識要點 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
                 <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
                   <span class="w-6 h-6 rounded-lg bg-morandi-light flex items-center justify-center">
@@ -2372,7 +2346,6 @@
                 </div>
               </div>
 
-              <!-- 卡片 2：淡江校園出沒地點與四季物候 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5">
                 <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
                   <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -2392,7 +2365,6 @@
                 </div>
               </div>
 
-              <!-- 卡片 3：微氣候適應機制 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
                 <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
                   <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
@@ -2405,7 +2377,6 @@
             ` : ''}
 
             ${selectedDetailTab === 'safety' ? `
-              <!-- 安全與毒性警示框 -->
               <div class="rounded-2xl p-4 border ${plant.isToxic ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200'}">
                 <div class="flex items-center gap-2 text-xs font-bold ${plant.isToxic ? 'text-rose-700' : 'text-emerald-700'} mb-1.5">
                   <i class="fa-solid ${plant.isToxic ? 'fa-triangle-exclamation' : 'fa-shield-heart'} text-sm"></i>
@@ -2416,7 +2387,6 @@
                 </p>
               </div>
 
-              <!-- 野外防誤認分辨秘訣 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
                 <div class="flex items-center gap-2 text-xs font-bold text-amber-700">
                   <span class="w-6 h-6 rounded-lg bg-amber-100 flex items-center justify-center">
@@ -2429,7 +2399,6 @@
                 </p>
               </div>
 
-              <!-- 生活與校園實用價值清單 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5">
                 <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
                   <span class="w-6 h-6 rounded-lg bg-morandi-light flex items-center justify-center">
@@ -2449,7 +2418,6 @@
             ` : ''}
 
             ${selectedDetailTab === 'dorm' ? `
-              <!-- 宿舍植栽指標總覽卡 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
                 <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
                   <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -2474,7 +2442,6 @@
                 </div>
               </div>
 
-              <!-- 擺放位置與土壤養護指南 -->
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5 text-xs">
                 <div class="bg-cream/80 rounded-xl p-3">
                   <span class="font-bold text-ink block mb-1"><i class="fa-solid fa-compass text-morandi mr-1.5"></i>建議擺放位置：</span>
@@ -2492,7 +2459,6 @@
             ` : ''}
           </section>
 
-          <!-- 頁面最下方顯示使用者的個人筆記與勾選標籤 -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC]">
             <h3 class="text-xs font-bold text-ink mb-2"><i class="fa-solid fa-pen-to-square text-morandi mr-1.5"></i>我的實地觀察筆記與標籤</h3>
             ${isCollected ? `
@@ -2509,7 +2475,7 @@
     }
 
     /**
-     * 15. 頁面 5：生活情境問答頁（連動實拍照的完整題庫練習頁）
+     * 15. 頁面 5：生活情境問答頁
      */
     function renderQuizPage(container) {
       const answeredCount = Object.keys(appState.quizAnswers).length;
@@ -2517,7 +2483,6 @@
 
       container.innerHTML = `
         <div class="p-4 space-y-4 page-enter">
-          <!-- 頂部得分狀態卡 -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] flex items-center justify-between">
             <div>
               <h2 class="text-base font-bold text-ink">生活情境決策問答庫</h2>
@@ -2536,7 +2501,6 @@
             </button>
           ` : ''}
 
-          <!-- 題目列表（電腦版雙欄並排） -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${quizData.map((q, idx) => {
               const relatedPlant = plantsData.find(p => p.id === q.plantId);
@@ -2655,7 +2619,6 @@
 
       container.innerHTML = `
         <div class="p-4 space-y-4 page-enter">
-          <!-- 頂部認證總覽 -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] flex items-center justify-between">
             <div>
               <h2 class="text-base font-bold text-ink">我的能力認證徽章</h2>
@@ -2666,7 +2629,6 @@
             </div>
           </section>
 
-          <!-- 6 個徽章網格（手機雙欄、電腦三欄） -->
           <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5">
             ${badgesData.map(badge => {
               const unlocked = appState.unlockedBadges.includes(badge.id);
@@ -2685,7 +2647,6 @@
             }).join('')}
           </div>
 
-          <!-- 生成專屬探索成果卡 CTA -->
           <section class="pt-2">
             <button onclick="openShareCardModal()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-morandi to-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
               <i class="fa-solid fa-id-card text-base"></i>
@@ -2705,7 +2666,6 @@
       const collectedCount = collectedIds.length;
       const unlockedCount = appState.unlockedBadges.length;
 
-      // 探索稱號判斷
       let rankTitle = '淡江自然見習生';
       if (collectedCount >= 9 && appState.finalExamCompleted) rankTitle = '淡江植物全制霸大師';
       else if (collectedCount >= 9) rankTitle = '淡江校園全圖鑑制霸者';
@@ -2720,7 +2680,6 @@
       document.getElementById('card-stat-quiz').textContent = `${appState.quizScore} / ${quizData.length} 題`;
       document.getElementById('card-stat-badges').textContent = `${unlockedCount} / 6`;
 
-      // 渲染 9 格實拍照片縮圖網格
       const gridEl = document.getElementById('card-photo-grid');
       gridEl.innerHTML = plantsData.map(plant => {
         const rec = appState.collected[plant.id];
@@ -2743,7 +2702,6 @@
         }
       }).join('');
 
-      // 渲染精選觀察筆記
       const noteEl = document.getElementById('card-featured-note');
       if (collectedCount > 0) {
         const latestId = collectedIds[collectedIds.length - 1];
@@ -2754,7 +2712,6 @@
         noteEl.textContent = '尚未拍下任何植物，快到淡江校園實地探索並留下你的第一則筆記吧！';
       }
 
-      // 渲染已解鎖徽章列表
       const badgeListEl = document.getElementById('card-badges-list');
       if (unlockedCount > 0) {
         badgeListEl.innerHTML = appState.unlockedBadges.map(bId => {
@@ -2777,7 +2734,354 @@
     }
 
     /**
-     * 17. 電腦寬版 / 手機窄版視圖切換與應用程式初始化
+     * 17. 頁面 7：後台資料管理與研究分析畫面
+     */
+    let adminZoneFilter = '全部';
+
+    function renderAdminPage(container) {
+      evaluateBadges(false);
+      const collectedIds = Object.keys(appState.collected);
+      const collectedCount = collectedIds.length;
+      const totalPlants = plantsData.length;
+      const collectRate = Math.round((collectedCount / totalPlants) * 100);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const quizAccuracy = answeredCount > 0
+        ? Math.round((appState.quizScore / answeredCount) * 100)
+        : 0;
+
+      // 估算 localStorage 容量佔用 (KB)
+      let storageKb = 0;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || '';
+        storageKb = (new Blob([raw]).size / 1024).toFixed(1);
+      } catch (e) {
+        storageKb = '0.0';
+      }
+
+      const zonesSummary = [
+        { name: '宮燈大道', color: 'bg-amber-500' },
+        { name: '克難坡與覺軒花園', color: 'bg-emerald-600' },
+        { name: '書卷廣場與商管周邊', color: 'bg-sky-600' }
+      ].map(z => {
+        const zPlants = plantsData.filter(p => p.zone === z.name);
+        const zDone = zPlants.filter(p => Boolean(appState.collected[p.id])).length;
+        const zPct = Math.round((zDone / zPlants.length) * 100);
+        return { ...z, total: zPlants.length, done: zDone, pct: zPct };
+      });
+
+      const visiblePlants = adminZoneFilter === '全部'
+        ? plantsData
+        : plantsData.filter(p => p.zone === adminZoneFilter);
+
+      container.innerHTML = `
+        <div class="p-4 md:p-6 space-y-5 page-enter">
+          <!-- 後台頂部橫幅 -->
+          <section class="rounded-2xl bg-ink text-white p-5 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-white/10 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                <i class="fa-solid fa-server"></i>
+                <span>TKU Eco-Field Admin Console · LocalStorage 即時同步</span>
+              </div>
+              <h2 class="text-lg md:text-xl font-bold tracking-tight">後台資料監控與學習成效分析</h2>
+              <p class="text-xs text-white/75 mt-1">即時檢視學生校園實拍紀錄、微氣候分區覆蓋率、生活情境問答正確率與本機資料庫狀態</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" onclick="seedAdminDemoData()" class="px-3.5 py-2 rounded-xl bg-morandi hover:bg-morandi-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>匯入演示資料</span>
+              </button>
+              <button type="button" onclick="exportAdminJson()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-file-export"></i>
+                <span>匯出 JSON</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4 大核心指標 KPI 卡片 -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
+              <div class="flex items-center justify-between text-xs text-muted mb-1">
+                <span>實拍物種收集率</span>
+                <i class="fa-solid fa-camera text-morandi"></i>
+              </div>
+              <div class="text-xl font-bold text-ink">${collectedCount} <span class="text-xs font-normal text-muted">/ ${totalPlants} 種</span></div>
+              <div class="text-[11px] font-semibold text-morandi-dark mt-1">完成度 ${collectRate}%</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
+              <div class="flex items-center justify-between text-xs text-muted mb-1">
+                <span>生活問答答對率</span>
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+              </div>
+              <div class="text-xl font-bold text-ink">${quizAccuracy}%</div>
+              <div class="text-[11px] text-muted mt-1">答對 ${appState.quizScore} 題 / 已作答 ${answeredCount} 題</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
+              <div class="flex items-center justify-between text-xs text-muted mb-1">
+                <span>認證徽章解鎖數</span>
+                <i class="fa-solid fa-award text-amber-500"></i>
+              </div>
+              <div class="text-xl font-bold text-ink">${appState.unlockedBadges.length} <span class="text-xs font-normal text-muted">/ ${badgesData.length} 枚</span></div>
+              <div class="text-[11px] text-muted mt-1">${appState.finalExamCompleted ? '🏆 已完成畢業總測驗' : '畢業總測驗：未完成'}</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
+              <div class="flex items-center justify-between text-xs text-muted mb-1">
+                <span>LocalStorage 容量</span>
+                <i class="fa-solid fa-hard-drive text-sky-600"></i>
+              </div>
+              <div class="text-xl font-bold text-ink">${storageKb} <span class="text-xs font-normal text-muted">KB</span></div>
+              <div class="text-[11px] text-muted mt-1">600px JPEG 0.7 壓縮儲存</div>
+            </div>
+          </section>
+
+          <!-- 三大微氣候分區覆蓋率 & 問答表現雙欄視覺化 -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 左欄：三大微氣候探索進度長條圖 -->
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
+                  <i class="fa-solid fa-chart-bar text-morandi"></i>三大微氣候區實拍覆蓋率
+                </h3>
+                <span class="text-[11px] text-muted">每區 3 種代表植物</span>
+              </div>
+              <div class="space-y-3">
+                ${zonesSummary.map(z => `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-semibold text-ink">${z.name}</span>
+                      <span class="font-bold text-morandi-dark">${z.done} / ${z.total} (${z.pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+                      <div class="h-full ${z.color} rounded-full transition-all duration-500" style="width: ${z.pct}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 右欄：研究實驗控制與快捷操作 -->
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5 mb-1.5">
+                  <i class="fa-solid fa-sliders text-morandi"></i>專題展示與資料庫維護工具
+                </h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  可於專題錄影或系統測試時快速寫入模擬實拍紀錄、下載 JSON 實驗數據，或一鍵清空恢復初始空白狀態。
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="switchPage('camera')" class="py-2.5 px-3 rounded-xl bg-morandi-light text-morandi-dark font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-morandi hover:text-white transition">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>前往前台實拍</span>
+                </button>
+                <button type="button" onclick="openConfirmModal()" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-rose-100 transition">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>清空全部資料</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9 種植物實拍與問答明細資料庫表格 -->
+          <section class="bg-white rounded-2xl border border-[#EAE5DC] shadow-2xs overflow-hidden">
+            <div class="p-4 border-b border-[#EAE5DC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div>
+                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
+                  <i class="fa-solid fa-table-list text-morandi"></i>校園植物實拍與問答明細表（共 9 筆物種）
+                </h3>
+                <p class="text-[11px] text-muted mt-0.5">檢視每種植物的實拍圖檔、觀察筆記、標籤與 2 題情境題作答結果</p>
+              </div>
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                ${['全部', '宮燈大道', '克難坡與覺軒花園', '書卷廣場與商管周邊'].map(z => `
+                  <button type="button" onclick="adminZoneFilter='${z}'; renderAdminPage(document.getElementById('main-content'))" class="px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition ${adminZoneFilter === z ? 'bg-ink text-white font-bold' : 'bg-cream text-muted'}">
+                    ${z === '全部' ? '全部' : z.replace('與覺軒花園', '').replace('與商管周邊', '')}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-cream/80 text-[11px] font-bold text-muted border-b border-[#EAE5DC]">
+                    <th class="py-2.5 px-3.5">植物與區域</th>
+                    <th class="py-2.5 px-3">實拍封面</th>
+                    <th class="py-2.5 px-3">狀態與日期</th>
+                    <th class="py-2.5 px-3">實地筆記與生活標籤</th>
+                    <th class="py-2.5 px-3 text-center">隨堂測驗</th>
+                    <th class="py-2.5 px-3.5 text-right">管理</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EAE5DC] text-xs">
+                  ${visiblePlants.map(plant => {
+                    const rec = appState.collected[plant.id];
+                    const pQs = quizData.filter(q => q.plantId === plant.id);
+                    const pAnswered = pQs.filter(q => typeof appState.quizAnswers[q.id] === 'number').length;
+                    const pCorrect = pQs.filter(q => appState.quizAnswers[q.id] === q.correctIndex).length;
+
+                    return `
+                      <tr class="hover:bg-cream/40 transition">
+                        <td class="py-3 px-3.5 align-top">
+                          <div class="font-bold text-ink">${plant.name}</div>
+                          <div class="text-[10px] text-muted mt-0.5">${plant.zone}</div>
+                          <span class="inline-block mt-1 text-[9px] font-bold px-1.5 py-0.5 rounded ${plant.isToxic ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                            ${plant.isToxic ? '具毒性' : '安全無毒'}
+                          </span>
+                        </td>
+                        <td class="py-3 px-3 align-top">
+                          ${rec ? `
+                            <img src="${rec.photo}" alt="${plant.name}" class="w-14 h-14 rounded-xl object-cover border border-[#E5E0D8] shadow-2xs" />
+                          ` : `
+                            <div class="w-14 h-14 rounded-xl bg-cream border border-dashed border-[#D5CEC2] flex items-center justify-center text-[10px] text-muted">
+                              未拍攝
+                            </div>
+                          `}
+                        </td>
+                        <td class="py-3 px-3 align-top whitespace-nowrap">
+                          ${rec ? `
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                              <i class="fa-solid fa-check"></i>已收集
+                            </span>
+                            <div class="text-[11px] text-muted mt-1">${rec.date}</div>
+                          ` : `
+                            <span class="inline-flex items-center gap-1 text-[10px] font-medium text-muted bg-cream px-2 py-0.5 rounded-full">
+                              待探索
+                            </span>
+                          `}
+                        </td>
+                        <td class="py-3 px-3 align-top max-w-xs">
+                          ${rec ? `
+                            <p class="text-[11px] text-ink leading-relaxed line-clamp-2">${rec.note}</p>
+                            <div class="flex flex-wrap gap-1 mt-1">
+                              ${(rec.tags || []).map(t => `<span class="text-[9px] px-1.5 py-0.5 rounded bg-morandi-light text-morandi-dark font-semibold">${t}</span>`).join('')}
+                            </div>
+                          ` : `
+                            <span class="text-[11px] text-muted/70 italic">尚無筆記紀錄</span>
+                          `}
+                        </td>
+                        <td class="py-3 px-3 align-top text-center whitespace-nowrap">
+                          <span class="text-xs font-bold ${pCorrect === pQs.length ? 'text-emerald-600' : pAnswered > 0 ? 'text-amber-600' : 'text-muted'}">
+                            ${pCorrect} / ${pQs.length}
+                          </span>
+                          <div class="text-[10px] text-muted">已答 ${pAnswered} 題</div>
+                        </td>
+                        <td class="py-3 px-3.5 align-top text-right whitespace-nowrap">
+                          ${rec ? `
+                            <div class="flex flex-col items-end gap-1.5">
+                              <button type="button" onclick="switchPage('detail', { plantId: '${plant.id}' })" class="text-[11px] font-bold text-morandi-dark hover:underline">
+                                檢視前台
+                              </button>
+                              <button type="button" onclick="executeRecollectSinglePlant('${plant.id}', false)" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                                刪除紀錄
+                              </button>
+                            </div>
+                          ` : `
+                            <button type="button" onclick="switchPage('camera', { presetPlantId: '${plant.id}' })" class="text-[11px] font-bold text-morandi hover:underline">
+                              去拍攝
+                            </button>
+                          `}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * 後台專用：一鍵匯入 5 筆模擬實拍資料（方便簡報或測試後台數據分析）
+     */
+    function seedAdminDemoData() {
+      const sampleIds = ['azalea', 'osmanthus', 'alocasia', 'birdnest', 'camphor'];
+      const sampleNotes = {
+        azalea: '宮燈大道旁花台陽光很強，摸了葉背真的有細細的絨毛，提醒同學花蜜有毒不能吸！',
+        osmanthus: '走過牧羊草皮轉角就聞到淡淡桂花香，葉片兩兩相對且邊緣有細鋸齒。',
+        alocasia: '克難坡樹蔭下很大片的姑婆芋，滴水在葉面上真的直接散開成一片水膜，沒有凝結成水珠。',
+        birdnest: '覺軒花園陰涼樹幹旁的山蘇像鳥巢一樣圍成一圈，非常耐陰適合放在宿舍書桌。',
+        camphor: '商管大樓旁撿到樟樹落葉，揉碎有濃濃樟腦清香，葉背離基三出脈很清楚！'
+      };
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+
+      sampleIds.forEach(id => {
+        const plant = plantsData.find(p => p.id === id);
+        if (!plant) return;
+        appState.collected[id] = {
+          photo: plant.referenceImg,
+          date: dateStr,
+          zone: plant.zone,
+          note: sampleNotes[id],
+          tags: [...(plant.suggestedTags || [])]
+        };
+        const pQs = quizData.filter(q => q.plantId === id);
+        pQs.forEach((q, idx) => {
+          appState.quizAnswers[q.id] = idx === 0 ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
+        });
+      });
+
+      let score = 0;
+      quizData.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.correctIndex) score += 1;
+      });
+      appState.quizScore = score;
+
+      evaluateBadges(false);
+      saveState();
+      renderAdminPage(document.getElementById('main-content'));
+      showToast('已匯入 5 筆模擬校園實拍與測驗數據！');
+    }
+
+    /**
+     * 後台專用：匯出 JSON 實驗數據報表
+     */
+    function exportAdminJson() {
+      const exportPayload = {
+        exportedAt: new Date().toISOString(),
+        project: '淡江校園生態與生活植物智慧圖鑑',
+        summary: {
+          collectedPlantsCount: Object.keys(appState.collected).length,
+          totalPlantsCount: plantsData.length,
+          quizScore: appState.quizScore,
+          quizAnsweredCount: Object.keys(appState.quizAnswers).length,
+          unlockedBadges: appState.unlockedBadges,
+          finalExamCompleted: appState.finalExamCompleted
+        },
+        records: Object.entries(appState.collected).map(([plantId, rec]) => {
+          const plant = plantsData.find(p => p.id === plantId);
+          return {
+            plantId,
+            plantName: plant ? plant.name : plantId,
+            zone: rec.zone,
+            date: rec.date,
+            tags: rec.tags,
+            note: rec.note
+          };
+        }),
+        quizAnswers: appState.quizAnswers
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tku-plant-explorer-data-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 JSON 實驗數據報表！');
+    }
+
+    /**
+     * 18. 電腦寬版 / 手機窄版視圖切換與應用程式初始化
      */
     let isMobilePreviewMode = false;
 
