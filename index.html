@@ -3,2861 +3,1410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>淡江校園生態與生活植物智慧圖鑑｜前後台真實資料版</title>
-  <!-- 載入 Google Fonts (Noto Sans TC & Inter) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <!-- 載入 Font Awesome 圖示庫 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- 載入 Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            cream: '#F7F5F0',
-            morandi: {
-              DEFAULT: '#6B8E9B',
-              dark: '#52727E',
-              light: '#EBF1F3',
-            },
-            softpink: {
-              DEFAULT: '#E8C5C5',
-              dark: '#9E5A5A',
-              light: '#F9EFEF',
-            },
-            ink: '#2C3338',
-            muted: '#6E777D',
-          },
-        },
-      },
-    };
-  </script>
+  <title>淡江校園生態與生活植物智慧圖鑑</title>
   <style>
-    body {
-      background-color: #EAE6DF;
-      color: #2C3338;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #efece4;
+      --primary: #4f6f52;
+      --primary-dark: #3a533d;
+      --accent: #b68d40;
+      --text: #2f332d;
+      --muted: #6e736b;
+      --border: #dcd7cc;
+      --success: #3e7c59;
+      --danger: #b85450;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(47, 51, 45, 0.06);
     }
-    .no-scrollbar::-webkit-scrollbar {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 18px;
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 1140px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+    .user-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .user-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .user-select {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .progress-bar-wrap { flex: 1 1 260px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .filter-chip.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .plant-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-visual {
+      position: relative;
+      height: 185px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-visual img.real-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .zone-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(47, 51, 45, 0.82);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-badge.done {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .card-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .card-title-row h3 { font-size: 1.08rem; color: var(--primary-dark); }
+    .sci-name { font-size: 0.75rem; font-style: italic; color: var(--muted); text-align: right; }
+    .card-desc { font-size: 0.85rem; color: var(--text); }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .meta-tag {
+      font-size: 0.74rem;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fbeeed; color: var(--danger); border: 1px solid #ecc8c5; }
+    .btn-full { grid-column: 1 / -1; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 33, 29, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .preview-box {
+      width: 100%;
+      height: 210px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px dashed var(--border);
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+    .quiz-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-q { font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .quiz-opt.correct { background: #e6f3ec; border-color: var(--success); color: var(--success); font-weight: 600; }
+    .quiz-opt.wrong { background: #fbeeed; border-color: var(--danger); color: var(--danger); }
+    .quiz-exp {
+      font-size: 0.83rem;
+      color: var(--primary-dark);
+      background: #eef3ee;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .quiz-exp.show { display: block; }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Badges & Admin */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
     }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .badge-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      opacity: 0.5;
     }
-    .page-enter {
-      animation: fadeSlideUp 0.25s ease-out forwards;
+    .badge-item.unlocked { opacity: 1; border-color: var(--accent); box-shadow: var(--shadow); }
+    .badge-icon { font-size: 2rem; margin-bottom: 6px; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
-    @keyframes scanLine {
-      0%, 100% { top: 10%; }
-      50% { top: 85%; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
     }
-    .scanner-line {
-      animation: scanLine 1.2s ease-in-out infinite;
+    .stat-num { font-size: 1.55rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .admin-panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: var(--surface-soft); font-weight: 600; }
+    .thumb-mini { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill-ok { background: #e6f3ec; color: var(--success); }
+    .pill-wait { background: var(--surface-soft); color: var(--muted); }
+    .bar-mini-wrap {
+      width: 100%;
+      max-width: 130px;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .bar-mini-fill { height: 100%; background: var(--primary); }
   </style>
 </head>
-<body class="min-h-screen flex justify-center items-start font-sans antialiased">
+<body>
 
-  <!-- 主應用程式外殼 -->
-  <div id="app-shell" class="w-full md:max-w-3xl lg:max-w-5xl min-h-screen bg-cream shadow-2xl relative flex flex-col overflow-x-hidden transition-all duration-300">
-
-    <!-- 頂部狀態／品牌微導覽列 -->
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#E5E0D8] px-4 md:px-6 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchPage('home')">
-        <div class="w-9 h-9 rounded-xl bg-morandi text-white flex items-center justify-center shadow-sm shrink-0">
-          <i class="fa-solid fa-leaf text-sm"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm md:text-base font-bold tracking-tight text-ink leading-tight truncate">淡江植物智慧圖鑑</h1>
-          <p class="text-[11px] text-muted truncate">宮燈大道 × 蛋捲廣場生態探索</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
-        <!-- 前後台切換按鈕 -->
-        <button id="admin-toggle-btn" onclick="toggleAdminView()" title="切換前台畫面與後台資料畫面" class="flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-ink hover:border-morandi hover:text-morandi-dark shadow-2xs active:scale-95 transition">
-          <i id="admin-toggle-icon" class="fa-solid fa-database text-[11px] text-morandi"></i>
-          <span id="admin-toggle-label">後台數據</span>
-        </button>
-
-        <!-- 電腦寬版 / 手機窄版切換按鈕 -->
-        <button id="viewport-toggle-btn" onclick="toggleViewportMode()" title="切換電腦寬版 / 手機窄版檢視" class="hidden md:flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-3 py-1.5 rounded-full text-xs font-medium text-muted hover:text-morandi-dark shadow-2xs active:scale-95 transition">
-          <i id="viewport-toggle-icon" class="fa-solid fa-desktop text-[11px] text-morandi"></i>
-          <span id="viewport-toggle-label">電腦寬版</span>
-        </button>
-
-        <!-- 收集進度膠囊 -->
-        <div id="header-progress-pill" onclick="switchPage('dex')" class="cursor-pointer bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-morandi-dark flex items-center gap-1.5 shadow-2xs active:scale-95 transition">
-          <i class="fa-solid fa-camera text-[11px] text-morandi"></i>
-          <span id="header-count">0 / 6</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- 主要動態內容區 -->
-    <main id="main-content" class="flex-1 pb-24">
-      <!-- 由 JavaScript 動態渲染 -->
-    </main>
-
-    <!-- 底部固定導覽列（前台探索模式顯示） -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full md:max-w-3xl lg:max-w-5xl z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E0D8] px-2 md:px-6 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] transition-all duration-300">
-      <div class="grid grid-cols-5 items-center text-center">
-        <button onclick="switchPage('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-morandi transition">
-          <i class="fa-solid fa-compass text-base mb-0.5"></i>
-          <span class="text-[11px] font-medium">首頁</span>
-        </button>
-        <button onclick="switchPage('dex')" data-nav="dex" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted transition">
-          <i class="fa-solid fa-book-open text-base mb-0.5"></i>
-          <span class="text-[11px] font-medium">圖鑑庫</span>
-        </button>
-        <button onclick="switchPage('camera')" data-nav="camera" class="nav-btn flex flex-col items-center justify-center -mt-4">
-          <div id="nav-cam-circle" class="w-12 h-12 rounded-2xl bg-morandi text-white shadow-lg flex items-center justify-center border-4 border-cream transition transform active:scale-95">
-            <i class="fa-solid fa-camera text-lg"></i>
-          </div>
-          <span class="text-[11px] font-semibold text-morandi-dark mt-0.5">相機辨識</span>
-        </button>
-        <button onclick="switchPage('quiz')" data-nav="quiz" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted transition">
-          <i class="fa-solid fa-circle-question text-base mb-0.5"></i>
-          <span class="text-[11px] font-medium">生活問答</span>
-        </button>
-        <button onclick="switchPage('badges')" data-nav="badges" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-muted transition">
-          <i class="fa-solid fa-award text-base mb-0.5"></i>
-          <span class="text-[11px] font-medium">我的徽章</span>
-        </button>
-      </div>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>淡江校園生態與生活植物智慧圖鑑</h1>
+      <p>宮燈大道（4種）× 蛋捲廣場（4種）｜趣味冷知識探索與學習分析系統</p>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchView('guide', this)">🌿 實地圖鑑</button>
+      <button class="nav-btn" onclick="switchView('final', this)">🎓 畢業總測驗</button>
+      <button class="nav-btn" onclick="switchView('badges', this)">🏅 認證徽章</button>
+      <button class="nav-btn" onclick="switchView('admin', this)">📊 全體後台數據</button>
     </nav>
+  </div>
+</header>
 
-    <!-- 全域 Toast 提示訊息框 -->
-    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-[90%] max-w-sm">
-      <div class="bg-ink/95 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 justify-center text-center">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
-        <span id="toast-text">提示訊息</span>
-      </div>
+<main>
+  <!-- ANONYMOUS SESSION BAR (NO NAME INPUT REQUIRED) -->
+  <div class="user-bar">
+    <div class="user-bar-left">
+      <span>👤 當前匿名探索階段：</span>
+      <select class="user-select" id="userSwitcher" onchange="switchUser(this.value)"></select>
+      <button class="btn btn-outline" onclick="createNextGuestSession()">＋ 開啟下一位訪客紀錄</button>
     </div>
-
-    <!-- 自訂確認視窗 -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
-        <div class="flex items-center gap-3">
-          <div id="confirm-icon-box" class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-            <i id="confirm-icon" class="fa-solid fa-rotate-left"></i>
-          </div>
-          <div>
-            <h3 id="confirm-title" class="text-sm font-bold text-ink">清除所有實拍與作答紀錄？</h3>
-            <p id="confirm-desc" class="text-xs text-muted mt-0.5 leading-relaxed">這將清除所有真實拍攝照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。</p>
-          </div>
-        </div>
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-cream text-ink text-xs font-semibold">取消</button>
-          <button type="button" id="confirm-action-btn" onclick="executeConfirmAction()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold shadow-sm">確定清除</button>
-        </div>
-      </div>
+    <div style="font-size:0.8rem; color:var(--muted);">
+      免填個資自動編號建檔，至「全體後台數據」可檢視所有使用者的完整紀錄
     </div>
-
-    <!-- 分析動畫遮罩 (0.8秒) -->
-    <div id="analyzing-overlay" class="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm hidden flex-col items-center justify-center p-6 text-white">
-      <div class="relative w-32 h-32 rounded-2xl border-2 border-morandi overflow-hidden mb-4 bg-white/10 flex items-center justify-center">
-        <i class="fa-solid fa-leaf text-4xl text-morandi-light animate-pulse"></i>
-        <div class="scanner-line absolute left-0 right-0 h-0.5 bg-emerald-400 shadow-[0_0_8px_#34d399]"></div>
-      </div>
-      <p class="text-sm font-bold tracking-wide">正在比對微氣候與葉片特徵...</p>
-      <p class="text-xs text-white/70 mt-1">結合淡江校園生態資料庫分析中</p>
-    </div>
-
-    <!-- 內建即時相機拍攝視窗 -->
-    <div id="live-camera-modal" class="fixed inset-0 z-50 bg-black hidden flex-col justify-between">
-      <div class="p-4 flex items-center justify-between text-white bg-gradient-to-b from-black/80 to-transparent z-10">
-        <button type="button" onclick="closeLiveCamera()" class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold flex items-center gap-1.5">
-          <i class="fa-solid fa-xmark"></i>關閉相機
-        </button>
-        <span class="text-xs font-bold tracking-wide">實地植物取景拍攝</span>
-        <button type="button" onclick="switchCameraFacing()" class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold flex items-center gap-1">
-          <i class="fa-solid fa-camera-rotate"></i>切換鏡頭
-        </button>
-      </div>
-
-      <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-black">
-        <video id="live-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
-        <div class="pointer-events-none absolute inset-8 border-2 border-white/40 rounded-3xl flex items-end justify-center pb-4">
-          <span class="bg-black/55 text-white/90 text-[11px] px-3 py-1 rounded-full backdrop-blur-xs">
-            請將植物葉片或花朵對準畫面中央
-          </span>
-        </div>
-      </div>
-
-      <div class="p-6 bg-gradient-to-t from-black/90 to-transparent flex items-center justify-center gap-6 z-10">
-        <button type="button" onclick="captureLivePhoto()" aria-label="按下快門拍照" class="w-18 h-18 rounded-full bg-white p-1.5 shadow-2xl active:scale-90 transition flex items-center justify-center">
-          <div class="w-14 h-14 rounded-full border-4 border-morandi bg-white flex items-center justify-center text-morandi">
-            <i class="fa-solid fa-camera text-xl"></i>
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- 記錄完花後：專屬植物生活情境連環問答視窗 -->
-    <div id="post-record-quiz-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 overflow-y-auto">
-      <div class="bg-cream rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE5DC] my-auto">
-        <div class="bg-gradient-to-r from-morandi to-morandi-dark px-4 py-3 text-white flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-bolt text-amber-300"></i>
-            <span id="prq-header-title" class="text-xs font-bold tracking-wide">植物紀錄完成！專屬生活情境測驗</span>
-          </div>
-          <button type="button" onclick="closePostRecordQuizModal()" class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-white text-xs">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <div id="post-record-quiz-body" class="p-4 space-y-3 max-h-[82vh] overflow-y-auto">
-          <!-- 動態渲染題目內容 -->
-        </div>
-      </div>
-    </div>
-
-    <!-- 集滿全 6 種植物後：終極生活綜合總測驗視窗 -->
-    <div id="final-exam-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-3 overflow-y-auto">
-      <div class="bg-cream rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE5DC] my-auto">
-        <div class="bg-gradient-to-r from-amber-600 to-rose-600 px-4 py-3 text-white flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-crown text-amber-200"></i>
-            <span class="text-xs font-bold tracking-wide">全圖鑑制霸・終極生活綜合總測驗</span>
-          </div>
-          <button type="button" onclick="closeFinalExamModal()" class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-white text-xs">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <div id="final-exam-body" class="p-4 space-y-3 max-h-[82vh] overflow-y-auto">
-          <!-- 動態渲染總測驗內容 -->
-        </div>
-      </div>
-    </div>
-
-    <!-- 專屬探索成果卡彈窗 -->
-    <div id="share-card-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
-      <div class="w-full max-w-sm my-auto space-y-3">
-        <div id="export-card-content" class="bg-cream rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-          <div class="bg-gradient-to-br from-morandi to-morandi-dark p-5 text-white relative overflow-hidden">
-            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
-            <div class="flex items-center justify-between text-[11px] text-white/85 mb-1">
-              <span><i class="fa-solid fa-leaf mr-1"></i>淡江大學校園生態探索認證</span>
-              <span id="card-date">2026/12/13</span>
-            </div>
-            <h2 class="text-lg font-bold tracking-tight">淡江植物智慧探索成果卡</h2>
-            <div class="mt-2 inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold">
-              <i class="fa-solid fa-crown text-amber-300"></i>
-              <span id="card-rank-title">校園自然見習生</span>
-            </div>
-          </div>
-
-          <div class="p-4 space-y-4">
-            <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-3 text-center shadow-2xs border border-[#EAE5DC]">
-              <div>
-                <div id="card-stat-plants" class="text-base font-bold text-morandi-dark">0 / 6</div>
-                <div class="text-[10px] text-muted">實拍植物數</div>
-              </div>
-              <div class="border-x border-[#EAE5DC]">
-                <div id="card-stat-quiz" class="text-base font-bold text-morandi-dark">0 題</div>
-                <div class="text-[10px] text-muted">生活問答答對</div>
-              </div>
-              <div>
-                <div id="card-stat-badges" class="text-base font-bold text-morandi-dark">0 / 5</div>
-                <div class="text-[10px] text-muted">解鎖認證徽章</div>
-              </div>
-            </div>
-
-            <div>
-              <div class="text-xs font-bold text-ink mb-2 flex items-center justify-between">
-                <span><i class="fa-solid fa-images text-morandi mr-1.5"></i>我的校園實拍足跡</span>
-                <span class="text-[10px] text-muted font-normal">每張皆為實地拍攝紀錄</span>
-              </div>
-              <div id="card-photo-grid" class="grid grid-cols-3 gap-1.5"></div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3 border border-[#EAE5DC]">
-              <div class="text-[11px] font-bold text-morandi-dark mb-1">
-                <i class="fa-solid fa-quote-left mr-1"></i>精選實地微觀察筆記
-              </div>
-              <p id="card-featured-note" class="text-xs text-ink leading-relaxed">
-                尚未填寫觀察筆記，快去宮燈大道或蛋捲廣場拍下第一株植物吧！
-              </p>
-            </div>
-
-            <div>
-              <div class="text-[11px] font-bold text-ink mb-1.5">已獲得能力認證徽章</div>
-              <div id="card-badges-list" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-
-          <div class="bg-[#EFECE6] px-4 py-2.5 text-center text-[10px] text-muted">
-            可直接手機截圖作為課程實地探索作業證明
-          </div>
-        </div>
-
-        <div class="flex gap-2">
-          <button type="button" onclick="closeShareCardModal()" class="flex-1 py-3 rounded-2xl bg-white text-ink font-bold text-xs shadow-lg">
-            關閉預覽
-          </button>
-          <button type="button" onclick="showToast('請直接使用手機或電腦螢幕截圖保存成果卡！')" class="flex-1 py-3 rounded-2xl bg-morandi text-white font-bold text-xs shadow-lg">
-            <i class="fa-solid fa-camera-retro mr-1"></i>截圖保存提示
-          </button>
-        </div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- 核心應用程式資料與邏輯 -->
-  <script>
-    /**
-     * 1. 內建高清晰度向量生態參考圖 (SVG Data URL，僅供辨識對照)
-     */
-    function createSvgDataUrl(svgBody) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">${svgBody}</svg>`;
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
+  <!-- Progress Bar -->
+  <div class="progress-card">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span id="progressTitle">目前探索進度（須完成現場實拍＋冷知識小測驗）</span>
+        <span id="progressText">0 / 8 種</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <button class="btn btn-accent" id="unlockFinalBtn" onclick="switchView('final', document.querySelectorAll('.nav-btn')[1])" disabled>
+      集滿 8 種解鎖畢業總測驗
+    </button>
+  </div>
 
-    const plantReferenceIllustrations = {
-      azalea: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#F9EFEF"/>
-        <circle cx="480" cy="80" r="65" fill="#FDE68A" opacity="0.5"/>
-        <path d="M120 360 Q220 260 300 200 T460 110" stroke="#5C4033" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <ellipse cx="210" cy="250" rx="34" ry="16" transform="rotate(-35 210 250)" fill="#4D7C5B"/>
-        <ellipse cx="270" cy="225" rx="36" ry="17" transform="rotate(25 270 225)" fill="#3B6E4C"/>
-        <ellipse cx="360" cy="175" rx="32" ry="15" transform="rotate(-25 360 175)" fill="#4D7C5B"/>
-        <g transform="translate(320,135)">
-          <circle cx="0" cy="-24" r="22" fill="#EC4899"/>
-          <circle cx="23" cy="-7" r="22" fill="#F472B6"/>
-          <circle cx="14" cy="20" r="22" fill="#EC4899"/>
-          <circle cx="-14" cy="20" r="22" fill="#F472B6"/>
-          <circle cx="-23" cy="-7" r="22" fill="#EC4899"/>
-          <circle cx="0" cy="0" r="8" fill="#9D174D"/>
-          <circle cx="-6" cy="-8" r="2.5" fill="#831843"/>
-          <circle cx="6" cy="-8" r="2.5" fill="#831843"/>
-        </g>
-        <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#831843">杜鵑花｜宮燈大道（全株與花蜜有毒）</text>
-      `),
-      dragon_juniper: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#ECFDF5"/>
-        <rect x="291" y="290" width="18" height="60" rx="5" fill="#78350F"/>
-        <path d="M300 55 C265 110 230 165 215 220 C205 255 210 295 235 305 L365 305 C390 295 395 255 385 220 C370 165 335 110 300 55 Z" fill="#14532D"/>
-        <path d="M300 65 C275 115 245 165 235 215 C228 248 232 282 252 292 L348 292 C368 282 372 248 365 215 C355 165 325 115 300 65 Z" fill="#166534"/>
-        <path d="M265 260 Q300 230 335 200" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
-        <path d="M250 215 Q300 180 345 150" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
-        <path d="M270 155 Q300 130 325 105" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
-        <text x="30" y="372" font-family="sans-serif" font-size="22" font-weight="bold" fill="#064E3B">龍柏｜圓錐尖塔樹型與螺旋緊密鱗葉</text>
-      `),
-      camellia: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#FDF2F8"/>
-        <path d="M150 360 Q260 250 340 160" stroke="#5C4033" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <ellipse cx="220" cy="265" rx="46" ry="25" transform="rotate(-35 220 265)" fill="#14532D"/>
-        <ellipse cx="215" cy="258" rx="28" ry="8" transform="rotate(-35 215 258)" fill="#22C55E" opacity="0.35"/>
-        <ellipse cx="305" cy="220" rx="46" ry="25" transform="rotate(20 305 220)" fill="#166534"/>
-        <g transform="translate(350,145)">
-          <circle cx="0" cy="0" r="42" fill="#E11D48"/>
-          <circle cx="0" cy="0" r="28" fill="#F43F5E"/>
-          <circle cx="0" cy="0" r="14" fill="#FACC15"/>
-        </g>
-        <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#881337">茶花｜油亮革質厚葉與重瓣花朵</text>
-      `),
-      terminalia: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#F0F9FF"/>
-        <rect x="292" y="75" width="16" height="270" rx="6" fill="#78350F"/>
-        <ellipse cx="300" cy="105" rx="95" ry="18" fill="#15803D"/>
-        <ellipse cx="300" cy="160" rx="145" ry="22" fill="#16A34A"/>
-        <ellipse cx="300" cy="220" rx="190" ry="25" fill="#15803D"/>
-        <ellipse cx="300" cy="280" rx="220" ry="26" fill="#166534"/>
-        <text x="30" y="375" font-family="sans-serif" font-size="22" font-weight="bold" fill="#0C4A6E">小葉欖仁｜水平輪生分層抗強風樹型</text>
-      `),
-      ixora: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#FFF1F2"/>
-        <path d="M300 355 L300 210" stroke="#15803D" stroke-width="10" stroke-linecap="round"/>
-        <ellipse cx="235" cy="270" rx="42" ry="20" transform="rotate(-25 235 270)" fill="#166534"/>
-        <ellipse cx="365" cy="270" rx="42" ry="20" transform="rotate(25 365 270)" fill="#166534"/>
-        <g fill="#EF4444">
-          <circle cx="300" cy="140" r="24"/><circle cx="265" cy="165" r="24"/><circle cx="335" cy="165" r="24"/>
-          <circle cx="280" cy="195" r="22"/><circle cx="320" cy="195" r="22"/><circle cx="300" cy="170" r="26" fill="#F97316"/>
-        </g>
-        <text x="30" y="372" font-family="sans-serif" font-size="22" font-weight="bold" fill="#9F1239">仙丹花｜橙紅繡球狀聚繖花團</text>
-      `),
-      camphor: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#ECFDF5"/>
-        <path d="M295 350 L295 275" stroke="#78350F" stroke-width="10" stroke-linecap="round"/>
-        <path d="M295 75 C215 115 205 225 295 280 C385 225 375 115 295 75 Z" fill="#16A34A"/>
-        <path d="M295 275 L295 95" stroke="#DCFCE7" stroke-width="4"/>
-        <path d="M295 235 Q255 190 245 145" stroke="#DCFCE7" stroke-width="3.5" fill="none"/>
-        <path d="M295 235 Q335 190 345 145" stroke="#DCFCE7" stroke-width="3.5" fill="none"/>
-        <text x="370" y="195" font-family="sans-serif" font-size="14" font-weight="bold" fill="#065F46">← 離基三出脈</text>
-        <text x="30" y="375" font-family="sans-serif" font-size="22" font-weight="bold" fill="#064E3B">樟樹｜離基三出脈與天然防蚊香氣</text>
-      `)
+  <!-- VIEW 1: FIELD GUIDE -->
+  <section id="view-guide" class="view-section active">
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="filterZone('ALL', this)">全部區域（8）</button>
+      <button class="filter-chip" onclick="filterZone('宮燈大道', this)">🏮 宮燈大道（4）</button>
+      <button class="filter-chip" onclick="filterZone('蛋捲廣場', this)">📜 蛋捲廣場（4）</button>
+    </div>
+    <div class="plant-grid" id="plantGrid"></div>
+  </section>
+
+  <!-- VIEW 2: FINAL GRADUATION QUIZ -->
+  <section id="view-final" class="view-section">
+    <div class="progress-card" style="display:block;">
+      <h2 style="font-size:1.15rem; color:var(--primary-dark); margin-bottom:6px;">🎓 淡江校園植物冷知識達人｜畢業總測驗（5題）</h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">集滿 8 種實地植物紀錄後即可挑戰，答對 4 題以上就能獲得認證徽章並同步寫入後台！</p>
+      <div id="finalQuizContainer"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: BADGES -->
+  <section id="view-badges" class="view-section">
+    <h2 style="font-size:1.1rem; margin-bottom:14px; color:var(--primary-dark);">🏅 當前訪客學習成就徽章</h2>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </section>
+
+  <!-- VIEW 4: ALL USERS ADMIN BACKEND -->
+  <section id="view-admin" class="view-section">
+    <div class="stat-grid" id="adminGlobalStats"></div>
+
+    <div class="admin-panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 style="font-size:1.05rem; color:var(--primary-dark);">👥 全體使用者使用紀錄總覽（匿名受測者彙整）</h2>
+          <p style="font-size:0.8rem; color:var(--muted);">系統自動以匿名流水號記錄每位使用者的實拍與冷知識作答歷程，無需輸入個人姓名</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-outline" style="margin:0;">
+            📥 匯入其他裝置 CSV 合併
+            <input type="file" accept=".csv" hidden onchange="importCSV(event)" />
+          </label>
+          <button class="btn btn-primary" onclick="exportAllUsersCSV()">📤 匯出全體使用者總報表 (CSV)</button>
+          <button class="btn btn-danger" onclick="resetDatabase()">重設後台資料</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>匿名訪客編號</th>
+              <th>實拍完成進度</th>
+              <th>冷知識測驗總分</th>
+              <th>畢業總測驗</th>
+              <th>最後活動時間</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="allUsersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel-box">
+      <h2 style="font-size:1.02rem; color:var(--primary-dark); margin-bottom:4px;">📈 全體使用者｜各植物冷知識答題表現分析</h2>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">彙整所有使用者的答題正確率，作為教學設計與實驗視覺化圖表依據</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>探索區域</th>
+              <th>植物名稱</th>
+              <th>全體完成人次</th>
+              <th>冷知識測驗平均答對率</th>
+              <th>趣味冷知識重點</th>
+            </tr>
+          </thead>
+          <tbody id="plantAnalyticsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:1.02rem; color:var(--primary-dark);">🔍 單一訪客實拍與筆記明細檢視</h2>
+        <select class="user-select" id="adminDetailUserSelect" onchange="renderSingleUserDetail(this.value)"></select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>探索區域</th>
+              <th>植物名稱</th>
+              <th>實拍縮圖</th>
+              <th>微觀察筆記與環境標籤</th>
+              <th>冷知識測驗</th>
+              <th>採集時間</th>
+            </tr>
+          </thead>
+          <tbody id="adminSingleDetailBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RECORD & QUIZ MODAL -->
+<div class="modal-backdrop" id="plantModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">植物實拍與冷知識小測驗</h3>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+    </div>
+
+    <div class="preview-box" id="modalPreview"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+      <label class="btn btn-primary" style="margin:0;">
+        📷 開啟相機現場實拍
+        <input type="file" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event)" />
+      </label>
+      <label class="btn btn-outline" style="margin:0;">
+        🖼️ 從手機相簿選取實拍照
+        <input type="file" accept="image/*" hidden onchange="handleImageUpload(event)" />
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>微觀察筆記（現場氣味、花瓣、枝葉或樹皮發現）</label>
+      <textarea id="noteInput" rows="2" placeholder="例如：在宮燈大道旁拍到可以一節節拔開的綠色細絲..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>環境特徵標籤（以逗號分隔）</label>
+      <input type="text" id="tagInput" placeholder="例如：防風林, 陽光充足, 宮燈大道" />
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+    <h4 style="font-size:0.95rem; color:var(--primary-dark); margin-bottom:10px;">💡 植物趣味冷知識小測驗（2 題）</h4>
+    <div id="modalQuizArea"></div>
+
+    <div style="display:flex; justify-content:space-between; gap:8px; margin-top:16px;">
+      <button class="btn btn-danger" id="clearSingleBtn" onclick="clearSinglePlant()">清除此植物重收</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="savePlantRecord()">儲存實拍與測驗結果</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLANTS = [
+  {
+    id: "azalea",
+    zone: "宮燈大道",
+    name: "杜鵑花",
+    sci: "Rhododendron spp.",
+    spot: "宮燈教室花圃兩側",
+    focus: "花瓣小斑點是蜜蜂的「降落跑道」、春天爆量開花俗稱滿山紅",
+    desc: "春季盛開粉白與桃紅花朵，花瓣內側常有深色小斑點，像是幫蜜蜂畫好的「花蜜降落跑道」。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="68" r="34" fill="#d98a9c" opacity="0.25"/><path d="M100 68 C85 35, 115 35, 100 68 C130 50, 135 80, 100 68 C122 98, 92 105, 100 68 C78 105, 68 85, 100 68 C65 65, 75 40, 100 68" fill="#d97b93"/><circle cx="100" cy="68" r="6" fill="#8c3b52"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：仔細看杜鵑花最上面的那片花瓣，常常長滿深紅色小斑點，猜猜這是幹嘛用的？",
+        opts: ["幫蜜蜂指路的「花蜜降落跑道」", "被毛毛蟲咬出來的洞", "花朵曬傷長出來的雀斑"],
+        ans: 0,
+        exp: "這些小斑點就像機場跑道燈一樣，專門告訴蜜蜂：「往這邊飛就有甜滋滋的花蜜喝喔！」"
+      },
+      {
+        q: "冷知識 2：杜鵑花在古時候有個超霸氣的別名叫「滿山紅」，原因其實很直白，你猜是為什麼？",
+        opts: ["春天一開花就把整座山頭染得紅通通", "它的樹幹砍開裡面是紅色的", "葉子掉到水裡會把溪水變紅"],
+        ans: 0,
+        exp: "野生杜鵑花一旦到了春天花季會整片山坡同時大爆開，遠看就像整座山都變紅了一樣！"
+      }
+    ]
+  },
+  {
+    id: "juniper",
+    zone: "宮燈大道",
+    name: "龍柏",
+    sci: "Juniperus chinensis 'Kaizuka'",
+    spot: "宮燈教室紅柱前方綠帶",
+    focus: "樹冠天生像「綠色霜淇淋」螺旋向上、揉葉子有鉛筆木頭香",
+    desc: "樹冠像一支向上旋轉的「綠色霜淇淋」，葉片像細小魚鱗緊貼枝條，輕捏會有淡淡木頭清香。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><path d="M100 18 L72 112 L128 112 Z" fill="#4f6f52"/><path d="M100 32 L78 92 L122 92 Z" fill="#638766"/><rect x="95" y="112" width="10" height="16" fill="#6d5643"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：宮燈教室紅柱前的龍柏長得像一支向上旋轉的「綠色霜淇淋」，這個螺旋造型是怎麼來的？",
+        opts: ["它天生枝條就會自己螺旋向上長", "園藝叔叔每天拿電棒捲幫它捲的", "被淡水強風吹到打結變形的"],
+        ans: 0,
+        exp: "龍柏天生就自帶「螺旋生長」的基因，不用刻意綁鐵絲，長大就會像一團向上竄升的綠色火焰！"
+      },
+      {
+        q: "冷知識 2：輕輕捏一下龍柏的綠色葉片再聞聞手指，會聞到哪一種日常熟悉的味道？",
+        opts: ["削鉛筆時那種清新的木頭與松柏香", "像大蒜一樣辛辣的味道", "像香蕉一樣甜甜的水果味"],
+        ans: 0,
+        exp: "龍柏屬於柏科植物，枝葉含有天然木質精油，揉一揉就會散發出超療癒的森林木頭香！"
+      }
+    ]
+  },
+  {
+    id: "camellia",
+    zone: "宮燈大道",
+    name: "茶花",
+    sci: "Camellia japonica",
+    spot: "宮燈大道旁林蔭花台",
+    focus: "花謝時「整朵完整掉地上」、日本武士文化中的禁忌之花",
+    desc: "葉片厚實油亮、邊緣有細細小鋸齒，秋冬綻放重瓣紅花，最特別的是花謝時會「整朵完整」掉在地上。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="70" r="30" fill="#c85a53"/><circle cx="100" cy="70" r="20" fill="#dd736c"/><circle cx="100" cy="70" r="8" fill="#e6b85c"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：走在宮燈大道樹下常看到地上有「整朵完整掉落」的紅花，猜猜它是哪種花？",
+        opts: ["茶花（花瓣跟花蕊連在一起整朵掉）", "櫻花（花瓣一片一片像下雪飄落）", "蒲公英（變成白色毛球飛走）"],
+        ans: 0,
+        exp: "大部分的花是花瓣一片片散落，但茶花的花瓣底座跟花蕊連成一體，要掉就整朵一起掉下來！"
+      },
+      {
+        q: "冷知識 2：正因為茶花凋謝時「整朵完整掉下來」，在古代日本武士文化中因此被視為不吉利，原因很戲劇化，你猜是什麼？",
+        opts: ["畫面太像「整顆頭掉下來」", "武士看到紅花會過敏打噴嚏", "茶花味道太香會讓武士睡著"],
+        ans: 0,
+        exp: "茶花連同花萼整朵「啪」一聲掉在地上的畫面，讓古代日本武士聯想到斷頭，因此在武士間相當忌諱！"
+      }
+    ]
+  },
+  {
+    id: "casuarina",
+    zone: "宮燈大道",
+    name: "木麻黃",
+    sci: "Casuarina equisetifolia",
+    spot: "宮燈大道靠停車場側防風林帶",
+    focus: "綠色細絲其實是「可以一節節拔開的枝條」、小果實像迷你松果",
+    desc: "枝梢垂掛一節節細絲狀綠色小枝（可以一節一節拔開），樹上還會結出像「迷你松果」的可愛小果實。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><line x1="100" y1="22" x2="100" y2="122" stroke="#6b5344" stroke-width="7"/><path d="M100 35 L65 85 M100 35 L135 85 M100 52 L60 102 M100 52 L140 102 M100 24 L80 72 M100 24 L120 72" stroke="#5b7a5e" stroke-width="2.5" stroke-dasharray="6 3"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：在宮燈大道撿起木麻黃掉落的「綠色細絲」，拉一拉竟然可以「一節一節拔開」！這條細絲其實是什麼？",
+        opts: ["偽裝成葉子的綠色小樹枝", "樹上長出來的綠色頭髮", "掉落的綠色小蟲子"],
+        ans: 0,
+        exp: "為了不在淡水強風下蒸發太多水分，木麻黃把真正的葉子縮小到幾乎看不見，改用一節節綠色小樹枝幫忙行光合作用！"
+      },
+      {
+        q: "冷知識 2：低頭在木麻黃樹下尋寶時，常會撿到一顆顆褐色小果實，它長得最像下列哪一種東西？",
+        opts: ["縮小版的「迷你小松果」", "一顆綠色的奇異果", "長滿長刺的紅毛丹"],
+        ans: 0,
+        exp: "木麻黃的乾燥木質小果實長得跟迷你松果一模一樣，很多人會撿回家做成可愛的文創吊飾！"
+      }
+    ]
+  },
+  {
+    id: "terminalia",
+    zone: "蛋捲廣場",
+    name: "小葉欖仁",
+    sci: "Terminalia mantaly",
+    spot: "蛋捲廣場（書卷廣場）步道旁",
+    focus: "樹枝像「一層一層綠色雨傘」、葉片只有手指頭大",
+    desc: "主幹筆直，側枝像「一層一層綠色雨傘」水平向外展開，葉片迷你可愛，秋冬轉黃落葉前超有詩意。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><line x1="100" y1="22" x2="100" y2="124" stroke="#6b5344" stroke-width="6"/><ellipse cx="100" cy="36" rx="34" ry="8" fill="#6b8e6e"/><ellipse cx="100" cy="58" rx="52" ry="10" fill="#587a5b"/><ellipse cx="100" cy="82" rx="66" ry="11" fill="#4f6f52"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：站在蛋捲廣場抬頭看小葉欖仁，它的樹枝排列方式超級整齊，遠看最像什麼？",
+        opts: ["一層一層疊起來的「綠色大陽傘」", "亂七八糟打結的毛線球", "全部垂直往下垂的柳樹"],
+        ans: 0,
+        exp: "小葉欖仁的側枝會一輪一輪水平往外長，就像好幾層綠色雨傘疊在一起，線條超級療癒！"
+      },
+      {
+        q: "冷知識 2：既然它叫「小葉」欖仁，那原本的「大葉欖仁」葉子到底有多大？",
+        opts: ["大到以前台灣人會拿它當天然餐盤包食物", "比米粒還要小", "跟一棟大樓一樣高"],
+        ans: 0,
+        exp: "原生大葉欖仁的葉片比手掌還大很多，早期常被拿來當包裝紙；而小葉欖仁的葉片只有手指頭大小，掉在地上也很好掃！"
+      }
+    ]
+  },
+  {
+    id: "ixora",
+    zone: "蛋捲廣場",
+    name: "仙丹花",
+    sci: "Ixora chinensis",
+    spot: "書卷廣場與商管大樓花壇邊緣",
+    focus: "小時候拔花管吸甜甜花蜜、4片花瓣十字小花擠成繡球",
+    desc: "數十朵 4 片花瓣的小花擠成一顆橘紅色小繡球，是許多人童年放學路上拔來吸花蜜的回憶植物。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="64" r="32" fill="#d96b43"/><circle cx="88" cy="54" r="7" fill="#eb8a63"/><circle cx="112" cy="56" r="7" fill="#eb8a63"/><circle cx="94" cy="74" r="7" fill="#eb8a63"/><circle cx="110" cy="72" r="7" fill="#eb8a63"/><rect x="97" y="94" width="6" height="26" fill="#4f6f52"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：很多小朋友下課經過仙丹花叢時，都會偷偷拔一朵小花放進嘴巴吸尾巴，他們在吸什麼？",
+        opts: ["細長花管底部藏著的一滴甜甜花蜜", "裡面有酸酸的檸檬汁", "裡面有氣泡水"],
+        ans: 0,
+        exp: "仙丹花細細長長的花管底部藏著一小滴清甜花蜜，拔出花芯輕輕一吸就喝得到，是超經典的童年零食！"
+      },
+      {
+        q: "冷知識 2：仙丹花看起來像一顆圓圓的紅繡球，其實它是由幾十朵超迷你的小花擠在一起組成的，每朵小花有幾片花瓣？",
+        opts: ["4 片（排成可愛的十字形）", "100 片", "只有 1 片"],
+        ans: 0,
+        exp: "每朵仙丹小花都有 4 片小花瓣排成十字形，幾十朵聚在一起就變成飽滿喜氣的紅繡球啦！"
+      }
+    ]
+  },
+  {
+    id: "camphor",
+    zone: "蛋捲廣場",
+    name: "樟樹",
+    sci: "Cinnamomum camphora",
+    spot: "商管大樓與蛋捲廣場周邊林蔭",
+    focus: "揉葉子有阿嬤衣櫃「樟腦丸」味、早期防蟲救星",
+    desc: "高大常綠喬木，樹皮有深深的縱向裂紋，撿起落葉搓一搓就能聞到熟悉的「樟腦」清香。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="56" r="40" fill="#4f6f52"/><circle cx="76" cy="66" r="26" fill="#5e8261"/><circle cx="124" cy="66" r="26" fill="#5e8261"/><rect x="93" y="88" width="14" height="34" fill="#5c4738"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：在蛋捲廣場樹下撿起一片樟樹葉子揉碎聞聞看，會聞到哪一種超有年代感的熟悉氣味？",
+        opts: ["阿嬤木頭衣櫃裡「樟腦丸」的清涼香氣", "剛烤好的巧克力餅乾味", "鹹鹹的海水味"],
+        ans: 0,
+        exp: "樟樹葉片和木頭裡都含有天然樟腦精油，搓一搓就會散發出跟天然樟腦丸一模一樣的防蟲清香！"
+      },
+      {
+        q: "冷知識 2：台灣早期曾是全世界最大的「樟腦」產地，以前的人提煉樟腦最常用來做什麼？",
+        opts: ["放進衣櫃防蟲防蛀、製作清涼藥膏", "加進珍珠奶茶裡面當配料", "拿來洗衣服當柔軟精"],
+        ans: 0,
+        exp: "樟腦天然的香氣能驅趕衣魚和蟑螂，也能做成清涼鎮痛的萬金油與藥膏，是台灣歷史上超重要的寶藏樹種！"
+      }
+    ]
+  },
+  {
+    id: "banyan",
+    zone: "蛋捲廣場",
+    name: "榕樹",
+    sci: "Ficus microcarpa",
+    spot: "書卷廣場與商管大樓交界石砌花台旁",
+    focus: "折斷葉子會流「白色牛奶汁」、花朵躲在果實裡面靠小蜂授粉",
+    desc: "樹幹垂掛成束褐色「鬍鬚」（氣生根），折斷葉柄會流出白色乳汁，果實裡面還藏著看不見的小花。",
+    svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><ellipse cx="100" cy="48" rx="64" ry="30" fill="#4f6f52"/><path d="M92 70 L84 122 M108 70 L116 122 M100 68 L100 122" stroke="#6d5643" stroke-width="8"/><path d="M66 64 L66 108 M74 68 L74 114 M128 66 L128 112 M136 62 L136 104" stroke="#8b6f56" stroke-width="2"/></svg>`,
+    quizzes: [
+      {
+        q: "冷知識 1：如果不小心折斷榕樹的葉子或小樹枝，傷口處會冒出一滴什麼顏色的液體？",
+        opts: ["像白色牛奶一樣的乳汁", "像葡萄汁一樣紫色的汁液", "亮晶晶的金色油滴"],
+        ans: 0,
+        exp: "榕樹全身都有白色乳汁，一旦受傷就會立刻流出來幫傷口封口，而且苦苦黏黏的還能防止蟲子偷吃！"
+      },
+      {
+        q: "冷知識 2：大家幾乎沒看過榕樹開出漂亮花朵，但它卻能結出許多圓圓的小果實，它的花到底躲在哪裡？",
+        opts: ["全部躲在圓圓的小果實裡面，靠迷你「榕小蜂」鑽進去授粉", "只有半夜 12 點才會偷偷開在樹根底下", "榕樹其實是靠魔法直接變出果實的"],
+        ans: 0,
+        exp: "榕樹的花全部包在密閉的小果實（隱花果）裡面，體型比芝麻還小的「榕小蜂」會從果實底部的迷你小洞鑽進去幫忙授粉喔！"
+      }
+    ]
+  }
+];
+
+const BADGES = [
+  { id: "first", icon: "🌱", title: "初探校園綠意", desc: "完成第 1 種植物實拍與冷知識挑戰", check: (r) => Object.keys(r).length >= 1 },
+  { id: "gongdeng", icon: "🏮", title: "宮燈大道守護者", desc: "集滿宮燈大道全部 4 種植物（含木麻黃）", check: (r) => ["azalea","juniper","camellia","casuarina"].every(id => r[id]) },
+  { id: "eggroll", icon: "📜", title: "蛋捲廣場觀察家", desc: "集滿蛋捲廣場全部 4 種植物（含榕樹）", check: (r) => ["terminalia","ixora","camphor","banyan"].every(id => r[id]) },
+  { id: "master", icon: "🌿", title: "全校八種制霸", desc: "完成全校 8 種植物實拍與 16 題冷知識", check: (r) => Object.keys(r).length === PLANTS.length },
+  { id: "grad", icon: "🎓", title: "淡江冷知識植物王", desc: "通過 5 題畢業總測驗認證", check: (r, u) => u.finalPassed }
+];
+
+const FINAL_QUIZ = [
+  {
+    q: "1. 在宮燈大道撿起一根可以「一節一節拔開」的綠色細絲，它其實是哪種防風植物的偽裝小樹枝？",
+    opts: ["木麻黃", "茶花", "仙丹花"],
+    ans: 0
+  },
+  {
+    q: "2. 走過宮燈教室前，看到長得像一支向上旋轉的「綠色霜淇淋」、捏一下有木頭香的樹是？",
+    opts: ["龍柏", "小葉欖仁", "杜鵑花"],
+    ans: 0
+  },
+  {
+    q: "3. 折斷葉子會流出「白色牛奶汁」、且花朵全部躲在小果實裡面的大樹是誰？",
+    opts: ["榕樹", "木麻黃", "杜鵑花"],
+    ans: 0
+  },
+  {
+    q: "4. 在蛋捲廣場抬頭看見樹枝長得像「一層一層綠色大陽傘」、葉片只有手指頭大的喬木是？",
+    opts: ["小葉欖仁", "龍柏", "茶花"],
+    ans: 0
+  },
+  {
+    q: "5. 撿起一片落葉搓一搓，立刻聞到阿嬤衣櫃裡「樟腦丸」防蟲清香的大樹是？",
+    opts: ["樟樹", "榕樹", "仙丹花"],
+    ans: 0
+  }
+];
+
+function makeSampleThumb(label, bg) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><rect width="240" height="160" fill="${bg}"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold">${label}</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" fill="#eef3ee" font-family="sans-serif" font-size="11">淡江現場實拍紀錄</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function getInitialDatabase() {
+  return {
+    activeUserId: "u_001",
+    users: {
+      "u_001": {
+        id: "u_001",
+        name: "訪客 #001（當前裝置）",
+        records: {},
+        finalPassed: false,
+        finalScore: 0,
+        lastActive: "尚未開始採集"
+      },
+      "u_002": {
+        id: "u_002",
+        name: "訪客 #002",
+        records: {
+          azalea: { photo: makeSampleThumb("杜鵑花實拍", "#b56576"), note: "花瓣上真的有幫蜜蜂指路的小斑點跑道", tags: "宮燈大道, 蜜蜂跑道", quizScore: 2, timestamp: "2026/12/13 14:12:08" },
+          juniper: { photo: makeSampleThumb("龍柏實拍", "#4f6f52"), note: "長得像綠色霜淇淋，捏葉子有鉛筆木頭香", tags: "宮燈大道, 綠色霜淇淋", quizScore: 2, timestamp: "2026/12/13 14:15:40" },
+          camellia: { photo: makeSampleThumb("茶花實拍", "#a44a3f"), note: "樹下真的有整朵完整掉下來的紅茶花", tags: "宮燈大道, 整朵落花", quizScore: 2, timestamp: "2026/12/13 14:19:22" },
+          casuarina: { photo: makeSampleThumb("木麻黃實拍", "#5b7a5e"), note: "綠色細絲真的可以一節一節拔開，超神奇", tags: "宮燈大道, 迷你松果", quizScore: 2, timestamp: "2026/12/13 14:23:05" },
+          terminalia: { photo: makeSampleThumb("小葉欖仁實拍", "#6b8e6e"), note: "一層一層像綠色大陽傘，葉子只有手指頭大", tags: "蛋捲廣場, 綠色陽傘", quizScore: 2, timestamp: "2026/12/13 14:28:11" },
+          ixora: { photo: makeSampleThumb("仙丹花實拍", "#c85a32"), note: "4片花瓣十字小花擠成紅繡球，童年吸花蜜回憶", tags: "蛋捲廣場, 吸花蜜", quizScore: 2, timestamp: "2026/12/13 14:31:49" },
+          camphor: { photo: makeSampleThumb("樟樹實拍", "#3a533d"), note: "葉子搓一搓真的有阿嬤衣櫃樟腦丸的味道", tags: "蛋捲廣場, 樟腦清香", quizScore: 2, timestamp: "2026/12/13 14:35:17" },
+          banyan: { photo: makeSampleThumb("榕樹實拍", "#4a634d"), note: "氣生根超長，折斷葉柄真的會流白色牛奶汁", tags: "蛋捲廣場, 白色乳汁", quizScore: 2, timestamp: "2026/12/13 14:39:02" }
+        },
+        finalPassed: true,
+        finalScore: 5,
+        lastActive: "2026/12/13 14:41:30"
+      },
+      "u_003": {
+        id: "u_003",
+        name: "訪客 #003",
+        records: {
+          azalea: { photo: makeSampleThumb("杜鵑花實拍", "#b56576"), note: "花瓣內側有深色斑點，葉片摸起來毛毛的", tags: "宮燈大道", quizScore: 2, timestamp: "2026/12/13 15:05:14" },
+          casuarina: { photo: makeSampleThumb("木麻黃實拍", "#5b7a5e"), note: "第一次知道細絲不是葉子而是綠色小樹枝", tags: "宮燈大道, 綠色小枝", quizScore: 2, timestamp: "2026/12/13 15:10:33" },
+          camphor: { photo: makeSampleThumb("樟樹實拍", "#3a533d"), note: "樹皮裂紋很深，揉葉子有淡淡樟腦香", tags: "蛋捲廣場", quizScore: 1, timestamp: "2026/12/13 15:18:45" },
+          banyan: { photo: makeSampleThumb("榕樹實拍", "#4a634d"), note: "原來榕樹的花躲在果實裡面靠榕小蜂授粉", tags: "蛋捲廣場, 榕小蜂", quizScore: 2, timestamp: "2026/12/13 15:24:10" }
+        },
+        finalPassed: false,
+        finalScore: 0,
+        lastActive: "2026/12/13 15:24:10"
+      }
+    }
+  };
+}
+
+const STORAGE_KEY = "tku_plant_trivia_db_v1";
+let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || getInitialDatabase();
+let currentFilter = "ALL";
+let activePlantId = null;
+let tempPhotoData = "";
+let tempQuizAnswers = {};
+let inspectedAdminUserId = db.activeUserId;
+
+function saveDB() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  renderAll();
+}
+
+function getActiveUser() {
+  return db.users[db.activeUserId] || Object.values(db.users)[0];
+}
+
+function switchUser(userId) {
+  db.activeUserId = userId;
+  inspectedAdminUserId = userId;
+  saveDB();
+}
+
+function createNextGuestSession() {
+  const nextNum = Object.keys(db.users).length + 1;
+  const padded = String(nextNum).padStart(3, "0");
+  const newId = "u_" + Date.now();
+  db.users[newId] = {
+    id: newId,
+    name: `訪客 #${padded}`,
+    records: {},
+    finalPassed: false,
+    finalScore: 0,
+    lastActive: new Date().toLocaleString("zh-TW", { hour12: false })
+  };
+  db.activeUserId = newId;
+  inspectedAdminUserId = newId;
+  saveDB();
+}
+
+function switchView(viewName, btn) {
+  document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + viewName).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (viewName === "final") renderFinalQuiz();
+  if (viewName === "admin") renderAdmin();
+}
+
+function filterZone(zone, btn) {
+  currentFilter = zone;
+  document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderPlantGrid();
+}
+
+function renderAll() {
+  const user = getActiveUser();
+  const userList = Object.values(db.users);
+
+  const switcher = document.getElementById("userSwitcher");
+  switcher.innerHTML = userList.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${u.name}（${Object.keys(u.records).length}/8）</option>`).join("");
+
+  const count = Object.keys(user.records).length;
+  const pct = Math.round((count / PLANTS.length) * 100);
+  document.getElementById("progressTitle").textContent = `【${user.name}】實地探索收集進度（須完成現場實拍＋冷知識小測驗）`;
+  document.getElementById("progressText").textContent = `${count} / ${PLANTS.length} 種 (${pct}%)`;
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  const finalBtn = document.getElementById("unlockFinalBtn");
+  if (count === PLANTS.length) {
+    finalBtn.disabled = false;
+    finalBtn.textContent = user.finalPassed ? `🎓 已通過總測驗 (${user.finalScore}/5)` : "🎓 已集滿 8 種！點此進行畢業總測驗";
+  } else {
+    finalBtn.disabled = true;
+    finalBtn.textContent = `再收集 ${PLANTS.length - count} 種解鎖畢業總測驗`;
+  }
+
+  renderPlantGrid();
+  renderBadges();
+  renderAdmin();
+}
+
+function renderPlantGrid() {
+  const user = getActiveUser();
+  const grid = document.getElementById("plantGrid");
+  const list = currentFilter === "ALL" ? PLANTS : PLANTS.filter(p => p.zone === currentFilter);
+  grid.innerHTML = list.map(p => {
+    const rec = user.records[p.id];
+    return `
+      <div class="plant-card">
+        <div class="card-visual">
+          <span class="zone-badge">${p.zone}</span>
+          <span class="status-badge ${rec ? 'done' : ''}">${rec ? '✓ 已實拍完成' : '待現場實拍'}</span>
+          ${rec && rec.photo ? `<img class="real-photo" src="${rec.photo}" alt="${p.name}" />` : p.svg}
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>${p.name}</h3>
+            <span class="sci-name">${p.sci}</span>
+          </div>
+          <p class="card-desc">${p.desc}</p>
+          <div class="meta-tags">
+            <span class="meta-tag">📍 ${p.spot}</span>
+            ${rec && rec.tags ? rec.tags.split(",").filter(Boolean).map(t => `<span class="meta-tag">#${t.trim()}</span>`).join("") : ""}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-full" onclick="openPlantModal('${p.id}')">
+              ${rec ? "檢視實拍紀錄 / 複習冷知識" : "📷 現場實拍＋冷知識小測驗"}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openPlantModal(plantId) {
+  activePlantId = plantId;
+  const user = getActiveUser();
+  const plant = PLANTS.find(p => p.id === plantId);
+  const rec = user.records[plantId];
+
+  document.getElementById("modalTitle").textContent = `【${plant.zone}】${plant.name}｜${user.name}`;
+  tempPhotoData = rec ? rec.photo : "";
+  tempQuizAnswers = rec ? { ...rec.quizAnswers } : {};
+
+  document.getElementById("noteInput").value = rec ? rec.note : "";
+  document.getElementById("tagInput").value = rec ? rec.tags : `${plant.zone}, 淡江實拍`;
+  document.getElementById("clearSingleBtn").style.display = rec ? "inline-block" : "none";
+
+  updateModalPreview(plant);
+  renderModalQuizzes(plant);
+  document.getElementById("plantModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("plantModal").classList.remove("open");
+}
+
+function updateModalPreview(plant) {
+  const box = document.getElementById("modalPreview");
+  if (tempPhotoData) {
+    box.innerHTML = `<img src="${tempPhotoData}" alt="實拍預覽" />`;
+  } else {
+    box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:12px;">${plant.svg}<div style="font-size:0.8rem; margin-top:4px;">參考圖示｜請使用下方按鈕拍攝或選取現場實拍照</div></div>`;
+  }
+}
+
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxW = 600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      tempPhotoData = canvas.toDataURL("image/jpeg", 0.7);
+      const plant = PLANTS.find(p => p.id === activePlantId);
+      updateModalPreview(plant);
     };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 
-    /**
-     * 2. 內建完整 6 種淡江校園代表植物資料庫
-     */
-    const plantsData = [
-      {
-        id: 'azalea',
-        name: '杜鵑花',
-        zone: '宮燈大道',
-        type: '矮灌木叢',
-        featureKey: 'azalea_leaf',
-        featureLabel: '葉片呈橢圓形且表面摸起來有細小絨毛，分枝密集',
-        referenceImg: plantReferenceIllustrations.azalea,
-        isToxic: true,
-        toxicityLevel: '全株與花蜜皆具毒性（含木藜蘆毒素）',
-        microclimateHint: '宮燈大道向陽花圃常見，耐旱且葉面具細毛可減少水分蒸散。',
-        appearance: '常綠或半常綠矮灌木，枝條分枝密集；葉片互生、呈橢圓或倒卵形，表面與葉背皆覆有明顯細絨毛，觸感略微粗糙；春季盛開粉紅、桃紅或白色漏斗狀花朵，花瓣內側常有深色蜜標斑點。',
-        campusSpots: '宮燈大道兩側花台、宮燈教室周邊陽光充足且平坦好拍的步道邊緣。',
-        seasonalNote: '每年 3 至 4 月為盛花期，形成淡江著名花海；非花期（夏秋冬）則維持翠綠茂密灌叢，透過葉表絨毛全年皆可辨識。',
-        microclimateAdapt: '宮燈大道白晝日照強烈且路面熱輻射高，杜鵑花透過密集小葉與葉表細絨毛反射多餘強光、鎖住葉面濕氣，展現優異的向陽耐旱能力。',
-        safetyWarning: '杜鵑花全株、花朵與花蜜均含有「木藜蘆毒素（Grayanotoxin）」。切勿模仿童年吸食其他花蜜的習慣去吸食杜鵑花蜜，誤食可能引起噁心嘔吐、血壓下降、頭暈甚至心律不整；家中有養貓狗的租屋族也嚴禁讓寵物啃咬。',
-        lookalikeTip: '蛋捲廣場旁的「仙丹花」花蜜無毒可吸食，兩者分辨方式：仙丹花葉片對生、表面完全光滑無毛且花朵呈小十字圓球團狀；杜鵑花葉片有細絨毛、花朵為大型漏斗鐘形。',
-        lifeApplications: [
-          '校園空氣淨化與微氣候緩衝：密集灌叢能有效攔截宮燈大道揚塵並降低地面反光熱氣。',
-          '寵物安全防護常識：了解常見景觀灌木毒性，避免在租屋處插花或種植對貓狗具高風險的植物。'
-        ],
-        dormGuide: {
-          sunlight: 4,
-          water: '土表微乾即澆透（夏季約 2 天 1 次）',
-          difficulty: '⭐⭐⭐（需充足日照與微酸性土壤）',
-          placement: '戶外陽台或採光極佳的窗台外側，不適合長期放在陰暗宿舍書桌。',
-          soilAndCare: '喜愛排水良好、微酸性腐葉土，避免使用偏鹼性自來水長期積水。',
-          tips: '花謝後適度修剪殘花可促進側芽萌發，若家中飼養寵物請務必放置於毛孩無法觸及的高處。'
-        },
-        observationTask: '輕輕觸摸你拍下的杜鵑花葉片正反面，感受一下是不是有細細的絨毛？觀察花瓣內側是否有深色斑點（蜜蜂的降落跑道）？',
-        suggestedTags: ['#有毒勿碰']
-      },
-      {
-        id: 'dragon_juniper',
-        name: '龍柏',
-        zone: '宮燈大道',
-        type: '常綠針葉喬木',
-        featureKey: 'dragon_juniper_cone',
-        featureLabel: '樹形呈整齊圓錐尖塔狀，枝葉緊密向上螺旋生長且具鱗狀葉',
-        referenceImg: plantReferenceIllustrations.dragon_juniper,
-        isToxic: false,
-        toxicityLevel: '安全無毒（具天然柏木芳樟香氣）',
-        microclimateHint: '整排種植於宮燈教室紅柱前方，圓錐形樹冠能有效緩衝陣風並隔絕道路噪音。',
-        appearance: '柏科常綠小喬木，樹幹直立、樹皮紅褐色呈縱向剝裂；整棵樹呈極具建築美感的「圓錐尖塔形」，側枝緊密向上螺旋扭轉抱合；成年枝條覆蓋細小緊貼的「鱗狀葉」，幼枝則帶有微刺狀針葉，揉碎枝葉會散發清新的柏木松脂香氣。',
-        campusSpots: '宮燈大道旁宮燈教室紅柱前方整排迎賓綠帶（與杜鵑花花台相鄰，平緩極易拍攝）。',
-        seasonalNote: '全年常綠、四季維持筆直深綠的圓錐輪廓，不受冬季落葉影響，春季嫩梢會抽出較鮮亮的翠綠色鱗葉。',
-        microclimateAdapt: '緊密包覆的細小鱗狀葉大幅降低水分蒸散速率，能同時耐受宮燈大道夏季強日照與淡水冬季濕冷東北季風，並形成一道天然防風與吸音綠牆。',
-        safetyWarning: '龍柏全株安全無毒，散發的天然柏木精油氣味清新舒緩；唯獨近距離觀察新生幼枝時針葉末端略帶微刺感，輕觸觀察即可、勿用力抓握。',
-        lookalikeTip: '在宮燈教室前只要看到「像綠色聖誕樹／尖塔一樣整齊排列、枝葉一圈圈向上螺旋抱合」的常綠樹，就是龍柏，與旁邊矮小開花的杜鵑花形成鮮明層次對比！',
-        lifeApplications: [
-          '建築防風與噪音吸音綠籬：整齊密集的圓錐樹冠能有效削弱穿堂風速並吸收道路環境噪音。',
-          '天然木質清香與景觀美學：自帶典雅古典氣息，常作為中式古典建築（如宮燈教室）與陽台盆景的經典配植。'
-        ],
-        dormGuide: {
-          sunlight: 4,
-          water: '極耐旱，盆土完全乾透再澆水（約 4～5 天 1 次）',
-          difficulty: '⭐⭐⭐⭐（耐旱耐寒，小品盆栽非常適合陽台）',
-          placement: '日照充足、通風良好的宿舍陽台或戶外窗台，切勿放在陰暗潮濕室內。',
-          soilAndCare: '需使用排水極佳的砂質壤土或顆粒混合土，最忌諱頻繁澆水導致盆底積水悶根。',
-          tips: '龍柏生長緩慢、樹形自然挺拔，平時不需要頻繁修剪，只要保持日照與通風就能維持翠綠！'
-        },
-        observationTask: '站在宮燈教室前退後幾步看整排龍柏的「尖塔圓錐輪廓」，再走近輕輕觸摸它的鱗狀葉片，感受一下向上螺旋包覆的立體質感與木質清香！',
-        suggestedTags: ['#香味療癒', '#適合放宿舍', '#降溫遮蔭']
-      },
-      {
-        id: 'camellia',
-        name: '茶花',
-        zone: '宮燈大道',
-        type: '矮灌木叢',
-        featureKey: 'camellia_leaf',
-        featureLabel: '葉片厚實革質、表面油亮有光澤，葉緣有細鈍齒',
-        referenceImg: plantReferenceIllustrations.camellia,
-        isToxic: false,
-        toxicityLevel: '安全無毒（觀賞與種子榨油價值）',
-        microclimateHint: '即使在淡水濕冷的冬天也能優雅綻放，葉片油亮厚實。',
-        appearance: '常綠灌木，分枝勻稱；葉片互生、卵形至橢圓形，質地厚實呈「革質」，葉面深綠油亮有明顯反光，葉緣具細鈍鋸齒；冬春季開出大而優雅的單瓣或重瓣紅、粉、白色花朵。',
-        campusSpots: '宮燈大道尾端花圃、驚聲廣場圓形花壇周邊向陽區。',
-        seasonalNote: '每年 11 月至隔年 3 月（淡水最濕冷的冬季）為主要花期，花謝時常「整朵花冠完整掉落」，極具辨識度。',
-        microclimateAdapt: '淡水冬季東北季風強勁且氣溫偏低，茶花厚實油亮的革質葉角質層能有效防止低溫寒害與風乾脫水。',
-        safetyWarning: '茶花無毒且無刺，對人體與常見寵物均無危害，是安全友善的校園觀賞樹種。',
-        lookalikeTip: '茶花葉片比杜鵑花大且「完全無絨毛、表面油亮反光」，葉緣有細鈍齒，非常容易近距離拍攝辨識。',
-        lifeApplications: [
-          '天然護髮與保養油脂：油茶與山茶花種子提煉的山茶花油富含油酸，是天然護膚與髮油原料。',
-          '冬季校園美學地標：在多數植物休眠的冬季提供鮮明色彩，適合拍攝質感生活攝影。'
-        ],
-        dormGuide: {
-          sunlight: 3,
-          water: '保持微濕但不積水（約 3 天 1 次）',
-          difficulty: '⭐⭐⭐（耐陰耐寒，忌烈日西曬）',
-          placement: '半日照陽台或明亮散射光窗邊，避免夏季午後強光直射灼傷葉片。',
-          soilAndCare: '喜歡疏鬆透氣的微酸性土壤，切忌盆底積水導致爛根。',
-          tips: '花苞過多時可適度疏蕾（每枝留 1 朵），花朵會開得更大更持久。'
-        },
-        observationTask: '看看葉片表面在陽光下是不是像打過蠟一樣油亮反光？折彎葉片感受一下它厚實的革質硬度。',
-        suggestedTags: ['#適合放宿舍']
-      },
-      {
-        id: 'terminalia',
-        name: '小葉欖仁',
-        zone: '蛋捲廣場',
-        type: '高大喬木',
-        featureKey: 'terminalia_tier',
-        featureLabel: '主幹筆直，側枝一輪一輪「水平分層」向外展開',
-        referenceImg: plantReferenceIllustrations.terminalia,
-        isToxic: false,
-        toxicityLevel: '安全無毒',
-        microclimateHint: '蛋捲廣場風口區的主力樹種，水平分層枝幹能讓強風穿透不折斷。',
-        appearance: '落葉大喬木，樹幹挺拔筆直；側枝呈輪生狀「水平向四周展開」，形成一層層如塔狀或雨傘般的優雅幾何樹冠；小葉倒卵形，簇生於枝條末端。',
-        campusSpots: '蛋捲廣場（書卷廣場）外圍平坦步道、商管大樓與松濤館周邊迎風廣場。',
-        seasonalNote: '冬季（12～2月）葉片會轉黃落葉，露出極具建築美感的水平層次枝幹；3～4 月春季迅速抽出鮮嫩翠綠新葉。',
-        microclimateAdapt: '蛋捲廣場與商管大樓之間形成明顯的「建築風洞效應」，小葉欖仁透過細小葉片降低受風阻力，加上水平分層的彈性枝幹讓強風順利穿流，不易遭颱風吹折。',
-        safetyWarning: '小葉欖仁全株安全無毒，是台灣校園與行道樹中最受歡迎的環保樹種之一。',
-        lookalikeTip: '只要站在蛋捲廣場退後幾步抬頭看，整棵樹像「好幾層綠色盤子疊在一起」的水平輪生結構，就是小葉欖仁！',
-        lifeApplications: [
-          '建築風場緩衝與景觀美學：減緩高樓間的強風陣風，同時提供夏日清爽的斑駁樹蔭。',
-          '四季物候觀察：秋冬落葉後不遮擋冬日暖陽，春夏濃蔭則阻隔烈日，是天然的節能建築夥伴。'
-        ],
-        dormGuide: {
-          sunlight: 5,
-          water: '戶外樹種，盆栽需充足水分（1～2 天 1 次）',
-          difficulty: '⭐⭐（屬大型喬木，不適合一般室內小宿舍）',
-          placement: '僅適合戶外大型陽台或庭院盆栽，室內光線不足會導致嚴重落葉。',
-          soilAndCare: '需深厚排水良好的壤土與全日照環境。',
-          tips: '小葉欖仁屬於高大喬木，建議在蛋捲廣場欣賞它的幾何樹形即可，宿舍可改選龍柏或茶花。'
-        },
-        observationTask: '退後幾步抬頭看整棵樹的輪廓，數數看它的樹枝總共分成幾層「水平圓盤」？觀察風吹過時小葉片是如何擺動卸力的？',
-        suggestedTags: ['#降溫遮蔭']
-      },
-      {
-        id: 'ixora',
-        name: '仙丹花',
-        zone: '蛋捲廣場',
-        type: '矮灌木叢',
-        featureKey: 'ixora_cluster',
-        featureLabel: '葉片十字對生光滑無毛，頂端開出繡球般的橙紅小花團',
-        referenceImg: plantReferenceIllustrations.ixora,
-        isToxic: false,
-        toxicityLevel: '安全無毒（花管基部可吸食微量甜美花蜜）',
-        microclimateHint: '極度耐高溫、耐強風與日曬，是蛋捲廣場與商管花台最強韌的灌木。',
-        appearance: '常綠矮灌木，分枝多；葉片「十字對生」、呈長橢圓形，表面深綠光滑無毛且全緣；夏秋季枝頂開出數十朵小花聚集成圓球狀（聚繖花序），每朵小花有 4 枚十字排列花瓣與細長花冠筒。',
-        campusSpots: '蛋捲廣場外圍陽光直射綠籬帶、商管大樓前平坦花台。',
-        seasonalNote: '花期極長，從春末（5月）一路盛開至深秋（11月），高溫陽光越充足花色越鮮豔。',
-        microclimateAdapt: '葉片革質光滑且蒸散速率低，能承受水泥鋪面反射的高溫熱浪與廣場強風，是都市與校園耐候性最強的開花灌木。',
-        safetyWarning: '仙丹花全株無毒！拔下單朵小花，輕拉出花冠筒底部的細絲並吸食基部，能品嘗到一滴清甜的天然花蜜（請注意清潔並勿過量採摘）。',
-        lookalikeTip: '記得與宮燈大道的「杜鵑花」區分：仙丹花葉片完全光滑無毛、小花聚成圓球團；杜鵑花葉片有細絨毛且花蜜有毒不可吸食。',
-        lifeApplications: [
-          '蝴蝶與蜜蜂的校園蜜源補給站：吸引鳳蝶與粉蝶前來訪花，維持校園生物多樣性。',
-          '天然綠籬與隔熱帶：密集栽植於建築物周邊，有效減少水泥牆面吸熱。'
-        ],
-        dormGuide: {
-          sunlight: 5,
-          water: '耐旱性佳，土乾澆透即可（約 2～3 天 1 次）',
-          difficulty: '⭐⭐⭐⭐（超好養，但需要充足陽光才會開花）',
-          placement: '全日照陽台或戶外窗台，光照不足時雖然不會死但會減少開花。',
-          soilAndCare: '一般培養土即可生長良好，花謝後修剪頂端枝條可促使再次爆花。',
-          tips: '如果你是經常忘記澆水的植物殺手，放在陽光陽台的仙丹花會非常適合你！'
-        },
-        observationTask: '近距離觀察這團花球，數數看單一朵小花有幾片花瓣（是不是 4 片十字形）？摸摸葉片是不是平滑沒有絨毛？',
-        suggestedTags: ['#適合放宿舍']
-      },
-      {
-        id: 'camphor',
-        name: '樟樹',
-        zone: '蛋捲廣場',
-        type: '高大喬木',
-        featureKey: 'camphor_vein',
-        featureLabel: '葉片揉碎有濃郁樟腦清香，葉脈呈現「離基三出脈」',
-        referenceImg: plantReferenceIllustrations.camphor,
-        isToxic: false,
-        toxicityLevel: '天然精油可驅蟲，但蠶豆症（G6PD缺乏症）患者應避免接觸高濃度樟腦製品',
-        microclimateHint: '全株富含天然樟腦精油，具防風、淨化空氣與天然驅蚊功效。',
-        appearance: '常綠大喬木，樹皮有深縱裂紋；葉片互生、卵形至橢圓形，葉面光亮，最明顯特徵為葉片基部上方約 0.5 公分處分出三條主脈，稱為「離基三出脈」，脈腋常有小腺體；搓揉葉片立即散發清涼樟腦香氣。',
-        campusSpots: '蛋捲廣場外圍林蔭道、商管大樓與圖書館周邊平坦步道。',
-        seasonalNote: '全年常綠，每年 2～3 月換葉期會出現滿樹紅黃新舊葉交織的壯觀景象，隨後開出淡黃綠色小花。',
-        microclimateAdapt: '深根性且樹幹粗壯，抗風力極強；葉片分泌的揮發性芳香精油能抑制病蟲害侵襲，適應台灣多風多濕的氣候。',
-        safetyWarning: '新鮮樟樹葉片搓揉聞香對一般人提神醒腦且無害，但需特別注意：患有「蠶豆症（G6PD缺乏症）」的同學，應避免接觸高濃度天然樟腦油或樟腦丸，以免誘發急性溶血反應。',
-        lookalikeTip: '不用等開花！只要在蛋捲廣場周邊撿一片落葉（或輕揉低枝葉片）聞到「沙隆巴斯／樟腦」的清涼氣味，再看葉背基部「一分為三的葉脈（離基三出脈）」，馬上就能認出樟樹。',
-        lifeApplications: [
-          '天然驅蟲防蚊香包：撿拾校園乾淨落葉剪碎裝入透氣紗袋，放在宿舍衣櫃或書桌旁可天然驅蚊除臭（蠶豆症室友同住除外）。',
-          '高效防風與噪音屏障：高大濃密的樹冠能有效阻隔車流噪音與強風。'
-        ],
-        dormGuide: {
-          sunlight: 5,
-          water: '戶外喬木（不適合室內盆栽）',
-          difficulty: '⭐⭐（大型森林喬木，建議撿拾落葉製作天然香包即可）',
-          placement: '戶外校園景觀樹種，不適合種在宿舍室內。',
-          soilAndCare: '校園自然生長即可，不需要人工特別照料。',
-          tips: '在蛋捲廣場旁撿幾片剛掉落的樟樹葉帶回宿舍，揉碎放在小碟子裡就是最天然的提神香氛！'
-        },
-        observationTask: '撿起地上剛掉落的樟樹葉（或輕揉低枝一片葉子），聞聞看是否有清涼的樟腦味？翻開葉背找找看「一分為三」的離基三出脈！',
-        suggestedTags: ['#天然防蟲', '#香味療癒', '#降溫遮蔭']
-      }
-    ];
-
-    /**
-     * 3. 12 題生活情境決策問答題庫（每種植物 2 題）
-     */
-    const quizData = [
-      {
-        id: 'q1_azalea_1',
-        plantId: 'azalea',
-        question: '春天走過宮燈大道時，朋友看到杜鵑花盛開，想拔一朵吸食花朵基部的花蜜回味童年。你應該如何勸阻？',
-        options: [
-          'A. 趕快阻止！杜鵑花全株與花蜜皆含「木藜蘆毒素」，誤食會導致頭暈、噁心嘔吐甚至血壓下降。',
-          'B. 沒關係，只要把花瓣洗乾淨，花蜜其實跟蜂蜜一樣營養健康。',
-          'C. 只有白色的杜鵑花有毒，粉紅色和桃紅色的可以安心吸食。'
-        ],
-        correctIndex: 0,
-        explanation: '杜鵑花全株與花蜜均含有木藜蘆毒素（Grayanotoxin），不可吸食；蛋捲廣場旁花蜜可安心吸食的是葉片光滑無毛的「仙丹花」。'
-      },
-      {
-        id: 'q1_azalea_2',
-        plantId: 'azalea',
-        question: '在外租屋的室友養了一隻愛啃咬植物葉子的貓咪，想把剪下來的杜鵑花枝插在客廳花瓶裡裝飾，你的建議是？',
-        options: [
-          'A. 很棒啊，杜鵑花可以幫貓咪化毛球。',
-          'B. 強烈建議不要！杜鵑花對貓狗具高度毒性，寵物誤食少量葉片或花瓣就可能引發嚴重中毒。',
-          'C. 只要把花瓶水換成礦泉水就不會有毒了。'
-        ],
-        correctIndex: 1,
-        explanation: '杜鵑花對貓咪與狗狗皆屬高危險有毒植物，誤食會造成嘔吐、流口水、虛弱甚至心律異常，養寵物家庭應避免擺放。'
-      },
-      {
-        id: 'q2_juniper_1',
-        plantId: 'dragon_juniper',
-        question: '宮燈教室紅柱前方整排種植了呈圓錐尖塔狀的「龍柏」，除了古典景觀美學外，它對校園微氣候還有什麼重要功能？',
-        options: [
-          'A. 緊密向上螺旋生長的鱗狀葉與圓錐樹冠能有效緩衝陣風、降低水分散失，並吸收道路環境噪音。',
-          'B. 因為龍柏冬天會把葉子全部掉光，讓教室看起來更涼快。',
-          'C. 龍柏會分泌大量甜美花蜜吸引校外蜜蜂聚集在教室門口。'
-        ],
-        correctIndex: 0,
-        explanation: '龍柏全年常綠且枝葉緊密包覆，鱗狀葉蒸散率低，能在宮燈教室前方形成一道天然的防風、耐旱與隔音綠籬。'
-      },
-      {
-        id: 'q2_juniper_2',
-        plantId: 'dragon_juniper',
-        question: '同學在租屋陽台種了一盆小品「龍柏」，因為怕它渴死而天天早晚大量澆水，結果發現底部鱗葉開始發黃枯萎，正確處理方式是？',
-        options: [
-          'A. 龍柏極度耐旱怕積水，應立即停止頻繁澆水、倒掉底盤積水並移至全日照通風處，等土完全乾透再澆。',
-          'B. 把整盆龍柏搬進陰暗的浴室裡保濕，並再多加一倍的水。',
-          'C. 用吹風機熱風直接對著葉片吹乾。'
-        ],
-        correctIndex: 0,
-        explanation: '龍柏屬於耐旱針葉樹種，最忌諱頻繁澆水導致根部缺氧爛根，養護關鍵為「全日照、強通風、土乾透再澆」。'
-      },
-      {
-        id: 'q3_camellia_1',
-        plantId: 'camellia',
-        question: '淡水冬天濕冷且東北季風強勁，為什麼宮燈大道旁的「茶花」依然能維持翠綠葉片並優雅開花？',
-        options: [
-          'A. 因為它厚實油亮的「革質葉片」具蠟質保護層，能有效抵禦低溫寒風與水分散失。',
-          'B. 因為茶花葉片表面長滿長長的白色絨毛可以保暖。',
-          'C. 因為茶花冬天會把所有葉子掉光進入冬眠。'
-        ],
-        correctIndex: 0,
-        explanation: '茶花擁有厚實且表面油亮反光的革質葉片，角質層發達，非常耐寒耐風，是淡水冬季最具代表性的觀賞花木。'
-      },
-      {
-        id: 'q3_camellia_2',
-        plantId: 'camellia',
-        question: '你在宿舍窗邊種了一盆小茶花，發現盆底水盤長期積滿水，葉片開始變黑掉落，最可能的原因與解決方法是？',
-        options: [
-          'A. 水澆得太少了，應該把整盆泡在水桶裡三天。',
-          'B. 盆土排水不良導致根部缺氧爛根，應立即倒掉底盤積水並移至通風明亮處。',
-          'C. 因為茶花喜歡喝冰水，要放冰塊在土面上。'
-        ],
-        correctIndex: 1,
-        explanation: '茶花喜愛微濕但極度怕「積水爛根」，每次澆水後務必倒掉底盤多餘積水，並保持環境通風。'
-      },
-      {
-        id: 'q4_terminalia_1',
-        plantId: 'terminalia',
-        question: '蛋捲廣場（書卷廣場）與商管大樓之間常有強勁陣風，為什麼「小葉欖仁」種在這裡不容易被強風連根吹折？',
-        options: [
-          'A. 因為它的葉片細小受風面積小，且「水平分層」的輪生枝幹能讓強風順利穿透卸力。',
-          'B. 因為它的葉片像香蕉葉一樣巨大，可以把風全部擋在外面。',
-          'C. 因為小葉欖仁會分泌黏稠的樟腦油把地面黏住。'
-        ],
-        correctIndex: 0,
-        explanation: '小葉欖仁透過細小葉片與層次分明的水平分枝結構降低風阻，是校園迎風面與防風林的絕佳樹種。'
-      },
-      {
-        id: 'q4_terminalia_2',
-        plantId: 'terminalia',
-        question: '冬天（1月）走過蛋捲廣場時，發現小葉欖仁樹枝上的葉子幾乎掉光，只剩一層層水平枝幹，這代表樹生病了嗎？',
-        options: [
-          'A. 是的，代表這排樹全部枯死了。',
-          'B. 不是！小葉欖仁屬於「落葉喬木」，冬季落葉減少水分散失並讓冬陽穿透，春天就會重新長出嫩綠新葉。',
-          'C. 因為被同學觸摸太多次所以掉葉子。'
-        ],
-        correctIndex: 1,
-        explanation: '小葉欖仁是典型的落葉大喬木，秋冬變黃落葉是正常的季節物候現象，到了 3 月春季就會迅速換上翠綠新裝。'
-      },
-      {
-        id: 'q5_ixora_1',
-        plantId: 'ixora',
-        question: '在蛋捲廣場與商管大樓前的花台看到橙紅色繡球狀花團的「仙丹花」，下列關於它的生活與安全特性何者正確？',
-        options: [
-          'A. 全株安全無毒，拔下單朵十字形小花輕吸基部還能品嘗到一滴清甜花蜜。',
-          'B. 汁液具有強腐蝕性，碰到皮膚會立刻起水泡。',
-          'C. 非常怕熱怕曬，只要太陽照到就會枯萎。'
-        ],
-        correctIndex: 0,
-        explanation: '仙丹花安全無毒且極度耐高溫日照，小花基部有微量甜美花蜜，也是校園蝴蝶的重要蜜源植物。'
-      },
-      {
-        id: 'q5_ixora_2',
-        plantId: 'ixora',
-        question: '同學想在「完全照不到陽光的陰暗書桌」種一盆會開花的仙丹花，你會給他什麼實用建議？',
-        options: [
-          'A. 仙丹花是強陽性植物，在陰暗書桌會徒長且不開花，建議移到全日照陽台，或改養半日照的茶花。',
-          'B. 只要每天開檯燈照 10 分鐘就能開出滿盆紅花。',
-          'C. 把它放進冰箱冷藏室就能促進開花。'
-        ],
-        correctIndex: 0,
-        explanation: '植物配置需「適地適種」，仙丹花需要全日照強光才能孕育花苞，光線不足處應改選較耐陰的室內觀葉植物或半日照茶花。'
-      },
-      {
-        id: 'q6_camphor_1',
-        plantId: 'camphor',
-        question: '夏天宿舍衣櫃容易有霉味與小蟲，同學想從蛋捲廣場周邊撿幾片乾淨的「樟樹」落葉自製天然驅蟲香包，但應先確認室友是否有哪種體質？',
-        options: [
-          'A. 確認室友是否患有「蠶豆症（G6PD缺乏症）」，若有則應避免在室內放置高濃度樟腦製品。',
-          'B. 確認室友是不是近視超過 500 度。',
-          'C. 確認室友是不是左撇子。'
-        ],
-        correctIndex: 0,
-        explanation: '樟樹富含天然樟腦精油具備優良驅蟲防蚊效果，但蠶豆症患者接觸高濃度樟腦可能誘發溶血反應，宿舍共用空間使用前應先體貼確認。'
-      },
-      {
-        id: 'q6_camphor_2',
-        plantId: 'camphor',
-        question: '在非花期時，要如何快速向學弟妹證明蛋捲廣場旁這棵高大喬木就是「樟樹」？',
-        options: [
-          'A. 撿一片落葉輕揉聞到清涼「樟腦香氣」，並觀察葉背基部一分為三的「離基三出脈」。',
-          'B. 看看樹冠是不是呈尖塔圓錐狀且長滿鱗狀葉。',
-          'C. 看看花朵是不是橙紅色繡球狀花團。'
-        ],
-        correctIndex: 0,
-        explanation: '「揉碎有樟腦清香＋葉背離基三出脈」是樟樹全年通用的兩大鐵證！'
-      }
-    ];
-
-    /**
-     * 4. 集滿全 6 種植物後的「終極生活綜合總測驗」（5 題跨植物實戰決策）
-     */
-    const finalExamQuestions = [
-      {
-        id: 'fe_1',
-        relatedPlantIds: ['azalea', 'ixora'],
-        question: '【綜合防毒辨識】你在宮燈大道與蛋捲廣場分別看到兩種開花灌木：A 植物葉片有細小絨毛、花朵為大型漏斗狀；B 植物葉片光滑無毛、小花聚成十字圓球團。請問哪一種「花蜜有毒絕對不能吸食」？',
-        options: [
-          'A. A 植物（杜鵑花）全株與花蜜皆含木藜蘆毒素，絕對不可吸食！',
-          'B. B 植物（仙丹花）花蜜有劇毒，杜鵑花可以放心吃。',
-          'C. 兩種都可以直接摘下來泡水喝。'
-        ],
-        correctIndex: 0,
-        explanation: '杜鵑花（宮燈大道，葉有細絨毛）全株與花蜜有毒；仙丹花（蛋捲廣場，葉光滑無毛）則無毒可吸食微量花蜜。'
-      },
-      {
-        id: 'fe_2',
-        relatedPlantIds: ['dragon_juniper', 'ixora', 'terminalia'],
-        question: '【宿舍陽台植栽配置師】大一新生租屋處有一個「日照充足、通風良好」的陽台，想種一盆無毒、耐曬又耐旱的盆栽，下列哪個選擇最理想？',
-        options: [
-          'A. 宮燈大道的小品「龍柏」或蛋捲廣場的「仙丹花」。',
-          'B. 樹高可達十幾公尺的大型落葉喬木「小葉欖仁」或「樟樹」。',
-          'C. 對貓狗具高毒性的「杜鵑花」（室友有養貓）。'
-        ],
-        correctIndex: 0,
-        explanation: '龍柏盆景與仙丹花皆為安全無毒且喜愛日照通風的耐旱植栽，非常適合陽台盆栽養護。'
-      },
-      {
-        id: 'fe_3',
-        relatedPlantIds: ['camphor', 'azalea'],
-        question: '【校園生活安全守則】下列關於宮燈大道與蛋捲廣場植物的居家應用安全原則，何者「完全正確」？',
-        options: [
-          'A. 樟樹落葉雖可自製天然驅蟲香包，但蠶豆症室友同住時應避免使用高濃度樟腦；養貓狗家庭則應避免在室內插植杜鵑花。',
-          'B. 杜鵑花枝葉無毒，剪回家插瓶可以給貓咪當點心啃咬。',
-          'C. 樟樹葉片因為有毒，經過蛋捲廣場時必須全程憋氣。'
-        ],
-        correctIndex: 0,
-        explanation: '樟樹具天然驅蚊價值但需留意蠶豆症使用禁忌；杜鵑花對寵物具高毒性應避免室內擺放。'
-      },
-      {
-        id: 'fe_4',
-        relatedPlantIds: ['terminalia', 'dragon_juniper', 'camellia'],
-        question: '【校園微氣候觀察員】為什麼「蛋捲廣場」風口配置水平分層的「小葉欖仁」，而「宮燈教室」前整排種植圓錐尖塔狀的「龍柏」？',
-        options: [
-          'A. 小葉欖仁小葉與水平分層枝幹能讓強風穿透卸力；龍柏緊密螺旋的鱗狀葉則能降低水分散失、緩衝陣風並吸收道路噪音。',
-          'B. 因為小葉欖仁冬天會開花，龍柏冬天會把葉子全部掉光。',
-          'C. 純粹隨機亂種，與微氣候環境無關。'
-        ],
-        correctIndex: 0,
-        explanation: '植物形態與微氣候高度相扣：強風廣場需要低風阻的水平輪生樹形，而教室前方則需要緊密常綠的防風隔音綠牆。'
-      },
-      {
-        id: 'fe_5',
-        relatedPlantIds: ['dragon_juniper', 'camellia', 'camphor'],
-        question: '【非花期植物辨識大師】即使在沒有開花的季節，你依然能透過樹形與葉片特徵認出植物。下列「特徵配對」何者正確？',
-        options: [
-          'A. 龍柏＝圓錐尖塔樹形與緊密螺旋鱗狀葉；茶花＝葉片互生、厚實油亮革質；樟樹＝葉背離基三出脈且搓揉有香氣。',
-          'B. 龍柏＝離基三出脈；茶花＝葉面長滿細絨毛；樟樹＝葉片十字對生。',
-          'C. 所有植物沒有開花時葉子都長得一模一樣，完全無法分辨。'
-        ],
-        correctIndex: 0,
-        explanation: '掌握樹冠輪廓（圓錐尖塔/水平分層）、葉脈（離基三出脈）、質地（鱗狀葉/革質/絨毛）與氣味，全年 365 天都能輕鬆辨識校園植物！'
-      }
-    ];
-
-    /**
-     * 5. 5 枚實用能力認證徽章與狀態持久化管理
-     */
-    const badgesData = [
-      {
-        id: 'badge_antitoxin',
-        title: '花蜜防毒辨識師',
-        conditionText: '實拍收集「杜鵑花（有毒）」與「仙丹花（無毒）」對比辨識',
-        icon: 'fa-shield-virus',
-        color: 'bg-rose-100 text-rose-700 border-rose-200',
-        check: (state) => Boolean(state.collected['azalea'] && state.collected['ixora'])
-      },
-      {
-        id: 'badge_dorm_green',
-        title: '宿舍陽台綠手指',
-        conditionText: '收集任 2 種適合居家／宿舍陽台盆栽養護的樹種（龍柏、茶花、仙丹花）',
-        icon: 'fa-house-chimney-window',
-        color: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-        check: (state) => {
-          const dormFriendly = ['dragon_juniper', 'camellia', 'ixora'];
-          const count = dormFriendly.filter(id => Boolean(state.collected[id])).length;
-          return count >= 2;
-        }
-      },
-      {
-        id: 'badge_gongdeng',
-        title: '宮燈花廊探索達人',
-        conditionText: '收集完宮燈大道全部 3 種代表植物（杜鵑花、龍柏、茶花）',
-        icon: 'fa-sun',
-        color: 'bg-amber-100 text-amber-700 border-amber-200',
-        check: (state) => ['azalea', 'dragon_juniper', 'camellia'].every(id => Boolean(state.collected[id]))
-      },
-      {
-        id: 'badge_eggroll',
-        title: '蛋捲廣場風場觀察員',
-        conditionText: '收集完蛋捲廣場全部 3 種代表植物（小葉欖仁、仙丹花、樟樹）',
-        icon: 'fa-wind',
-        color: 'bg-sky-100 text-sky-700 border-sky-200',
-        check: (state) => ['terminalia', 'ixora', 'camphor'].every(id => Boolean(state.collected[id]))
-      },
-      {
-        id: 'badge_all_master',
-        title: '宮燈×蛋捲全圖鑑制霸',
-        conditionText: '實拍收集兩大區域全部 6 種代表植物',
-        icon: 'fa-crown',
-        color: 'bg-purple-100 text-purple-700 border-purple-200',
-        check: (state) => Object.keys(state.collected).length >= 6
-      }
-    ];
-
-    const STORAGE_KEY = 'tku_plant_explorer_v4_authentic';
-    const defaultState = {
-      collected: {},
-      quizScore: 0,
-      quizAnswers: {},
-      finalExamAnswers: {},
-      finalExamCompleted: false,
-      unlockedBadges: []
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(defaultState)),
-          ...parsed,
-          collected: parsed.collected || {},
-          quizAnswers: parsed.quizAnswers || {},
-          finalExamAnswers: parsed.finalExamAnswers || {},
-          unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
-        };
-      } catch (e) {
-        console.error('讀取進度失敗:', e);
-        return JSON.parse(JSON.stringify(defaultState));
-      }
-    }
-
-    let appState = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        updateHeaderProgress();
-      } catch (e) {
-        console.error('儲存進度失敗:', e);
-        showToast('儲存空間已滿，建議先清除部分舊紀錄', 'fa-triangle-exclamation', 'text-amber-400');
-      }
-    }
-
-    function evaluateBadges(notifyNew = false) {
-      const newlyUnlocked = [];
-      const currentUnlocked = [];
-
-      badgesData.forEach(badge => {
-        if (badge.check(appState)) {
-          currentUnlocked.push(badge.id);
-          if (!appState.unlockedBadges.includes(badge.id)) {
-            newlyUnlocked.push(badge);
+function renderModalQuizzes(plant) {
+  const area = document.getElementById("modalQuizArea");
+  area.innerHTML = plant.quizzes.map((qObj, qIdx) => {
+    const indexedOpts = qObj.opts.map((text, origIdx) => ({ text, origIdx }));
+    const chosen = tempQuizAnswers[qIdx];
+    return `
+      <div class="quiz-box">
+        <div class="quiz-q">${qObj.q}</div>
+        ${indexedOpts.map(o => {
+          let cls = "quiz-opt";
+          if (chosen !== undefined) {
+            if (o.origIdx === qObj.ans) cls += " correct";
+            else if (o.origIdx === chosen) cls += " wrong";
           }
-        }
-      });
-
-      appState.unlockedBadges = currentUnlocked;
-      saveState();
-
-      if (notifyNew && newlyUnlocked.length > 0) {
-        setTimeout(() => {
-          showToast(`🏅 解鎖新認證徽章：「${newlyUnlocked[0].title}」！`, 'fa-award', 'text-amber-300');
-        }, 600);
-      }
-    }
-
-    // 全域互動狀態變數
-    let currentPage = 'home';
-    let lastFrontendPage = 'home';
-    let currentDexFilter = '全部';
-    let selectedDetailPlantId = 'azalea';
-    let selectedDetailTab = 'microclimate';
-    let showingReferenceToggle = false;
-
-    let pendingPhotoBase64 = '';
-    let pendingQuickZoneFilter = '全部';
-    let pendingSelectedPlantId = 'azalea';
-    let matchedPlantForRecord = null;
-    let selectedRecordTags = [];
-
-    let postRecordPlantId = 'azalea';
-    let postRecordQuizIndex = 0;
-    let pendingConfirmAction = null;
-    let shuffledOptionsCache = {};
-
-    function getShuffledOptionOrder(questionKey, optionCount) {
-      if (!shuffledOptionsCache[questionKey] || shuffledOptionsCache[questionKey].length !== optionCount) {
-        const indices = Array.from({ length: optionCount }, (_, i) => i);
-        for (let i = indices.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [indices[i], indices[j]] = [indices[j], indices[i]];
-        }
-        shuffledOptionsCache[questionKey] = indices;
-      }
-      return shuffledOptionsCache[questionKey];
-    }
-
-    function formatDisplayOption(optText, displayIndex) {
-      const letters = ['A', 'B', 'C', 'D'];
-      const cleaned = optText.replace(/^[A-D]\.\s*/, '');
-      return `${letters[displayIndex]}. ${cleaned}`;
-    }
-
-    /**
-     * 6. HTML5 Canvas 圖片壓縮（寬度限制 600px，JPEG 品質 0.7）轉 Base64
-     */
-    function compressImageToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            const maxWidth = 600;
-            let width = img.width;
-            let height = img.height;
-
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
-            resolve(compressedDataUrl);
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    /**
-     * 7. 導覽與提示 UI 工具
-     */
-    let toastTimer = null;
-    function showToast(message, iconClass = 'fa-circle-check', iconColor = 'text-emerald-400') {
-      const box = document.getElementById('toast-box');
-      const icon = document.getElementById('toast-icon');
-      const text = document.getElementById('toast-text');
-      if (!box || !icon || !text) return;
-
-      text.textContent = message;
-      icon.className = `fa-solid ${iconClass} ${iconColor} text-sm`;
-      box.classList.remove('opacity-0', '-translate-y-2');
-      box.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.remove('opacity-100', 'translate-y-0');
-        box.classList.add('opacity-0', '-translate-y-2');
-      }, 2800);
-    }
-
-    function updateHeaderProgress() {
-      const count = Object.keys(appState.collected).length;
-      const el = document.getElementById('header-count');
-      if (el) el.textContent = `${count} / ${plantsData.length}`;
-    }
-
-    function toggleAdminView() {
-      if (currentPage === 'admin') {
-        switchPage(lastFrontendPage || 'home');
-      } else {
-        lastFrontendPage = currentPage;
-        switchPage('admin');
-      }
-    }
-
-    function updateAdminHeaderUI(isAdmin) {
-      const btn = document.getElementById('admin-toggle-btn');
-      const label = document.getElementById('admin-toggle-label');
-      const icon = document.getElementById('admin-toggle-icon');
-      const bottomNav = document.getElementById('bottom-nav');
-      const main = document.getElementById('main-content');
-
-      if (!btn || !label || !icon) return;
-
-      if (isAdmin) {
-        btn.classList.remove('bg-white', 'text-ink', 'border-[#E5E0D8]');
-        btn.classList.add('bg-ink', 'text-white', 'border-ink');
-        icon.className = 'fa-solid fa-mobile-screen-button text-[11px] text-emerald-400';
-        label.textContent = '返回前台';
-        if (bottomNav) bottomNav.classList.add('hidden');
-        if (main) {
-          main.classList.remove('pb-24');
-          main.classList.add('pb-10');
-        }
-      } else {
-        btn.classList.remove('bg-ink', 'text-white', 'border-ink');
-        btn.classList.add('bg-white', 'text-ink', 'border-[#E5E0D8]');
-        icon.className = 'fa-solid fa-database text-[11px] text-morandi';
-        label.textContent = '後台數據';
-        if (bottomNav) bottomNav.classList.remove('hidden');
-        if (main) {
-          main.classList.remove('pb-10');
-          main.classList.add('pb-24');
-        }
-      }
-    }
-
-    function openConfirmModal(options = {}) {
-      const modal = document.getElementById('confirm-modal');
-      const titleEl = document.getElementById('confirm-title');
-      const descEl = document.getElementById('confirm-desc');
-      const iconEl = document.getElementById('confirm-icon');
-      const btnEl = document.getElementById('confirm-action-btn');
-
-      titleEl.textContent = options.title || '清除所有實拍與作答紀錄？';
-      descEl.textContent = options.desc || '這將清除所有真實拍攝照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。';
-      iconEl.className = `fa-solid ${options.icon || 'fa-rotate-left'}`;
-      btnEl.textContent = options.confirmText || '確定清除';
-      pendingConfirmAction = options.onConfirm || confirmResetAll;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeConfirmModal() {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      pendingConfirmAction = null;
-    }
-
-    function executeConfirmAction() {
-      const action = pendingConfirmAction;
-      closeConfirmModal();
-      if (typeof action === 'function') {
-        action();
-      }
-    }
-
-    function confirmResetAll() {
-      localStorage.removeItem(STORAGE_KEY);
-      appState = JSON.parse(JSON.stringify(defaultState));
-      pendingPhotoBase64 = '';
-      updateHeaderProgress();
-      showToast('已清除所有實拍與測驗紀錄', 'fa-rotate-left', 'text-sky-400');
-      if (currentPage === 'admin') {
-        renderAdminPage(document.getElementById('main-content'));
-      } else {
-        switchPage('home');
-      }
-    }
-
-    function promptRecollectSinglePlant(plantId) {
-      const plant = plantsData.find(p => p.id === plantId);
-      if (!plant) return;
-
-      openConfirmModal({
-        title: `重新收集「${plant.name}」？`,
-        desc: `這將清除「${plant.name}」目前的實拍照片、觀察筆記與此植物的 2 道問答紀錄，讓你可以重新拍攝解鎖並再次挑戰測驗（其他植物進度不受影響）。`,
-        icon: 'fa-camera-rotate',
-        confirmText: '清除並重新拍攝',
-        onConfirm: () => executeRecollectSinglePlant(plantId)
-      });
-    }
-
-    function executeRecollectSinglePlant(plantId, redirectToCamera = true) {
-      const plant = plantsData.find(p => p.id === plantId);
-      if (!plant) return;
-
-      delete appState.collected[plantId];
-
-      const plantQs = quizData.filter(q => q.plantId === plantId);
-      plantQs.forEach(q => {
-        delete appState.quizAnswers[q.id];
-      });
-
-      let recalculatedScore = 0;
-      quizData.forEach(q => {
-        if (appState.quizAnswers[q.id] === q.correctIndex) {
-          recalculatedScore += 1;
-        }
-      });
-      appState.quizScore = recalculatedScore;
-
-      if (Object.keys(appState.collected).length < plantsData.length) {
-        appState.finalExamCompleted = false;
-      }
-      evaluateBadges(false);
-      saveState();
-
-      if (redirectToCamera) {
-        pendingPhotoBase64 = '';
-        pendingQuickZoneFilter = '全部';
-        pendingSelectedPlantId = plant.id;
-        showingReferenceToggle = false;
-
-        showToast(`已清除「${plant.name}」紀錄，請重新實拍收集！`, 'fa-camera-rotate', 'text-sky-400');
-        switchPage('camera', { presetPlantId: plant.id });
-      } else {
-        showToast(`已從後台移除「${plant.name}」真實資料紀錄`, 'fa-trash-can', 'text-amber-400');
-        if (currentPage === 'admin') {
-          renderAdminPage(document.getElementById('main-content'));
-        }
-      }
-    }
-
-    function switchPage(pageName, params = {}) {
-      currentPage = pageName;
-      if (pageName !== 'admin') {
-        lastFrontendPage = pageName;
-      }
-
-      updateAdminHeaderUI(pageName === 'admin');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const target = btn.getAttribute('data-nav');
-        if (target === 'camera') return;
-        if (target === pageName || (pageName === 'detail' && target === 'dex') || (pageName === 'record' && target === 'camera')) {
-          btn.classList.remove('text-muted');
-          btn.classList.add('text-morandi', 'font-bold');
-        } else {
-          btn.classList.remove('text-morandi', 'font-bold');
-          btn.classList.add('text-muted');
-        }
-      });
-
-      const main = document.getElementById('main-content');
-      if (!main) return;
-
-      if (params.dexFilter) currentDexFilter = params.dexFilter;
-      if (params.plantId) {
-        selectedDetailPlantId = params.plantId;
-        selectedDetailTab = 'microclimate';
-        showingReferenceToggle = false;
-      }
-
-      if (pageName === 'home') renderHomePage(main);
-      else if (pageName === 'camera') renderCameraPage(main, params);
-      else if (pageName === 'record') renderRecordPage(main);
-      else if (pageName === 'dex') renderDexPage(main);
-      else if (pageName === 'detail') renderDetailPage(main);
-      else if (pageName === 'quiz') renderQuizPage(main);
-      else if (pageName === 'badges') renderBadgesPage(main);
-      else if (pageName === 'admin') renderAdminPage(main);
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /**
-     * 8. 頁面 1：前台首頁（探索總覽）
-     */
-    function renderHomePage(container) {
-      const collectedCount = Object.keys(appState.collected).length;
-      const totalCount = plantsData.length;
-      const percent = Math.round((collectedCount / totalCount) * 100);
-
-      const zones = [
-        {
-          name: '宮燈大道',
-          subtitle: '向陽開闊花廊 · 平坦好走好拍攝',
-          desc: '日照充足、步道寬敞安全，適合近距離觀察與拍攝觀花灌木與宮燈教室迎賓綠籬（杜鵑花、龍柏、茶花）。',
-          icon: 'fa-sun',
-          badgeBg: 'bg-amber-100 text-amber-700'
-        },
-        {
-          name: '蛋捲廣場',
-          subtitle: '書卷廣場與商管周邊 · 開闊風口植栽',
-          desc: '建築物間開闊迎風廣場，動線平緩易取景，配置抗強風水平分層樹種與防蚊防風林（小葉欖仁、仙丹花、樟樹）。',
-          icon: 'fa-wind',
-          badgeBg: 'bg-sky-100 text-sky-700'
-        }
-      ];
-
-      container.innerHTML = `
-        <div class="p-4 md:p-6 space-y-4 md:space-y-6 page-enter">
-          <!-- 頂部 Banner -->
-          <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-morandi to-morandi-dark p-5 md:p-7 text-white shadow-md">
-            <div class="absolute -right-8 -bottom-8 w-36 h-36 md:w-52 md:h-52 rounded-full bg-white/10"></div>
-            <div class="relative z-10">
-              <div class="flex flex-wrap items-center gap-1.5 mb-2">
-                <span class="inline-block bg-white/20 backdrop-blur-xs text-[11px] md:text-xs font-semibold px-2.5 py-0.5 rounded-full">
-                  <i class="fa-solid fa-location-dot mr-1"></i>淡江大學淡水校園 · 宮燈大道 × 蛋捲廣場
-                </span>
-                <span class="inline-block bg-emerald-500/30 border border-white/25 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                  <i class="fa-solid fa-mobile-screen mr-1"></i>前台探索端
-                </span>
-              </div>
-              <h2 class="text-lg md:text-2xl font-bold leading-snug tracking-tight">
-                淡江校園生態與生活植物智慧圖鑑
-              </h2>
-              <p class="text-xs md:text-sm text-white/90 mt-1.5 leading-relaxed">
-                在平坦好拍的宮燈大道與蛋捲廣場，實地拍下校園植物並即時同步至後台資料庫
-              </p>
-            </div>
-          </section>
-
-          <!-- 電腦版雙欄並排：進度卡片 + 主行動按鈕區 -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            <!-- 總收集進度卡片 -->
-            <section class="md:col-span-2 bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-[#EAE5DC] flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
-                    <i class="fa-solid fa-seedling text-morandi"></i>我的實拍植物收集進度
-                  </span>
-                  <span class="text-sm md:text-base font-bold text-morandi-dark">${collectedCount} / ${totalCount} <span class="text-xs font-normal text-muted">種植物</span></span>
-                </div>
-                <div class="w-full h-2.5 md:h-3 bg-cream rounded-full overflow-hidden">
-                  <div class="h-full bg-morandi rounded-full transition-all duration-500" style="width: ${percent}%"></div>
-                </div>
-              </div>
-              <div class="mt-3 flex items-center justify-between text-[11px] md:text-xs text-muted">
-                <span>${collectedCount === 0 ? '尚未拍攝任何植物，請至現場實拍以建立真實紀錄！' : collectedCount === totalCount ? '🎉 恭喜集滿全部 6 種淡江代表植物！' : `已完成 ${percent}%，實拍照片已同步至後台資料庫`}</span>
-                ${collectedCount > 0 ? `<button onclick="switchPage('badges'); openShareCardModal();" class="text-morandi-dark font-bold underline shrink-0 ml-2">生成成果卡</button>` : ''}
-              </div>
-              ${collectedCount === totalCount ? `
-                <button onclick="openFinalExamModal()" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-                  <i class="fa-solid fa-crown"></i>
-                  <span>${appState.finalExamCompleted ? '再次挑戰：全圖鑑終極生活總測驗' : '解鎖挑戰：開啟全圖鑑終極生活總測驗！'}</span>
-                </button>
-              ` : ''}
-            </section>
-
-            <!-- 主行動按鈕 (CTA) -->
-            <button onclick="switchPage('camera')" class="w-full py-4 md:py-5 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm md:text-base shadow-lg shadow-morandi/25 flex flex-row md:flex-col items-center justify-center gap-2.5 active:scale-[0.98] transition">
-              <div class="w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/20 flex items-center justify-center">
-                <i class="fa-solid fa-camera text-base md:text-lg"></i>
-              </div>
-              <span>開啟相機實拍植物</span>
-            </button>
-          </div>
-
-          <!-- 兩大微氣候區域探索卡片（電腦版雙欄並排） -->
-          <section class="space-y-3 pt-1">
-            <div class="flex items-center justify-between px-0.5">
-              <h3 class="text-sm md:text-base font-bold text-ink">兩大校園平緩好拍探索區</h3>
-              <span class="text-[11px] md:text-xs text-muted">點擊篩選區域圖鑑</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              ${zones.map(z => {
-                const zonePlants = plantsData.filter(p => p.zone === z.name);
-                const zoneCollected = zonePlants.filter(p => Boolean(appState.collected[p.id])).length;
-                return `
-                  <div onclick="switchPage('dex', { dexFilter: '${z.name}' })" class="bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-[#EAE5DC] hover:border-morandi/50 active:scale-[0.99] transition cursor-pointer flex items-start gap-3.5">
-                    <div class="w-11 h-11 rounded-xl ${z.badgeBg} flex items-center justify-center shrink-0 mt-0.5">
-                      <i class="fa-solid ${z.icon} text-base"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between gap-2">
-                        <h4 class="text-sm md:text-base font-bold text-ink truncate">${z.name}</h4>
-                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-morandi-dark shrink-0">
-                          ${zoneCollected}/${zonePlants.length} 已拍
-                        </span>
-                      </div>
-                      <div class="text-[11px] font-medium text-morandi-dark mt-0.5">${z.subtitle}</div>
-                      <p class="text-xs text-muted mt-1.5 leading-relaxed">${z.desc}</p>
-                    </div>
-                    <i class="fa-solid fa-chevron-right text-xs text-muted/60 self-center"></i>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
-
-          <!-- 底部前後台切換與清除入口 -->
-          <div class="pt-4 pb-2 flex items-center justify-center gap-4 text-[11px]">
-            <button onclick="switchPage('admin')" class="text-morandi-dark hover:underline font-semibold py-1 px-2">
-              <i class="fa-solid fa-database mr-1"></i>切換至後台資料畫面
-            </button>
-            <span class="text-muted/40">|</span>
-            <button onclick="openConfirmModal()" class="text-muted/70 hover:text-rose-600 underline transition py-1 px-2">
-              清除全部實拍紀錄
-            </button>
-          </div>
+          return `<button type="button" class="${cls}" onclick="answerModalQuiz(${qIdx}, ${o.origIdx})">${o.text}</button>`;
+        }).join("")}
+        <div class="quiz-exp ${chosen !== undefined ? 'show' : ''}">
+          💡 <strong>冷知識揭曉：</strong>${qObj.exp}
         </div>
-      `;
+      </div>
+    `;
+  }).join("");
+}
+
+function answerModalQuiz(qIdx, origIdx) {
+  tempQuizAnswers[qIdx] = origIdx;
+  const plant = PLANTS.find(p => p.id === activePlantId);
+  renderModalQuizzes(plant);
+}
+
+function savePlantRecord() {
+  const user = getActiveUser();
+  const plant = PLANTS.find(p => p.id === activePlantId);
+  if (!tempPhotoData) {
+    alert("請先「開啟相機現場實拍」或「從相簿選取實拍照」（嚴禁無照片送出）！");
+    return;
+  }
+  if (Object.keys(tempQuizAnswers).length < plant.quizzes.length) {
+    alert("請先完成本植物的 2 題趣味冷知識小測驗！");
+    return;
+  }
+  let score = 0;
+  plant.quizzes.forEach((q, idx) => {
+    if (tempQuizAnswers[idx] === q.ans) score++;
+  });
+
+  const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+  user.records[plant.id] = {
+    photo: tempPhotoData,
+    note: document.getElementById("noteInput").value.trim() || `於${plant.spot}完成現場觀察`,
+    tags: document.getElementById("tagInput").value.trim(),
+    quizAnswers: tempQuizAnswers,
+    quizScore: score,
+    timestamp: nowStr
+  };
+  user.lastActive = nowStr;
+  inspectedAdminUserId = user.id;
+  saveDB();
+  closeModal();
+}
+
+function clearSinglePlant() {
+  if (!confirm("確定要清除這筆植物實拍紀錄並重新收集嗎？")) return;
+  const user = getActiveUser();
+  delete user.records[activePlantId];
+  user.finalPassed = false;
+  saveDB();
+  closeModal();
+}
+
+function renderFinalQuiz() {
+  const user = getActiveUser();
+  const container = document.getElementById("finalQuizContainer");
+  const count = Object.keys(user.records).length;
+  if (count < PLANTS.length) {
+    container.innerHTML = `<p style="color:var(--danger); font-weight:600;">【${user.name}】目前僅收集 ${count} / ${PLANTS.length} 種植物，請先完成所有實地拍攝與冷知識小測驗後再來挑戰！</p>`;
+    return;
+  }
+  container.innerHTML = FINAL_QUIZ.map((item, idx) => `
+    <div class="quiz-box">
+      <div class="quiz-q">${item.q}</div>
+      ${item.opts.map((opt, oIdx) => `
+        <label style="display:block; margin:6px 0; font-size:0.88rem; cursor:pointer;">
+          <input type="radio" name="fq_${idx}" value="${oIdx}" /> ${opt}
+        </label>
+      `).join("")}
+    </div>
+  `).join("") + `<button class="btn btn-primary" style="width:100%;" onclick="submitFinalQuiz()">送出畢業總測驗並寫入後台</button><div id="finalResultBox" style="margin-top:14px;"></div>`;
+}
+
+function submitFinalQuiz() {
+  let score = 0;
+  for (let i = 0; i < FINAL_QUIZ.length; i++) {
+    const picked = document.querySelector(`input[name="fq_${i}"]:checked`);
+    if (!picked) {
+      alert(`請完成第 ${i + 1} 題再送出！`);
+      return;
     }
+    if (Number(picked.value) === FINAL_QUIZ[i].ans) score++;
+  }
+  const user = getActiveUser();
+  user.finalPassed = score >= 4;
+  user.finalScore = score;
+  user.lastActive = new Date().toLocaleString("zh-TW", { hour12: false });
+  saveDB();
 
-    /**
-     * 9. 頁面 2：相機辨識頁（實地拍攝＋直覺看圖點選配對）
-     */
-    function renderCameraPage(container, params = {}) {
-      if (params.presetPlantId) {
-        const target = plantsData.find(p => p.id === params.presetPlantId);
-        if (target) {
-          pendingSelectedPlantId = target.id;
-          pendingQuickZoneFilter = '全部';
-        }
-      }
+  const resBox = document.getElementById("finalResultBox");
+  resBox.innerHTML = `
+    <div style="background:#eef3ee; border:1px solid var(--primary); border-radius:12px; padding:16px;">
+      <h3 style="color:var(--primary-dark); margin-bottom:6px;">
+        ${score >= 4 ? `🎉 恭喜 ${user.name} 通過！淡江冷知識植物王認證成功` : "💪 再接再厲！答對 4 題以上即可獲得畢業認證"}
+      </h3>
+      <p style="font-size:0.9rem;">總測驗得分：<strong>${score} / 5 題</strong>（已自動同步至全體後台資料庫）</p>
+    </div>
+  `;
+}
 
-      const quickZones = ['全部', '宮燈大道', '蛋捲廣場'];
-      const candidatePlants = pendingQuickZoneFilter === '全部'
-        ? plantsData
-        : plantsData.filter(p => p.zone === pendingQuickZoneFilter);
-
-      if (!candidatePlants.some(p => p.id === pendingSelectedPlantId)) {
-        pendingSelectedPlantId = candidatePlants[0]?.id || plantsData[0].id;
-      }
-
-      const selectedPlantObj = plantsData.find(p => p.id === pendingSelectedPlantId) || plantsData[0];
-
-      container.innerHTML = `
-        <div class="p-4 md:p-6 space-y-4 page-enter">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base md:text-lg font-bold text-ink">實地拍攝與快速配對</h2>
-              <p class="text-xs text-muted">拍下真實照片後，直接點選對應植物並同步寫入資料庫</p>
-            </div>
-            <span class="text-[11px] bg-softpink-light text-softpink-dark font-bold px-2.5 py-1 rounded-full">僅限真實拍攝</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-            <!-- 步驟 1：實地拍攝／選圖 -->
-            <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-ink flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full bg-morandi text-white text-[11px] flex items-center justify-center">1</span>
-                  拍下眼前的校園植物
-                </span>
-                ${pendingPhotoBase64 ? `<span class="text-[11px] text-emerald-600 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>已載入實拍照</span>` : ''}
-              </div>
-
-              <!-- 照片預覽框 -->
-              <div class="relative w-full h-48 md:h-64 rounded-2xl bg-cream border-2 border-dashed border-[#D5CEC2] overflow-hidden flex flex-col items-center justify-center">
-                ${pendingPhotoBase64 ? `
-                  <img src="${pendingPhotoBase64}" alt="實拍預覽" class="w-full h-full object-cover" />
-                  <button type="button" onclick="pendingPhotoBase64=''; renderCameraPage(document.getElementById('main-content'))" class="absolute top-2.5 right-2.5 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-xs">
-                    <i class="fa-solid fa-xmark mr-1"></i>重拍
-                  </button>
-                ` : `
-                  <div class="text-center p-4">
-                    <div class="w-12 h-12 rounded-2xl bg-morandi-light text-morandi mx-auto flex items-center justify-center mb-2">
-                      <i class="fa-solid fa-camera text-xl"></i>
-                    </div>
-                    <p class="text-xs font-semibold text-ink">尚未拍攝植物照片</p>
-                    <p class="text-[11px] text-muted mt-0.5">點擊下方按鈕開啟相機或從相簿選取實拍照片</p>
-                  </div>
-                `}
-              </div>
-
-              <!-- 原生相機輸入與純相簿上傳按鈕 -->
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button type="button" onclick="openLiveCamera()" class="py-3.5 px-3 rounded-xl bg-morandi hover:bg-morandi-dark text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition">
-                  <i class="fa-solid fa-camera"></i>
-                  <span>開啟相機拍照</span>
-                </button>
-                <label class="py-3.5 px-3 rounded-xl bg-cream hover:bg-[#EDE8DF] border border-[#D5CEC2] text-ink font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition">
-                  <i class="fa-solid fa-images text-morandi-dark"></i>
-                  <span>從相簿選擇照片</span>
-                  <input id="album-file-input" type="file" accept="image/*" onchange="handlePhotoSelected(event)" class="hidden" />
-                </label>
-              </div>
-              <input id="native-camera-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" class="hidden" />
-            </section>
-
-            <!-- 步驟 2：看圖一鍵點選配對植物 -->
-            <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-ink flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full bg-morandi text-white text-[11px] flex items-center justify-center">2</span>
-                  點選你拍到的是哪一種植物？
-                </span>
-                <span class="text-[11px] font-bold text-morandi-dark">已選：${selectedPlantObj.name}</span>
-              </div>
-
-              <!-- 位置快速篩選膠囊 -->
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                ${quickZones.map(z => `
-                  <button type="button" onclick="pendingQuickZoneFilter = '${z}'; renderCameraPage(document.getElementById('main-content'))" class="px-3 py-1 rounded-full text-[11px] whitespace-nowrap transition ${pendingQuickZoneFilter === z ? 'bg-morandi-light text-morandi-dark font-bold border border-morandi/40' : 'bg-cream text-muted'}">
-                    ${z === '全部' ? '全部 6 種' : z}
-                  </button>
-                `).join('')}
-              </div>
-
-              <!-- 視覺圖卡網格 -->
-              <div class="grid grid-cols-3 gap-2">
-                ${candidatePlants.map(item => {
-                  const isSelected = pendingSelectedPlantId === item.id;
-                  const alreadyOwned = Boolean(appState.collected[item.id]);
-                  return `
-                    <button type="button" onclick="pendingSelectedPlantId = '${item.id}'; renderCameraPage(document.getElementById('main-content'))" class="relative rounded-2xl overflow-hidden border-2 text-left transition active:scale-95 ${isSelected ? 'border-morandi ring-2 ring-morandi/25 bg-morandi-light/40 shadow-xs' : 'border-[#EAE5DC] bg-cream/40 opacity-85 hover:opacity-100'}">
-                      <div class="h-16 w-full bg-white overflow-hidden relative">
-                        <img src="${item.referenceImg}" alt="${item.name}" class="w-full h-full object-cover" />
-                        ${isSelected ? `
-                          <span class="absolute top-1 right-1 w-5 h-5 rounded-full bg-morandi text-white flex items-center justify-center text-[10px] shadow">
-                            <i class="fa-solid fa-check"></i>
-                          </span>
-                        ` : alreadyOwned ? `
-                          <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-emerald-600/90 text-white text-[8px] font-bold">
-                            已收集
-                          </span>
-                        ` : ''}
-                      </div>
-                      <div class="p-1.5">
-                        <div class="text-xs font-bold text-ink truncate">${item.name}</div>
-                        <div class="text-[9px] text-muted truncate">${item.zone}</div>
-                      </div>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              <div class="bg-cream rounded-xl p-2.5 text-[11px] text-ink flex items-start gap-2">
-                <i class="fa-solid fa-eye text-morandi mt-0.5 shrink-0"></i>
-                <span><strong>快速確認：</strong>${selectedPlantObj.featureLabel}</span>
-              </div>
-            </section>
-          </div>
-
-          <button type="button" onclick="submitCameraAnalysis()" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
-            <i class="fa-solid fa-sparkles"></i>
-            <span>確認為「${selectedPlantObj.name}」並建立觀察卡</span>
-          </button>
+function renderBadges() {
+  const user = getActiveUser();
+  const grid = document.getElementById("badgeGrid");
+  grid.innerHTML = BADGES.map(b => {
+    const unlocked = b.check(user.records, user);
+    return `
+      <div class="badge-item ${unlocked ? 'unlocked' : ''}">
+        <div class="badge-icon">${b.icon}</div>
+        <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">${b.title}</div>
+        <div style="font-size:0.8rem; color:var(--muted);">${b.desc}</div>
+        <div style="margin-top:8px; font-size:0.75rem; font-weight:600; color:${unlocked ? 'var(--success)' : 'var(--muted)'};">
+          ${unlocked ? "✓ 已解鎖" : "未解鎖"}
         </div>
-      `;
-    }
-
-    async function handlePhotoSelected(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      try {
-        showToast('正在壓縮並最佳化實拍照片...', 'fa-spinner fa-spin', 'text-sky-400');
-        pendingPhotoBase64 = await compressImageToBase64(file);
-        renderCameraPage(document.getElementById('main-content'));
-        showToast('實拍照片已準備就緒！');
-      } catch (err) {
-        console.error(err);
-        showToast('照片讀取失敗，請重新選擇', 'fa-circle-xmark', 'text-rose-400');
-      }
-    }
-
-    /**
-     * 內建 WebRTC 即時相機控制
-     */
-    let liveCameraStream = null;
-    let currentFacingMode = 'environment';
-
-    async function openLiveCamera() {
-      const modal = document.getElementById('live-camera-modal');
-      const video = document.getElementById('live-camera-video');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('此瀏覽器不支援直接呼叫鏡頭，請改用右側相簿按鈕', 'fa-triangle-exclamation', 'text-amber-400');
-        document.getElementById('native-camera-input')?.click();
-        return;
-      }
-
-      try {
-        stopLiveCameraStream();
-        liveCameraStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: currentFacingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 960 }
-          },
-          audio: false
-        });
-        video.srcObject = liveCameraStream;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } catch (err) {
-        console.warn('無法開啟即時相機:', err);
-        showToast('無法開啟鏡頭（請確認網址為 https 或允許相機權限），為您開啟系統相機', 'fa-camera', 'text-amber-400');
-        document.getElementById('native-camera-input')?.click();
-      }
-    }
-
-    function stopLiveCameraStream() {
-      if (liveCameraStream) {
-        liveCameraStream.getTracks().forEach(track => track.stop());
-        liveCameraStream = null;
-      }
-    }
-
-    function closeLiveCamera() {
-      stopLiveCameraStream();
-      const modal = document.getElementById('live-camera-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function switchCameraFacing() {
-      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
-      await openLiveCamera();
-    }
-
-    function captureLivePhoto() {
-      const video = document.getElementById('live-camera-video');
-      if (!video || !video.videoWidth) return;
-
-      const maxWidth = 600;
-      let width = video.videoWidth;
-      let height = video.videoHeight;
-      if (width > maxWidth) {
-        height = Math.round((height * maxWidth) / width);
-        width = maxWidth;
-      }
-
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, width, height);
-
-      pendingPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
-      closeLiveCamera();
-      renderCameraPage(document.getElementById('main-content'));
-      showToast('現場實拍成功！已載入照片');
-    }
-
-    function submitCameraAnalysis() {
-      if (!pendingPhotoBase64) {
-        showToast('請先拍攝或選取一張植物實拍照！', 'fa-camera', 'text-amber-400');
-        return;
-      }
-
-      const matched = plantsData.find(p => p.id === pendingSelectedPlantId) || plantsData[0];
-
-      matchedPlantForRecord = matched;
-      selectedRecordTags = [...(matched.suggestedTags || [])];
-
-      const overlay = document.getElementById('analyzing-overlay');
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
-
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-        switchPage('record');
-      }, 800);
-    }
-
-    /**
-     * 10. 頁面 3：辨識結果與微觀察記錄頁
-     */
-    function renderRecordPage(container) {
-      const plant = matchedPlantForRecord || plantsData[0];
-      const allTags = ['#有毒勿碰', '#適合放宿舍', '#降溫遮蔭', '#天然防蟲', '#香味療癒'];
-      const existingNote = appState.collected[plant.id]?.note || '';
-
-      container.innerHTML = `
-        <div class="p-4 space-y-4 page-enter">
-          <button onclick="switchPage('camera')" class="text-xs text-morandi-dark font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-left"></i>重新拍攝或調整選擇
-          </button>
-
-          <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EAE5DC]">
-            <div class="relative h-60 bg-ink">
-              <img src="${pendingPhotoBase64}" alt="你的實拍照片" class="w-full h-full object-cover" />
-              <div class="absolute top-3 left-3 bg-morandi/95 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
-                <i class="fa-solid fa-camera mr-1"></i>你的實地拍攝封面
-              </div>
-              <div class="absolute bottom-3 right-3 w-24 rounded-xl overflow-hidden border-2 border-white shadow-lg bg-white">
-                <img src="${plant.referenceImg}" alt="標準參考圖" class="w-full h-14 object-cover" />
-                <div class="bg-ink/85 text-white text-[9px] text-center py-0.5 font-medium">標準參考圖</div>
-              </div>
-            </div>
-
-            <div class="p-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] font-semibold text-morandi-dark">${plant.zone} · ${plant.type}</span>
-                  <h2 class="text-xl font-bold text-ink mt-0.5">${plant.name}</h2>
-                </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full ${plant.isToxic ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                  ${plant.isToxic ? '⚠️ 具毒性警示' : '✅ 安全無毒'}
-                </span>
-              </div>
-              <p class="text-xs text-muted mt-2 leading-relaxed">${plant.appearance}</p>
-            </div>
-          </section>
-
-          <section class="bg-softpink-light border border-softpink rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-softpink-dark font-bold text-xs mb-1.5">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <span>實地微觀察任務（看著眼前的實體植物）</span>
-            </div>
-            <p class="text-xs text-ink leading-relaxed font-medium">
-              ${plant.observationTask}
-            </p>
-          </section>
-
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3.5">
-            <div>
-              <label class="block text-xs font-bold text-ink mb-2">勾選你的生活應用標籤（可多選）：</label>
-              <div class="flex flex-wrap gap-2">
-                ${allTags.map(tag => {
-                  const active = selectedRecordTags.includes(tag);
-                  return `
-                    <button type="button" onclick="toggleRecordTag('${tag}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition border ${active ? 'bg-morandi text-white border-morandi shadow-2xs' : 'bg-cream text-muted border-[#E5E0D8]'}">
-                      ${tag}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <div>
-              <label for="observation-note-input" class="block text-xs font-bold text-ink mb-1.5">
-                我的實地觀察心得筆記：
-              </label>
-              <textarea id="observation-note-input" rows="3" placeholder="寫下你摸到葉片的觸感、聞到的氣味，或發現的校園角落細節..." class="w-full rounded-xl bg-cream border border-[#E5E0D8] p-3 text-xs text-ink focus:outline-none focus:border-morandi">${existingNote}</textarea>
-            </div>
-          </section>
-
-          <button type="button" onclick="saveObservationRecord()" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
-            <i class="fa-solid fa-bookmark"></i>
-            <span>儲存並同步至前台圖鑑與後台資料庫</span>
-          </button>
-        </div>
-      `;
-    }
-
-    function toggleRecordTag(tag) {
-      if (selectedRecordTags.includes(tag)) {
-        selectedRecordTags = selectedRecordTags.filter(t => t !== tag);
-      } else {
-        selectedRecordTags.push(tag);
-      }
-      const noteInput = document.getElementById('observation-note-input');
-      const currentText = noteInput ? noteInput.value : '';
-      renderRecordPage(document.getElementById('main-content'));
-      const restoredInput = document.getElementById('observation-note-input');
-      if (restoredInput) restoredInput.value = currentText;
-    }
-
-    function saveObservationRecord() {
-      const plant = matchedPlantForRecord || plantsData[0];
-      const noteEl = document.getElementById('observation-note-input');
-      const noteText = noteEl && noteEl.value.trim()
-        ? noteEl.value.trim()
-        : `於${plant.zone}實地觀察到${plant.name}，確認了「${plant.featureLabel}」的特徵！`;
-
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      appState.collected[plant.id] = {
-        photo: pendingPhotoBase64,
-        date: dateStr,
-        time: timeStr,
-        recordedAt: now.toISOString(),
-        zone: plant.zone,
-        note: noteText,
-        tags: [...selectedRecordTags]
-      };
-
-      saveState();
-      evaluateBadges(true);
-      pendingPhotoBase64 = '';
-      selectedDetailPlantId = plant.id;
-
-      showToast(`已將「${plant.name}」真實拍攝紀錄寫入前後台資料庫！`);
-      openPostRecordQuizModal(plant.id);
-    }
-
-    /**
-     * 11. 記錄完花後自動彈出的「專屬植物生活情境連環問答」視窗
-     */
-    function openPostRecordQuizModal(plantId) {
-      postRecordPlantId = plantId;
-      postRecordQuizIndex = 0;
-      const modal = document.getElementById('post-record-quiz-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      renderPostRecordQuizContent();
-    }
-
-    function closePostRecordQuizModal() {
-      const modal = document.getElementById('post-record-quiz-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-
-      const collectedCount = Object.keys(appState.collected).length;
-      if (collectedCount >= plantsData.length && !appState.finalExamCompleted) {
-        setTimeout(() => {
-          openFinalExamModal();
-        }, 350);
-      } else {
-        switchPage('detail', { plantId: postRecordPlantId });
-      }
-    }
-
-    function renderPostRecordQuizContent() {
-      const body = document.getElementById('post-record-quiz-body');
-      const headerTitle = document.getElementById('prq-header-title');
-      const plant = plantsData.find(p => p.id === postRecordPlantId) || plantsData[0];
-      const plantQuestions = quizData.filter(q => q.plantId === plant.id);
-      const q = plantQuestions[postRecordQuizIndex] || plantQuestions[0];
-      const record = appState.collected[plant.id];
-
-      headerTitle.textContent = `「${plant.name}」生活應用隨堂測驗 (${postRecordQuizIndex + 1} / ${plantQuestions.length})`;
-
-      const userChoice = appState.quizAnswers[q.id];
-      const isAnswered = typeof userChoice === 'number';
-      const isCorrect = isAnswered && (userChoice === q.correctIndex);
-      const hasNextQuestion = postRecordQuizIndex < plantQuestions.length - 1;
-      const isAllCollected = Object.keys(appState.collected).length >= plantsData.length;
-      const optionOrder = getShuffledOptionOrder(`prq_${q.id}`, q.options.length);
-
-      body.innerHTML = `
-        <div class="relative h-36 rounded-2xl overflow-hidden bg-ink border border-[#EAE5DC]">
-          <img src="${record ? record.photo : plant.referenceImg}" alt="${plant.name}" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <span class="absolute bottom-2 left-3 text-white text-xs font-bold">
-            <i class="fa-solid fa-camera mr-1 text-morandi-light"></i>你剛拍下的「${plant.name}」生活情境題
-          </span>
-        </div>
-
-        <h3 class="text-sm font-bold text-ink leading-relaxed bg-white p-3.5 rounded-2xl border border-[#EAE5DC]">
-          ${q.question}
-        </h3>
-
-        <div class="space-y-2">
-          ${optionOrder.map((origIdx, displayIdx) => {
-            const optText = formatDisplayOption(q.options[origIdx], displayIdx);
-            let btnStyle = 'bg-white border-[#E5E0D8] text-ink hover:border-morandi';
-            if (isAnswered) {
-              if (origIdx === q.correctIndex) {
-                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-              } else if (origIdx === userChoice) {
-                btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
-              } else {
-                btnStyle = 'bg-white/60 border-transparent text-muted opacity-65';
-              }
-            }
-            return `
-              <button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerPostRecordQuiz('${q.id}', ${origIdx})" class="w-full p-3 rounded-xl border text-left text-xs leading-relaxed transition flex items-start gap-2 ${btnStyle}">
-                <span class="flex-1">${optText}</span>
-                ${isAnswered && origIdx === q.correctIndex ? '<i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>' : ''}
-                ${isAnswered && origIdx === userChoice && origIdx !== q.correctIndex ? '<i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>' : ''}
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        ${isAnswered ? `
-          <div class="p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
-            <div class="font-bold mb-1">${isCorrect ? '🎉 答對了！實用知識 +1' : '💡 再記一下生活小訣竅：'}</div>
-            <p>${q.explanation}</p>
-          </div>
-
-          <div class="pt-1">
-            ${hasNextQuestion ? `
-              <button type="button" onclick="postRecordQuizIndex++; renderPostRecordQuizContent();" class="w-full py-3.5 px-4 rounded-2xl bg-morandi text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                <span>繼續挑戰第 ${postRecordQuizIndex + 2} 題</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            ` : isAllCollected && !appState.finalExamCompleted ? `
-              <button type="button" onclick="closePostRecordQuizModal()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                <i class="fa-solid fa-crown"></i>
-                <span>🎉 已集滿全部 6 種植物！進入終極生活總測驗</span>
-              </button>
-            ` : `
-              <button type="button" onclick="closePostRecordQuizModal()" class="w-full py-3.5 px-4 rounded-2xl bg-morandi-dark text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
-                <i class="fa-solid fa-book-open"></i>
-                <span>完成測驗！查看「${plant.name}」專屬圖鑑詳情</span>
-              </button>
-            `}
-          </div>
-        ` : `
-          <p class="text-[11px] text-center text-muted pt-1">請點選上方最符合生活安全與生態常識的選項作答</p>
-        `}
-      `;
-    }
-
-    function answerPostRecordQuiz(questionId, optionIndex) {
-      if (typeof appState.quizAnswers[questionId] === 'number') return;
-      const q = quizData.find(item => item.id === questionId);
-      if (!q) return;
-
-      appState.quizAnswers[questionId] = optionIndex;
-      if (optionIndex === q.correctIndex) {
-        appState.quizScore += 1;
-      }
-      saveState();
-      evaluateBadges(true);
-      renderPostRecordQuizContent();
-    }
-
-    /**
-     * 12. 集滿全 6 種植物後的「終極生活綜合總測驗」
-     */
-    let finalExamIndex = 0;
-
-    function openFinalExamModal() {
-      finalExamIndex = 0;
-      const modal = document.getElementById('final-exam-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      renderFinalExamContent();
-    }
-
-    function closeFinalExamModal() {
-      const modal = document.getElementById('final-exam-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderFinalExamContent() {
-      const body = document.getElementById('final-exam-body');
-      const q = finalExamQuestions[finalExamIndex];
-      const userChoice = appState.finalExamAnswers[q.id];
-      const isAnswered = typeof userChoice === 'number';
-      const isCorrect = isAnswered && (userChoice === q.correctIndex);
-      const optionOrder = getShuffledOptionOrder(`fe_${q.id}`, q.options.length);
-
-      const relatedRecord = q.relatedPlantIds
-        .map(id => appState.collected[id])
-        .find(Boolean);
-
-      const totalCorrect = finalExamQuestions.filter(item => appState.finalExamAnswers[item.id] === item.correctIndex).length;
-
-      body.innerHTML = `
-        <div class="flex items-center justify-between text-xs font-bold text-amber-800 bg-amber-100/80 px-3 py-2 rounded-xl">
-          <span>畢業大考驗：第 ${finalExamIndex + 1} / ${finalExamQuestions.length} 題</span>
-          <span>目前答對：${totalCorrect} 題</span>
-        </div>
-
-        ${relatedRecord ? `
-          <div class="relative h-32 rounded-2xl overflow-hidden bg-ink border border-[#EAE5DC]">
-            <img src="${relatedRecord.photo}" alt="實拍回顧" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2 left-2.5 bg-black/65 text-white text-[10px] px-2.5 py-0.5 rounded-full">
-              <i class="fa-solid fa-camera mr-1 text-amber-300"></i>回顧你的校園實拍發現
-            </span>
-          </div>
-        ` : ''}
-
-        <h3 class="text-sm font-bold text-ink leading-relaxed bg-white p-3.5 rounded-2xl border border-[#EAE5DC]">
-          ${q.question}
-        </h3>
-
-        <div class="space-y-2">
-          ${optionOrder.map((origIdx, displayIdx) => {
-            const optText = formatDisplayOption(q.options[origIdx], displayIdx);
-            let btnStyle = 'bg-white border-[#E5E0D8] text-ink hover:border-amber-500';
-            if (isAnswered) {
-              if (origIdx === q.correctIndex) {
-                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-              } else if (origIdx === userChoice) {
-                btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
-              } else {
-                btnStyle = 'bg-white/60 border-transparent text-muted opacity-65';
-              }
-            }
-            return `
-              <button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerFinalExam('${q.id}', ${origIdx})" class="w-full p-3 rounded-xl border text-left text-xs leading-relaxed transition ${btnStyle}">
-                ${optText}
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        ${isAnswered ? `
-          <div class="p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
-            <div class="font-bold mb-1">${isCorrect ? '🎉 決策精準！' : '💡 綜合解析：'}</div>
-            <p>${q.explanation}</p>
-          </div>
-
-          ${finalExamIndex < finalExamQuestions.length - 1 ? `
-            <button type="button" onclick="finalExamIndex++; renderFinalExamContent();" class="w-full py-3.5 px-4 rounded-2xl bg-amber-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-              <span>下一題綜合決策</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          ` : `
-            <button type="button" onclick="completeFinalExam()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-morandi to-morandi-dark text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-              <i class="fa-solid fa-id-card"></i>
-              <span>完成畢業總測驗！生成我的全制霸探索成果卡</span>
-            </button>
-          `}
-        ` : `
-          <p class="text-[11px] text-center text-muted pt-1">請先點選一個答案，作答後才會顯示解析</p>
-        `}
-      `;
-    }
-
-    function answerFinalExam(feId, optionIndex) {
-      if (typeof appState.finalExamAnswers[feId] === 'number') return;
-      appState.finalExamAnswers[feId] = optionIndex;
-      saveState();
-      renderFinalExamContent();
-    }
-
-    function completeFinalExam() {
-      appState.finalExamCompleted = true;
-      saveState();
-      closeFinalExamModal();
-      switchPage('badges');
-      openShareCardModal();
-    }
-
-    /**
-     * 13. 頁面 4-A：圖鑑庫列表頁
-     */
-    function renderDexPage(container) {
-      const filters = ['全部', '宮燈大道', '蛋捲廣場'];
-      const filteredPlants = currentDexFilter === '全部'
-        ? plantsData
-        : plantsData.filter(p => p.zone === currentDexFilter);
-
-      container.innerHTML = `
-        <div class="p-4 md:p-6 space-y-4 page-enter">
-          <div>
-            <h2 class="text-base md:text-lg font-bold text-ink">淡江校園實拍植物圖鑑庫</h2>
-            <p class="text-xs text-muted">實地拍攝後，你的照片將直接成為專屬圖鑑封面</p>
-          </div>
-
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            ${filters.map(f => `
-              <button onclick="currentDexFilter = '${f}'; renderDexPage(document.getElementById('main-content'))" class="px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition ${currentDexFilter === f ? 'bg-morandi text-white font-bold shadow-2xs' : 'bg-white text-muted border border-[#E5E0D8]'}">
-                ${f}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            ${filteredPlants.map(plant => {
-              const record = appState.collected[plant.id];
-              const isCollected = Boolean(record);
-
-              if (isCollected) {
-                return `
-                  <article onclick="switchPage('detail', { plantId: '${plant.id}' })" class="bg-white rounded-2xl overflow-hidden shadow-xs border border-[#EAE5DC] hover:border-morandi/50 active:scale-[0.99] transition cursor-pointer flex flex-col">
-                    <div class="relative h-44 bg-ink">
-                      <img src="${record.photo}" alt="${plant.name}實拍封面" class="w-full h-full object-cover" />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                      <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${plant.isToxic ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">
-                        ${plant.isToxic ? '⚠️ 具毒性' : '✅ 無毒'}
-                      </span>
-                      <div class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-xs text-white text-[10px] px-2.5 py-1 rounded-lg">
-                        <i class="fa-solid fa-camera mr-1 text-morandi-light"></i>${record.date} · ${record.zone}
-                      </div>
-                      <div class="absolute bottom-2.5 left-3 text-white">
-                        <h3 class="text-base font-bold leading-tight">${plant.name}</h3>
-                        <span class="text-[11px] text-white/80">${plant.type}</span>
-                      </div>
-                    </div>
-                    <div class="p-3.5 flex items-center justify-between gap-2 mt-auto">
-                      <div class="flex flex-wrap gap-1">
-                        ${(record.tags || []).slice(0, 3).map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-cream text-morandi-dark font-medium">${t}</span>`).join('')}
-                      </div>
-                      <span class="text-xs font-bold text-morandi-dark shrink-0">查看詳情 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                    </div>
-                  </article>
-                `;
-              } else {
-                return `
-                  <article onclick="switchPage('detail', { plantId: '${plant.id}' })" class="bg-white/85 rounded-2xl overflow-hidden border border-dashed border-[#D5CEC2] hover:border-morandi/50 active:scale-[0.99] transition cursor-pointer flex items-center p-3.5 gap-3.5">
-                    <div class="w-20 h-20 rounded-xl bg-cream relative overflow-hidden shrink-0 flex items-center justify-center">
-                      <img src="${plant.referenceImg}" alt="${plant.name}" class="w-full h-full object-cover grayscale opacity-35" />
-                      <div class="absolute inset-0 flex flex-col items-center justify-center text-muted">
-                        <i class="fa-solid fa-lock text-base mb-1"></i>
-                        <span class="text-[9px] font-bold">待實拍解鎖</span>
-                      </div>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-semibold text-muted">${plant.zone}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-cream text-muted">${plant.type}</span>
-                      </div>
-                      <h3 class="text-sm font-bold text-ink mt-0.5">${plant.name}</h3>
-                      <p class="text-[11px] text-morandi-dark mt-1 leading-snug line-clamp-2">
-                        <i class="fa-solid fa-lightbulb mr-1 text-amber-500"></i>微氣候線索：${plant.microclimateHint}
-                      </p>
-                    </div>
-                  </article>
-                `;
-              }
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    /**
-     * 14. 頁面 4-B：植物詳細頁
-     */
-    function renderDetailPage(container) {
-      const plant = plantsData.find(p => p.id === selectedDetailPlantId) || plantsData[0];
-      const record = appState.collected[plant.id];
-      const isCollected = Boolean(record);
-
-      const displayPhoto = (isCollected && !showingReferenceToggle)
-        ? record.photo
-        : plant.referenceImg;
-
-      const sunIcons = Array.from({ length: 5 }, (_, idx) =>
-        `<i class="fa-solid fa-sun ${idx < plant.dormGuide.sunlight ? 'text-amber-500' : 'text-gray-300'}"></i>`
-      ).join(' ');
-
-      container.innerHTML = `
-        <div class="p-4 space-y-4 page-enter">
-          <div class="flex items-center justify-between">
-            <button onclick="showingReferenceToggle = false; switchPage('dex')" class="text-xs text-morandi-dark font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-left"></i>返回圖鑑庫
-            </button>
-            <span class="text-[11px] text-muted">${plant.zone}</span>
-          </div>
-
-          <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EAE5DC]">
-            <div class="relative h-56 bg-ink">
-              <img src="${displayPhoto}" alt="${plant.name}" class="w-full h-full object-cover ${!isCollected ? 'grayscale opacity-80' : ''}" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-
-              <span class="absolute top-3 left-3 text-[11px] font-bold px-3 py-1 rounded-full ${isCollected && !showingReferenceToggle ? 'bg-morandi text-white' : 'bg-black/65 text-white'}">
-                ${isCollected && !showingReferenceToggle ? '📷 我的實拍封面' : '📘 系統標準參考圖'}
-              </span>
-
-              <div class="absolute bottom-3 left-4 right-4 text-white flex items-end justify-between">
-                <div>
-                  <span class="text-[11px] text-white/80">${plant.type}</span>
-                  <h2 class="text-xl font-bold leading-tight">${plant.name}</h2>
-                </div>
-                ${isCollected ? `<span class="text-[10px] bg-black/50 px-2.5 py-1 rounded-lg">${record.date} ${record.time || ''} 拍攝</span>` : ''}
-              </div>
-            </div>
-
-            <div class="p-3 bg-cream/60 border-t border-[#EAE5DC] space-y-2">
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="showingReferenceToggle = !showingReferenceToggle; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-3 rounded-xl bg-white border border-[#E5E0D8] text-xs font-semibold text-ink flex items-center justify-center gap-1.5 active:scale-95 transition">
-                  <i class="fa-solid fa-images text-morandi"></i>
-                  <span>${showingReferenceToggle ? '切回我的實拍照' : '查看標準對照圖'}</span>
-                </button>
-                <button type="button" onclick="switchPage('camera', { presetPlantId: '${plant.id}' })" class="py-2 px-3 rounded-xl bg-morandi text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 transition">
-                  <i class="fa-solid fa-camera"></i>
-                  <span>${isCollected ? '重新拍攝替換封面' : '立即實拍解鎖封面'}</span>
-                </button>
-              </div>
-              ${isCollected ? `
-                <button type="button" onclick="promptRecollectSinglePlant('${plant.id}')" class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
-                  <i class="fa-solid fa-camera-rotate"></i>
-                  <span>清除此植物收集紀錄並重新收集</span>
-                </button>
-              ` : ''}
-            </div>
-          </section>
-
-          <div class="grid grid-cols-3 bg-white p-1 rounded-2xl border border-[#EAE5DC] shadow-2xs">
-            <button onclick="selectedDetailTab = 'microclimate'; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-1 rounded-xl text-xs transition ${selectedDetailTab === 'microclimate' ? 'bg-morandi text-white font-bold shadow-2xs' : 'text-muted font-medium'}">
-              外觀與微氣候
-            </button>
-            <button onclick="selectedDetailTab = 'safety'; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-1 rounded-xl text-xs transition ${selectedDetailTab === 'safety' ? 'bg-morandi text-white font-bold shadow-2xs' : 'text-muted font-medium'}">
-              安全與生活應用
-            </button>
-            <button onclick="selectedDetailTab = 'dorm'; renderDetailPage(document.getElementById('main-content'))" class="py-2 px-1 rounded-xl text-xs transition ${selectedDetailTab === 'dorm' ? 'bg-morandi text-white font-bold shadow-2xs' : 'text-muted font-medium'}">
-              宿舍植栽指南
-            </button>
-          </div>
-
-          <section class="space-y-3">
-            ${selectedDetailTab === 'microclimate' ? `
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
-                <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
-                  <span class="w-6 h-6 rounded-lg bg-morandi-light flex items-center justify-center">
-                    <i class="fa-solid fa-eye text-[11px]"></i>
-                  </span>
-                  <span>形態外觀與關鍵特徵</span>
-                </div>
-                <p class="text-xs text-ink leading-relaxed">${plant.appearance}</p>
-                <div class="bg-cream rounded-xl p-2.5 text-[11px] text-morandi-dark font-medium">
-                  <i class="fa-solid fa-tag mr-1"></i>全年辨識要訣：${plant.featureLabel}
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5">
-                <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
-                  <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                    <i class="fa-solid fa-location-dot text-[11px]"></i>
-                  </span>
-                  <span>淡江校園出沒地點與四季變化</span>
-                </div>
-                <div class="space-y-2 text-xs">
-                  <div class="bg-cream/80 rounded-xl p-2.5">
-                    <span class="font-bold text-ink block mb-0.5">📍 校園尋找地圖：</span>
-                    <span class="text-muted leading-relaxed">${plant.campusSpots}</span>
-                  </div>
-                  <div class="bg-cream/80 rounded-xl p-2.5">
-                    <span class="font-bold text-ink block mb-0.5">🗓️ 四季生長與花期：</span>
-                    <span class="text-muted leading-relaxed">${plant.seasonalNote}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
-                <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
-                  <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
-                    <i class="fa-solid fa-wind text-[11px]"></i>
-                  </span>
-                  <span>微氣候適應生存策略（${plant.zone}）</span>
-                </div>
-                <p class="text-xs text-ink leading-relaxed">${plant.microclimateAdapt}</p>
-              </div>
-            ` : ''}
-
-            ${selectedDetailTab === 'safety' ? `
-              <div class="rounded-2xl p-4 border ${plant.isToxic ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200'}">
-                <div class="flex items-center gap-2 text-xs font-bold ${plant.isToxic ? 'text-rose-700' : 'text-emerald-700'} mb-1.5">
-                  <i class="fa-solid ${plant.isToxic ? 'fa-triangle-exclamation' : 'fa-shield-heart'} text-sm"></i>
-                  <span>安全評估：${plant.toxicityLevel}</span>
-                </div>
-                <p class="text-xs leading-relaxed ${plant.isToxic ? 'text-rose-900' : 'text-emerald-900'}">
-                  ${plant.safetyWarning}
-                </p>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2">
-                <div class="flex items-center gap-2 text-xs font-bold text-amber-700">
-                  <span class="w-6 h-6 rounded-lg bg-amber-100 flex items-center justify-center">
-                    <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
-                  </span>
-                  <span>野外相似植物分辨秘訣</span>
-                </div>
-                <p class="text-xs text-ink leading-relaxed bg-amber-50/60 p-3 rounded-xl border border-amber-100">
-                  ${plant.lookalikeTip}
-                </p>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5">
-                <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
-                  <span class="w-6 h-6 rounded-lg bg-morandi-light flex items-center justify-center">
-                    <i class="fa-solid fa-lightbulb text-[11px]"></i>
-                  </span>
-                  <span>大學生生活與校園應用價值</span>
-                </div>
-                <ul class="space-y-2">
-                  ${plant.lifeApplications.map(appText => `
-                    <li class="flex items-start gap-2 text-xs text-ink bg-cream/70 p-2.5 rounded-xl leading-relaxed">
-                      <i class="fa-solid fa-check-circle text-morandi mt-0.5 shrink-0"></i>
-                      <span>${appText}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-            ` : ''}
-
-            ${selectedDetailTab === 'dorm' ? `
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
-                <div class="flex items-center gap-2 text-xs font-bold text-morandi-dark">
-                  <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                    <i class="fa-solid fa-house-chimney-window text-[11px]"></i>
-                  </span>
-                  <span>宿舍與租屋處種植適性評估</span>
-                </div>
-
-                <div class="grid grid-cols-1 gap-2.5 text-xs">
-                  <div class="bg-cream rounded-xl p-3 flex items-center justify-between">
-                    <span class="text-muted font-medium"><i class="fa-solid fa-sun text-amber-500 mr-1.5"></i>日照需求</span>
-                    <span class="text-xs tracking-wider">${sunIcons}</span>
-                  </div>
-                  <div class="bg-cream rounded-xl p-3 flex items-center justify-between gap-2">
-                    <span class="text-muted font-medium shrink-0"><i class="fa-solid fa-droplet text-sky-500 mr-1.5"></i>澆水頻率</span>
-                    <span class="text-ink font-semibold text-right">${plant.dormGuide.water}</span>
-                  </div>
-                  <div class="bg-cream rounded-xl p-3 flex items-center justify-between gap-2">
-                    <span class="text-muted font-medium shrink-0"><i class="fa-solid fa-star text-morandi mr-1.5"></i>新手指數</span>
-                    <span class="text-ink font-semibold text-right">${plant.dormGuide.difficulty}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-2.5 text-xs">
-                <div class="bg-cream/80 rounded-xl p-3">
-                  <span class="font-bold text-ink block mb-1"><i class="fa-solid fa-compass text-morandi mr-1.5"></i>建議擺放位置：</span>
-                  <p class="text-muted leading-relaxed">${plant.dormGuide.placement}</p>
-                </div>
-                <div class="bg-cream/80 rounded-xl p-3">
-                  <span class="font-bold text-ink block mb-1"><i class="fa-solid fa-seedling text-emerald-600 mr-1.5"></i>介質與日常照顧：</span>
-                  <p class="text-muted leading-relaxed">${plant.dormGuide.soilAndCare}</p>
-                </div>
-                <div class="bg-morandi-light/70 rounded-xl p-3 border border-morandi/20">
-                  <span class="font-bold text-morandi-dark block mb-1"><i class="fa-solid fa-comment-dots mr-1.5"></i>學長姐植栽小叮嚀：</span>
-                  <p class="text-ink leading-relaxed">${plant.dormGuide.tips}</p>
-                </div>
-              </div>
-            ` : ''}
-          </section>
-
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC]">
-            <h3 class="text-xs font-bold text-ink mb-2"><i class="fa-solid fa-pen-to-square text-morandi mr-1.5"></i>我的實地觀察筆記與標籤</h3>
-            ${isCollected ? `
-              <div class="flex flex-wrap gap-1.5 mb-2.5">
-                ${(record.tags || []).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-morandi-light text-morandi-dark font-bold">${t}</span>`).join('')}
-              </div>
-              <p class="text-xs text-ink bg-cream p-3 rounded-xl leading-relaxed">${record.note}</p>
-            ` : `
-              <p class="text-xs text-muted bg-cream p-3 rounded-xl">尚未實拍記錄此植物，拍攝後你的專屬照片與觀察筆記將顯示於此處。</p>
-            `}
-          </section>
-        </div>
-      `;
-    }
-
-    /**
-     * 15. 頁面 5：生活情境問答頁
-     */
-    function renderQuizPage(container) {
-      const answeredCount = Object.keys(appState.quizAnswers).length;
-      const collectedCount = Object.keys(appState.collected).length;
-
-      container.innerHTML = `
-        <div class="p-4 space-y-4 page-enter">
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-ink">生活情境決策問答庫</h2>
-              <p class="text-xs text-muted mt-0.5">共 ${quizData.length} 題生活實戰決策，作答結果即時同步至後台</p>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-lg font-bold text-morandi-dark">${appState.quizScore} <span class="text-xs font-normal text-muted">/ ${quizData.length}</span></div>
-              <div class="text-[10px] text-muted">累計答對題數</div>
-            </div>
-          </section>
-
-          ${collectedCount === plantsData.length ? `
-            <button onclick="openFinalExamModal()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-              <i class="fa-solid fa-crown"></i>
-              <span>開啟全圖鑑制霸・終極生活綜合總測驗</span>
-            </button>
-          ` : ''}
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${quizData.map((q, idx) => {
-              const relatedPlant = plantsData.find(p => p.id === q.plantId);
-              const userRecord = appState.collected[q.plantId];
-              const userChoice = appState.quizAnswers[q.id];
-              const isAnswered = typeof userChoice === 'number';
-              const isCorrect = userChoice === q.correctIndex;
-
-              return `
-                <article class="bg-white rounded-2xl overflow-hidden shadow-xs border border-[#EAE5DC]">
-                  ${userRecord ? `
-                    <div class="relative h-40 bg-ink">
-                      <img src="${userRecord.photo}" alt="你拍的${relatedPlant.name}" class="w-full h-full object-cover" />
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                      <span class="absolute top-2.5 left-2.5 bg-morandi text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
-                        <i class="fa-solid fa-camera mr-1"></i>連動你的實拍照 · ${relatedPlant.name}
-                      </span>
-                      <p class="absolute bottom-2.5 left-3 right-3 text-white text-[11px] font-medium">
-                        這是你在「${userRecord.zone}」親手拍到的植物，請判斷以下生活情境：
-                      </p>
-                    </div>
-                  ` : `
-                    <div class="bg-cream/80 px-4 py-2 border-b border-[#EAE5DC] flex items-center justify-between text-[11px] text-muted">
-                      <span><i class="fa-solid fa-leaf text-morandi mr-1"></i>相關植物：${relatedPlant ? relatedPlant.name : ''}（尚未實拍）</span>
-                      <button onclick="switchPage('camera', { presetPlantId: '${q.plantId}' })" class="text-morandi-dark font-bold underline">去實拍解鎖題圖</button>
-                    </div>
-                  `}
-
-                  <div class="p-4 space-y-3">
-                    <div class="flex items-start gap-2">
-                      <span class="px-2 py-0.5 rounded-lg bg-morandi-light text-morandi-dark text-xs font-bold shrink-0">Q${idx + 1}</span>
-                      <h3 class="text-xs font-bold text-ink leading-relaxed">${q.question}</h3>
-                    </div>
-
-                    <div class="space-y-2">
-                      ${getShuffledOptionOrder(`page_${q.id}`, q.options.length).map((origIdx, displayIdx) => {
-                        const optText = formatDisplayOption(q.options[origIdx], displayIdx);
-                        let btnStyle = 'bg-cream/70 border-transparent text-ink hover:bg-cream';
-                        if (isAnswered) {
-                          if (origIdx === q.correctIndex) {
-                            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-                          } else if (origIdx === userChoice) {
-                            btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
-                          } else {
-                            btnStyle = 'bg-cream/40 border-transparent text-muted opacity-60';
-                          }
-                        }
-
-                        return `
-                          <button type="button" ${isAnswered ? 'disabled' : ''} onclick="submitQuizAnswer('${q.id}', ${origIdx})" class="w-full p-3 rounded-xl border text-left text-xs leading-relaxed transition flex items-start gap-2 ${btnStyle}">
-                            <span class="flex-1">${optText}</span>
-                            ${isAnswered && origIdx === q.correctIndex ? '<i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>' : ''}
-                            ${isAnswered && origIdx === userChoice && origIdx !== q.correctIndex ? '<i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>' : ''}
-                          </button>
-                        `;
-                      }).join('')}
-                    </div>
-
-                    ${isAnswered ? `
-                      <div class="p-3 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200' : 'bg-amber-50/80 text-amber-900 border border-amber-200'}">
-                        <div class="font-bold mb-1">
-                          ${isCorrect ? '🎉 答對了！實用生活技能 +1' : '💡 答錯沒關係，把這個防身知識記下來：'}
-                        </div>
-                        <p>${q.explanation}</p>
-                      </div>
-                    ` : ''}
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-
-          ${answeredCount > 0 ? `
-            <div class="text-center pt-2">
-              <button onclick="resetQuizOnly()" class="text-xs text-morandi-dark underline font-medium py-2">重新練習所有問答題</button>
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    function submitQuizAnswer(questionId, optionIndex) {
-      if (typeof appState.quizAnswers[questionId] === 'number') return;
-
-      const question = quizData.find(q => q.id === questionId);
-      if (!question) return;
-
-      appState.quizAnswers[questionId] = optionIndex;
-      if (optionIndex === question.correctIndex) {
-        appState.quizScore += 1;
-        showToast('回答正確！實用知識解析已解鎖');
-      } else {
-        showToast('已記錄作答，快看看下方的生活知識解析吧！', 'fa-lightbulb', 'text-amber-400');
-      }
-
-      saveState();
-      evaluateBadges(true);
-      renderQuizPage(document.getElementById('main-content'));
-    }
-
-    function resetQuizOnly() {
-      appState.quizAnswers = {};
-      appState.quizScore = 0;
-      shuffledOptionsCache = {};
-      saveState();
-      renderQuizPage(document.getElementById('main-content'));
-      showToast('已重置問答作答紀錄，可重新挑戰！', 'fa-rotate-left', 'text-sky-400');
-    }
-
-    /**
-     * 16. 頁面 6：我的徽章與成果分享卡頁
-     */
-    function renderBadgesPage(container) {
-      evaluateBadges(false);
-      const unlockedCount = appState.unlockedBadges.length;
-
-      container.innerHTML = `
-        <div class="p-4 space-y-4 page-enter">
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-ink">我的能力認證徽章</h2>
-              <p class="text-xs text-muted mt-0.5">實地拍攝與生活應用知識的雙重認證</p>
-            </div>
-            <div class="bg-morandi-light text-morandi-dark font-bold text-sm px-3 py-1.5 rounded-xl">
-              ${unlockedCount} / ${badgesData.length} 枚
-            </div>
-          </section>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5">
-            ${badgesData.map(badge => {
-              const unlocked = appState.unlockedBadges.includes(badge.id);
-              return `
-                <div class="rounded-2xl p-4 border transition flex flex-col items-center text-center ${unlocked ? 'bg-white border-[#EAE5DC] shadow-xs' : 'bg-white/60 border-dashed border-[#D5CEC2] grayscale opacity-65'}">
-                  <div class="w-12 h-12 rounded-2xl border flex items-center justify-center text-lg mb-2.5 ${unlocked ? badge.color : 'bg-cream text-muted border-transparent'}">
-                    <i class="fa-solid ${badge.icon}"></i>
-                  </div>
-                  <h3 class="text-xs font-bold text-ink">${badge.title}</h3>
-                  <p class="text-[10px] text-muted mt-1 leading-snug flex-1">${badge.conditionText}</p>
-                  <span class="mt-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${unlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-cream text-muted'}">
-                    ${unlocked ? '✨ 已獲得認證' : '尚未解鎖'}
-                  </span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <section class="pt-2">
-            <button onclick="openShareCardModal()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-morandi to-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
-              <i class="fa-solid fa-id-card text-base"></i>
-              <span>生成我的淡江植物探索卡</span>
-            </button>
-            <p class="text-[11px] text-center text-muted mt-2">
-              自動整合你的實拍照片牆、精選筆記與認證徽章，方便截圖交作業
-            </p>
-          </section>
-        </div>
-      `;
-    }
-
-    function openShareCardModal() {
-      evaluateBadges(false);
-      const collectedIds = Object.keys(appState.collected);
-      const collectedCount = collectedIds.length;
-      const unlockedCount = appState.unlockedBadges.length;
-
-      let rankTitle = '淡江自然見習生';
-      if (collectedCount >= plantsData.length && appState.finalExamCompleted) rankTitle = '宮燈×蛋捲全制霸大師';
-      else if (collectedCount >= plantsData.length) rankTitle = '淡江校園全圖鑑制霸者';
-      else if (collectedCount >= 4) rankTitle = '雙區微氣候探索達人';
-      else if (collectedCount >= 2) rankTitle = '校園生態觀察員';
-
-      const now = new Date();
-      document.getElementById('card-date').textContent =
-        `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-      document.getElementById('card-rank-title').textContent = rankTitle;
-      document.getElementById('card-stat-plants').textContent = `${collectedCount} / ${plantsData.length}`;
-      document.getElementById('card-stat-quiz').textContent = `${appState.quizScore} / ${quizData.length} 題`;
-      document.getElementById('card-stat-badges').textContent = `${unlockedCount} / ${badgesData.length}`;
-
-      const gridEl = document.getElementById('card-photo-grid');
-      gridEl.innerHTML = plantsData.map(plant => {
-        const rec = appState.collected[plant.id];
-        if (rec) {
-          return `
-            <div class="relative aspect-square rounded-xl overflow-hidden bg-ink border border-white shadow-2xs">
-              <img src="${rec.photo}" alt="${plant.name}" class="w-full h-full object-cover" />
-              <div class="absolute inset-x-0 bottom-0 bg-black/60 text-white text-[9px] font-bold text-center py-0.5 truncate px-1">
-                ${plant.name}
-              </div>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="aspect-square rounded-xl bg-white/80 border border-dashed border-[#D5CEC2] flex flex-col items-center justify-center text-muted/60 p-1 text-center">
-              <i class="fa-solid fa-leaf text-xs mb-0.5"></i>
-              <span class="text-[9px] truncate w-full">${plant.name}</span>
-            </div>
-          `;
-        }
-      }).join('');
-
-      const noteEl = document.getElementById('card-featured-note');
-      if (collectedCount > 0) {
-        const latestId = collectedIds[collectedIds.length - 1];
-        const latestPlant = plantsData.find(p => p.id === latestId);
-        const latestRec = appState.collected[latestId];
-        noteEl.textContent = `【${latestPlant.name}｜${latestRec.zone}】${latestRec.note}`;
-      } else {
-        noteEl.textContent = '尚未拍下任何植物，快到宮燈大道或蛋捲廣場實地探索並留下你的第一則筆記吧！';
-      }
-
-      const badgeListEl = document.getElementById('card-badges-list');
-      if (unlockedCount > 0) {
-        badgeListEl.innerHTML = appState.unlockedBadges.map(bId => {
-          const b = badgesData.find(item => item.id === bId);
-          return `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-morandi-light text-morandi-dark"><i class="fa-solid ${b.icon} mr-1"></i>${b.title}</span>`;
-        }).join('');
-      } else {
-        badgeListEl.innerHTML = `<span class="text-[10px] text-muted">持續收集植物與完成問答即可點亮認證徽章！</span>`;
-      }
-
-      const modal = document.getElementById('share-card-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeShareCardModal() {
-      const modal = document.getElementById('share-card-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /**
-     * 17. 頁面 7：後台資料畫面（100% 真實數據監控與實驗分析）
-     */
-    let adminZoneFilter = '全部';
-
-    function renderAdminPage(container) {
-      evaluateBadges(false);
-      const collectedIds = Object.keys(appState.collected);
-      const collectedCount = collectedIds.length;
-      const totalPlants = plantsData.length;
-      const collectRate = Math.round((collectedCount / totalPlants) * 100);
-
-      const answeredCount = Object.keys(appState.quizAnswers).length;
-      const quizAccuracy = answeredCount > 0
-        ? Math.round((appState.quizScore / answeredCount) * 100)
-        : 0;
-
-      let storageKb = 0;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || '';
-        storageKb = (new Blob([raw]).size / 1024).toFixed(1);
-      } catch (e) {
-        storageKb = '0.0';
-      }
-
-      const zonesSummary = [
-        { name: '宮燈大道', color: 'bg-amber-500' },
-        { name: '蛋捲廣場', color: 'bg-sky-600' }
-      ].map(z => {
-        const zPlants = plantsData.filter(p => p.zone === z.name);
-        const zDone = zPlants.filter(p => Boolean(appState.collected[p.id])).length;
-        const zPct = Math.round((zDone / zPlants.length) * 100);
-        return { ...z, total: zPlants.length, done: zDone, pct: zPct };
-      });
-
-      const visiblePlants = adminZoneFilter === '全部'
-        ? plantsData
-        : plantsData.filter(p => p.zone === adminZoneFilter);
-
-      container.innerHTML = `
-        <div class="p-4 md:p-6 space-y-5 page-enter">
-          <!-- 後台頂部橫幅 -->
-          <section class="rounded-2xl bg-ink text-white p-5 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
-                <i class="fa-solid fa-shield-check"></i>
-                <span>後台資料畫面 · 100% 實拍真實紀錄即時同步（無假資料）</span>
-              </div>
-              <h2 class="text-lg md:text-xl font-bold tracking-tight">後台資料監控與學習成效分析</h2>
-              <p class="text-xs text-white/75 mt-1">即時讀取使用者於前台實地拍攝的影像 Base64 紀錄、觀察筆記、雙區覆蓋率與情境問答成績</p>
-            </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-              <button type="button" onclick="exportAdminJson()" class="px-3.5 py-2 rounded-xl bg-morandi hover:bg-morandi-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-                <i class="fa-solid fa-file-export"></i>
-                <span>匯出真實 JSON 報表</span>
-              </button>
-              <button type="button" onclick="switchPage('home')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-                <span>切換回前台畫面</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- 4 大核心指標 KPI 卡片 -->
-          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
-              <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>真實拍攝物種數</span>
-                <i class="fa-solid fa-camera text-morandi"></i>
-              </div>
-              <div class="text-xl font-bold text-ink">${collectedCount} <span class="text-xs font-normal text-muted">/ ${totalPlants} 種</span></div>
-              <div class="text-[11px] font-semibold text-morandi-dark mt-1">覆蓋完成度 ${collectRate}%</div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
-              <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>生活問答答對率</span>
-                <i class="fa-solid fa-circle-check text-emerald-600"></i>
-              </div>
-              <div class="text-xl font-bold text-ink">${quizAccuracy}%</div>
-              <div class="text-[11px] text-muted mt-1">答對 ${appState.quizScore} 題 / 已作答 ${answeredCount} 題</div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
-              <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>認證徽章解鎖數</span>
-                <i class="fa-solid fa-award text-amber-500"></i>
-              </div>
-              <div class="text-xl font-bold text-ink">${appState.unlockedBadges.length} <span class="text-xs font-normal text-muted">/ ${badgesData.length} 枚</span></div>
-              <div class="text-[11px] text-muted mt-1">${appState.finalExamCompleted ? '🏆 已完成畢業總測驗' : '畢業總測驗：未完成'}</div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
-              <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>本機資料庫容量</span>
-                <i class="fa-solid fa-hard-drive text-sky-600"></i>
-              </div>
-              <div class="text-xl font-bold text-ink">${storageKb} <span class="text-xs font-normal text-muted">KB</span></div>
-              <div class="text-[11px] text-muted mt-1">600px JPEG 0.7 真實壓縮儲存</div>
-            </div>
-          </section>
-
-          <!-- 兩大微氣候分區覆蓋率 & 資料管理操作 -->
-          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs space-y-3.5">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                  <i class="fa-solid fa-chart-bar text-morandi"></i>兩大探索區實拍覆蓋率
-                </h3>
-                <span class="text-[11px] text-muted">每區 3 種代表植物</span>
-              </div>
-              <div class="space-y-3">
-                ${zonesSummary.map(z => `
-                  <div>
-                    <div class="flex items-center justify-between text-xs mb-1">
-                      <span class="font-semibold text-ink">${z.name}</span>
-                      <span class="font-bold text-morandi-dark">${z.done} / ${z.total} (${z.pct}%)</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
-                      <div class="h-full ${z.color} rounded-full transition-all duration-500" style="width: ${z.pct}%"></div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs flex flex-col justify-between space-y-3">
-              <div>
-                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5 mb-1.5">
-                  <i class="fa-solid fa-sliders text-morandi"></i>前後台資料同步與維護
-                </h3>
-                <p class="text-xs text-muted leading-relaxed">
-                  本系統嚴格採用前台實拍寫入機制，不提供任何預設假資料。請由前台相機拍攝真實植物後，於此處檢視同步紀錄或匯出 JSON 報表。
-                </p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <button type="button" onclick="switchPage('camera')" class="py-2.5 px-3 rounded-xl bg-morandi-light text-morandi-dark font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-morandi hover:text-white transition">
-                  <i class="fa-solid fa-camera"></i>
-                  <span>前往前台實拍新增</span>
-                </button>
-                <button type="button" onclick="openConfirmModal()" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-rose-100 transition">
-                  <i class="fa-solid fa-trash-can"></i>
-                  <span>清空全部紀錄</span>
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- 6 種植物真實拍攝與問答明細資料庫表格 -->
-          <section class="bg-white rounded-2xl border border-[#EAE5DC] shadow-2xs overflow-hidden">
-            <div class="p-4 border-b border-[#EAE5DC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <div>
-                <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                  <i class="fa-solid fa-table-list text-morandi"></i>校園植物真實拍攝與問答明細表（共 6 筆物種）
-                </h3>
-                <p class="text-[11px] text-muted mt-0.5">檢視每種植物的真實拍攝圖檔、時間戳記、觀察筆記與 2 題情境題作答結果</p>
-              </div>
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                ${['全部', '宮燈大道', '蛋捲廣場'].map(z => `
-                  <button type="button" onclick="adminZoneFilter='${z}'; renderAdminPage(document.getElementById('main-content'))" class="px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition ${adminZoneFilter === z ? 'bg-ink text-white font-bold' : 'bg-cream text-muted'}">
-                    ${z}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-cream/80 text-[11px] font-bold text-muted border-b border-[#EAE5DC]">
-                    <th class="py-2.5 px-3.5">植物與區域</th>
-                    <th class="py-2.5 px-3">實拍封面</th>
-                    <th class="py-2.5 px-3">拍攝時間</th>
-                    <th class="py-2.5 px-3">實地筆記與生活標籤</th>
-                    <th class="py-2.5 px-3 text-center">隨堂測驗</th>
-                    <th class="py-2.5 px-3.5 text-right">管理</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#EAE5DC] text-xs">
-                  ${visiblePlants.map(plant => {
-                    const rec = appState.collected[plant.id];
-                    const pQs = quizData.filter(q => q.plantId === plant.id);
-                    const pAnswered = pQs.filter(q => typeof appState.quizAnswers[q.id] === 'number').length;
-                    const pCorrect = pQs.filter(q => appState.quizAnswers[q.id] === q.correctIndex).length;
-
-                    return `
-                      <tr class="hover:bg-cream/40 transition">
-                        <td class="py-3 px-3.5 align-top">
-                          <div class="font-bold text-ink">${plant.name}</div>
-                          <div class="text-[10px] text-muted mt-0.5">${plant.zone}</div>
-                          <span class="inline-block mt-1 text-[9px] font-bold px-1.5 py-0.5 rounded ${plant.isToxic ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                            ${plant.isToxic ? '具毒性' : '安全無毒'}
-                          </span>
-                        </td>
-                        <td class="py-3 px-3 align-top">
-                          ${rec ? `
-                            <img src="${rec.photo}" alt="${plant.name}" class="w-14 h-14 rounded-xl object-cover border border-[#E5E0D8] shadow-2xs" />
-                          ` : `
-                            <div class="w-14 h-14 rounded-xl bg-cream border border-dashed border-[#D5CEC2] flex items-center justify-center text-[10px] text-muted text-center px-1">
-                              尚未實拍
-                            </div>
-                          `}
-                        </td>
-                        <td class="py-3 px-3 align-top whitespace-nowrap">
-                          ${rec ? `
-                            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                              <i class="fa-solid fa-check"></i>已實拍
-                            </span>
-                            <div class="text-[11px] text-ink font-medium mt-1">${rec.date}</div>
-                            ${rec.time ? `<div class="text-[10px] text-muted">${rec.time}</div>` : ''}
-                          ` : `
-                            <span class="inline-flex items-center gap-1 text-[10px] font-medium text-muted bg-cream px-2 py-0.5 rounded-full">
-                              待實地拍攝
-                            </span>
-                          `}
-                        </td>
-                        <td class="py-3 px-3 align-top max-w-xs">
-                          ${rec ? `
-                            <p class="text-[11px] text-ink leading-relaxed line-clamp-2">${rec.note}</p>
-                            <div class="flex flex-wrap gap-1 mt-1">
-                              ${(rec.tags || []).map(t => `<span class="text-[9px] px-1.5 py-0.5 rounded bg-morandi-light text-morandi-dark font-semibold">${t}</span>`).join('')}
-                            </div>
-                          ` : `
-                            <span class="text-[11px] text-muted/70 italic">尚無真實拍攝筆記</span>
-                          `}
-                        </td>
-                        <td class="py-3 px-3 align-top text-center whitespace-nowrap">
-                          <span class="text-xs font-bold ${pCorrect === pQs.length ? 'text-emerald-600' : pAnswered > 0 ? 'text-amber-600' : 'text-muted'}">
-                            ${pCorrect} / ${pQs.length}
-                          </span>
-                          <div class="text-[10px] text-muted">已答 ${pAnswered} 題</div>
-                        </td>
-                        <td class="py-3 px-3.5 align-top text-right whitespace-nowrap">
-                          ${rec ? `
-                            <div class="flex flex-col items-end gap-1.5">
-                              <button type="button" onclick="switchPage('detail', { plantId: '${plant.id}' })" class="text-[11px] font-bold text-morandi-dark hover:underline">
-                                檢視前台
-                              </button>
-                              <button type="button" onclick="executeRecollectSinglePlant('${plant.id}', false)" class="text-[11px] font-semibold text-rose-600 hover:underline">
-                                刪除紀錄
-                              </button>
-                            </div>
-                          ` : `
-                            <button type="button" onclick="switchPage('camera', { presetPlantId: '${plant.id}' })" class="text-[11px] font-bold text-morandi hover:underline">
-                              去前台實拍
-                            </button>
-                          `}
-                        </td>
-                      </tr>
-                    `;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    /**
-     * 後台專用：匯出真實紀錄 JSON 實驗數據報表
-     */
-    function exportAdminJson() {
-      const collectedEntries = Object.entries(appState.collected);
-      if (collectedEntries.length === 0 && Object.keys(appState.quizAnswers).length === 0) {
-        showToast('目前尚無真實拍攝或測驗紀錄可匯出，請先至前台實拍！', 'fa-circle-info', 'text-amber-400');
-        return;
-      }
-
-      const exportPayload = {
-        exportedAt: new Date().toISOString(),
-        project: '淡江校園生態與生活植物智慧圖鑑（宮燈大道×蛋捲廣場）',
-        authenticityPolicy: '100% Real Field Capture Data Only',
-        summary: {
-          collectedPlantsCount: collectedEntries.length,
-          totalPlantsCount: plantsData.length,
-          quizScore: appState.quizScore,
-          quizAnsweredCount: Object.keys(appState.quizAnswers).length,
-          unlockedBadges: appState.unlockedBadges,
-          finalExamCompleted: appState.finalExamCompleted
-        },
-        records: collectedEntries.map(([plantId, rec]) => {
-          const plant = plantsData.find(p => p.id === plantId);
-          return {
-            plantId,
-            plantName: plant ? plant.name : plantId,
-            zone: rec.zone,
-            date: rec.date,
-            time: rec.time || '',
-            recordedAt: rec.recordedAt || '',
-            tags: rec.tags,
-            note: rec.note
-          };
-        }),
-        quizAnswers: appState.quizAnswers
-      };
-
-      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `tku-plant-real-data-${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已下載真實探索紀錄 JSON 報表！');
-    }
-
-    /**
-     * 18. 電腦寬版 / 手機窄版視圖切換與應用程式初始化
-     */
-    let isMobilePreviewMode = false;
-
-    function toggleViewportMode() {
-      const shell = document.getElementById('app-shell');
-      const nav = document.getElementById('bottom-nav');
-      const label = document.getElementById('viewport-toggle-label');
-      const icon = document.getElementById('viewport-toggle-icon');
-      if (!shell || !nav) return;
-
-      isMobilePreviewMode = !isMobilePreviewMode;
-      if (isMobilePreviewMode) {
-        shell.classList.remove('md:max-w-3xl', 'lg:max-w-5xl');
-        shell.classList.add('max-w-md');
-        nav.classList.remove('md:max-w-3xl', 'lg:max-w-5xl');
-        nav.classList.add('max-w-md');
-        if (label) label.textContent = '手機版';
-        if (icon) icon.className = 'fa-solid fa-mobile-screen text-[11px] text-morandi';
-        showToast('已切換為手機 App 模擬寬度');
-      } else {
-        shell.classList.remove('max-w-md');
-        shell.classList.add('md:max-w-3xl', 'lg:max-w-5xl');
-        nav.classList.remove('max-w-md');
-        nav.classList.add('md:max-w-3xl', 'lg:max-w-5xl');
-        if (label) label.textContent = '電腦寬版';
-        if (icon) icon.className = 'fa-solid fa-desktop text-[11px] text-morandi';
-        showToast('已切換為電腦大螢幕寬版模式');
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      updateHeaderProgress();
-      switchPage('home');
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAdmin() {
+  const users = Object.values(db.users);
+  const totalUsers = users.length;
+  const totalPlantRecords = users.reduce((sum, u) => sum + Object.keys(u.records).length, 0);
+  const avgProgressPct = totalUsers ? Math.round((totalPlantRecords / (totalUsers * PLANTS.length)) * 100) : 0;
+
+  let totalEarnedQuiz = 0;
+  let totalPossibleQuiz = 0;
+  users.forEach(u => {
+    Object.values(u.records).forEach(r => {
+      totalEarnedQuiz += (r.quizScore || 0);
+      totalPossibleQuiz += 2;
     });
-  </script>
+  });
+  const avgAccuracy = totalPossibleQuiz ? Math.round((totalEarnedQuiz / totalPossibleQuiz) * 100) : 0;
+  const passedUsers = users.filter(u => u.finalPassed).length;
+
+  document.getElementById("adminGlobalStats").innerHTML = `
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">系統總使用人數</div><div class="stat-num">${totalUsers} 位</div></div>
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">全體平均探索進度</div><div class="stat-num">${avgProgressPct}%</div></div>
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">冷知識測驗平均答對率</div><div class="stat-num">${avgAccuracy}%</div></div>
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">完成畢業總測驗認證</div><div class="stat-num">${passedUsers} / ${totalUsers} 位</div></div>
+  `;
+
+  document.getElementById("allUsersTableBody").innerHTML = users.map(u => {
+    const c = Object.keys(u.records).length;
+    const pct = Math.round((c / PLANTS.length) * 100);
+    const qEarned = Object.values(u.records).reduce((s, r) => s + (r.quizScore || 0), 0);
+    const qMax = c * 2;
+    return `
+      <tr>
+        <td><strong>${u.name}</strong></td>
+        <td>
+          <div class="bar-mini-wrap"><div class="bar-mini-fill" style="width:${pct}%"></div></div>
+          <strong>${c}/8</strong> (${pct}%)
+        </td>
+        <td>${qEarned} / ${qMax} 題</td>
+        <td>
+          <span class="pill ${u.finalPassed ? 'pill-ok' : 'pill-wait'}">
+            ${u.finalPassed ? `✓ 通過 (${u.finalScore}/5)` : (c === 8 ? "待挑戰" : "收集未滿")}
+          </span>
+        </td>
+        <td>${u.lastActive}</td>
+        <td>
+          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="inspectUserInAdmin('${u.id}')">
+            檢視明細
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("plantAnalyticsBody").innerHTML = PLANTS.map(p => {
+    let attempts = 0;
+    let scoreSum = 0;
+    users.forEach(u => {
+      if (u.records[p.id]) {
+        attempts++;
+        scoreSum += (u.records[p.id].quizScore || 0);
+      }
+    });
+    const acc = attempts ? Math.round((scoreSum / (attempts * 2)) * 100) : 0;
+    return `
+      <tr>
+        <td>${p.zone}</td>
+        <td><strong>${p.name}</strong></td>
+        <td>${attempts} / ${totalUsers} 人</td>
+        <td>
+          <div class="bar-mini-wrap"><div class="bar-mini-fill" style="width:${acc}%"></div></div>
+          ${attempts ? acc + "%" : "尚無資料"}
+        </td>
+        <td style="color:var(--muted);">${p.focus}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const detailSelect = document.getElementById("adminDetailUserSelect");
+  if (!db.users[inspectedAdminUserId]) inspectedAdminUserId = users[0].id;
+  detailSelect.innerHTML = users.map(u => `<option value="${u.id}" ${u.id === inspectedAdminUserId ? 'selected' : ''}>${u.name}（${Object.keys(u.records).length}/8）</option>`).join("");
+  renderSingleUserDetail(inspectedAdminUserId);
+}
+
+function inspectUserInAdmin(userId) {
+  inspectedAdminUserId = userId;
+  document.getElementById("adminDetailUserSelect").value = userId;
+  renderSingleUserDetail(userId);
+  document.getElementById("adminSingleDetailBody").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderSingleUserDetail(userId) {
+  inspectedAdminUserId = userId;
+  const u = db.users[userId];
+  const tbody = document.getElementById("adminSingleDetailBody");
+  tbody.innerHTML = PLANTS.map(p => {
+    const r = u.records[p.id];
+    if (!r) {
+      return `<tr><td>${p.zone}</td><td><strong>${p.name}</strong></td><td colspan="4" style="color:var(--muted);">該訪客尚未完成此植物現場實拍</td></tr>`;
+    }
+    return `
+      <tr>
+        <td>${p.zone}</td>
+        <td><strong>${p.name}</strong></td>
+        <td><img class="thumb-mini" src="${r.photo}" alt="${p.name}" /></td>
+        <td>${r.note}<br><small style="color:var(--muted);">${r.tags}</small></td>
+        <td>${r.quizScore} / 2 題</td>
+        <td>${r.timestamp}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function exportAllUsersCSV() {
+  let csv = "\uFEFF匿名訪客編號,探索區域,植物名稱,學名,微觀察筆記,標籤,冷知識測驗得分,畢業總測驗狀態,採集時間\n";
+  Object.values(db.users).forEach(u => {
+    const gradStatus = u.finalPassed ? `通過(${u.finalScore}/5)` : "未通過/未考";
+    PLANTS.forEach(p => {
+      const r = u.records[p.id];
+      if (r) {
+        csv += `"${u.name}","${p.zone}","${p.name}","${p.sci}","${r.note.replace(/"/g,'""')}","${r.tags}","${r.quizScore}/2","${gradStatus}","${r.timestamp}"\n`;
+      } else {
+        csv += `"${u.name}","${p.zone}","${p.name}","${p.sci}","未完成","","0/2","${gradStatus}",""\n`;
+      }
+    });
+  });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "淡江植物智慧圖鑑_全體匿名訪客後台總表.csv";
+  a.click();
+}
+
+function importCSV(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const lines = evt.target.result.split(/\r?\n/).slice(1).filter(Boolean);
+    let importedUsers = new Set();
+    lines.forEach(line => {
+      const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
+      if (!cols || cols.length < 9) return;
+      const clean = cols.map(c => c.replace(/^"|"$/g, "").replace(/""/g, '"'));
+      const [uName, zone, pName, sci, note, tags, qScoreStr, gradStr, ts] = clean;
+      if (!uName || note === "未完成") return;
+
+      let targetUser = Object.values(db.users).find(u => u.name === uName);
+      if (!targetUser) {
+        const uid = "u_imp_" + Math.random().toString(36).slice(2, 8);
+        targetUser = { id: uid, name: uName, records: {}, finalPassed: false, finalScore: 0, lastActive: ts || "" };
+        db.users[uid] = targetUser;
+      }
+      importedUsers.add(uName);
+      const plant = PLANTS.find(p => p.name === pName);
+      if (plant) {
+        const qScore = parseInt(qScoreStr, 10) || 0;
+        targetUser.records[plant.id] = {
+          photo: makeSampleThumb(`${pName}（CSV匯入）`, "#4f6f52"),
+          note,
+          tags,
+          quizScore: qScore,
+          timestamp: ts
+        };
+        targetUser.lastActive = ts || targetUser.lastActive;
+      }
+      if (gradStr && gradStr.startsWith("通過")) {
+        targetUser.finalPassed = true;
+        const m = gradStr.match(/\((\d+)\/5\)/);
+        if (m) targetUser.finalScore = Number(m[1]);
+      }
+    });
+    saveDB();
+    alert(`已成功匯入並合併 ${importedUsers.size} 位訪客的實驗紀錄！`);
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function resetDatabase() {
+  if (!confirm("確定要將後台資料庫恢復為預設狀態嗎？")) return;
+  db = getInitialDatabase();
+  inspectedAdminUserId = db.activeUserId;
+  saveDB();
+}
+
+renderAll();
+</script>
 </body>
 </html>
