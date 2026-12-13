@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>淡江校園生態與生活植物智慧圖鑑｜實拍探索與後台數據版</title>
+  <title>淡江校園生態與生活植物智慧圖鑑｜前後台真實資料版</title>
   <!-- 載入 Google Fonts (Noto Sans TC & Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +69,7 @@
 </head>
 <body class="min-h-screen flex justify-center items-start font-sans antialiased">
 
-  <!-- 主應用程式外殼：手機滿版 (w-full)，平板/電腦螢幕自動展開為寬版大畫面 (md:max-w-3xl lg:max-w-5xl) -->
+  <!-- 主應用程式外殼 -->
   <div id="app-shell" class="w-full md:max-w-3xl lg:max-w-5xl min-h-screen bg-cream shadow-2xl relative flex flex-col overflow-x-hidden transition-all duration-300">
 
     <!-- 頂部狀態／品牌微導覽列 -->
@@ -80,13 +80,13 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm md:text-base font-bold tracking-tight text-ink leading-tight truncate">淡江植物智慧圖鑑</h1>
-          <p class="text-[11px] text-muted truncate">TKU Campus Eco-Field Guide</p>
+          <p class="text-[11px] text-muted truncate">宮燈大道 × 蛋捲廣場生態探索</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
         <!-- 前後台切換按鈕 -->
-        <button id="admin-toggle-btn" onclick="toggleAdminView()" title="切換後台資料管理畫面" class="flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-ink hover:border-morandi hover:text-morandi-dark shadow-2xs active:scale-95 transition">
+        <button id="admin-toggle-btn" onclick="toggleAdminView()" title="切換前台畫面與後台資料畫面" class="flex items-center gap-1.5 bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-ink hover:border-morandi hover:text-morandi-dark shadow-2xs active:scale-95 transition">
           <i id="admin-toggle-icon" class="fa-solid fa-database text-[11px] text-morandi"></i>
           <span id="admin-toggle-label">後台數據</span>
         </button>
@@ -100,7 +100,7 @@
         <!-- 收集進度膠囊 -->
         <div id="header-progress-pill" onclick="switchPage('dex')" class="cursor-pointer bg-white border border-[#E5E0D8] px-2.5 md:px-3 py-1.5 rounded-full text-xs font-bold text-morandi-dark flex items-center gap-1.5 shadow-2xs active:scale-95 transition">
           <i class="fa-solid fa-camera text-[11px] text-morandi"></i>
-          <span id="header-count">0 / 9</span>
+          <span id="header-count">0 / 6</span>
         </div>
       </div>
     </header>
@@ -146,7 +146,7 @@
       </div>
     </div>
 
-    <!-- 自訂確認視窗（替代 confirm()） -->
+    <!-- 自訂確認視窗 -->
     <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
         <div class="flex items-center gap-3">
@@ -154,8 +154,8 @@
             <i id="confirm-icon" class="fa-solid fa-rotate-left"></i>
           </div>
           <div>
-            <h3 id="confirm-title" class="text-sm font-bold text-ink">重置所有測試進度？</h3>
-            <p id="confirm-desc" class="text-xs text-muted mt-0.5 leading-relaxed">這將清除所有實拍照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。</p>
+            <h3 id="confirm-title" class="text-sm font-bold text-ink">清除所有實拍與作答紀錄？</h3>
+            <p id="confirm-desc" class="text-xs text-muted mt-0.5 leading-relaxed">這將清除所有真實拍攝照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。</p>
           </div>
         </div>
         <div class="flex gap-2 pt-1">
@@ -223,7 +223,7 @@
       </div>
     </div>
 
-    <!-- 集滿全 9 種植物後：終極生活綜合總測驗視窗 -->
+    <!-- 集滿全 6 種植物後：終極生活綜合總測驗視窗 -->
     <div id="final-exam-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-3 overflow-y-auto">
       <div class="bg-cream rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE5DC] my-auto">
         <div class="bg-gradient-to-r from-amber-600 to-rose-600 px-4 py-3 text-white flex items-center justify-between">
@@ -261,7 +261,7 @@
           <div class="p-4 space-y-4">
             <div class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-3 text-center shadow-2xs border border-[#EAE5DC]">
               <div>
-                <div id="card-stat-plants" class="text-base font-bold text-morandi-dark">0 / 9</div>
+                <div id="card-stat-plants" class="text-base font-bold text-morandi-dark">0 / 6</div>
                 <div class="text-[10px] text-muted">實拍植物數</div>
               </div>
               <div class="border-x border-[#EAE5DC]">
@@ -269,7 +269,7 @@
                 <div class="text-[10px] text-muted">生活問答答對</div>
               </div>
               <div>
-                <div id="card-stat-badges" class="text-base font-bold text-morandi-dark">0 / 6</div>
+                <div id="card-stat-badges" class="text-base font-bold text-morandi-dark">0 / 5</div>
                 <div class="text-[10px] text-muted">解鎖認證徽章</div>
               </div>
             </div>
@@ -287,7 +287,7 @@
                 <i class="fa-solid fa-quote-left mr-1"></i>精選實地微觀察筆記
               </div>
               <p id="card-featured-note" class="text-xs text-ink leading-relaxed">
-                尚未填寫觀察筆記，快去校園拍下第一株植物吧！
+                尚未填寫觀察筆記，快去宮燈大道或蛋捲廣場拍下第一株植物吧！
               </p>
             </div>
 
@@ -318,7 +318,7 @@
   <!-- 核心應用程式資料與邏輯 -->
   <script>
     /**
-     * 1. 內建高清晰度向量生態參考圖 (SVG Data URL)
+     * 1. 內建高清晰度向量生態參考圖 (SVG Data URL，僅供辨識對照)
      */
     function createSvgDataUrl(svgBody) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">${svgBody}</svg>`;
@@ -345,18 +345,15 @@
         </g>
         <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#831843">杜鵑花｜宮燈大道（全株與花蜜有毒）</text>
       `),
-      osmanthus: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#FEFCE8"/>
-        <path d="M140 360 L300 180 L450 90" stroke="#6B4F3B" stroke-width="9" fill="none" stroke-linecap="round"/>
-        <path d="M235 255 Q175 215 150 245 Q185 280 235 255 Z" fill="#3F6212"/>
-        <path d="M255 235 Q315 195 345 225 Q305 260 255 235 Z" fill="#4D7C0F"/>
-        <path d="M325 165 Q270 120 245 148 Q280 185 325 165 Z" fill="#3F6212"/>
-        <path d="M345 150 Q405 110 430 140 Q395 175 345 150 Z" fill="#4D7C0F"/>
-        <g fill="#F59E0B">
-          <circle cx="285" cy="195" r="7"/><circle cx="298" cy="188" r="7"/><circle cx="292" cy="206" r="7"/>
-          <circle cx="375" cy="125" r="7"/><circle cx="388" cy="118" r="7"/><circle cx="382" cy="136" r="7"/>
-        </g>
-        <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#713F12">桂花｜對生細鋸齒葉與金黃小花簇</text>
+      dragon_juniper: createSvgDataUrl(`
+        <rect width="600" height="400" fill="#ECFDF5"/>
+        <rect x="291" y="290" width="18" height="60" rx="5" fill="#78350F"/>
+        <path d="M300 55 C265 110 230 165 215 220 C205 255 210 295 235 305 L365 305 C390 295 395 255 385 220 C370 165 335 110 300 55 Z" fill="#14532D"/>
+        <path d="M300 65 C275 115 245 165 235 215 C228 248 232 282 252 292 L348 292 C368 282 372 248 365 215 C355 165 325 115 300 65 Z" fill="#166534"/>
+        <path d="M265 260 Q300 230 335 200" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M250 215 Q300 180 345 150" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M270 155 Q300 130 325 105" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <text x="30" y="372" font-family="sans-serif" font-size="22" font-weight="bold" fill="#064E3B">龍柏｜圓錐尖塔樹型與螺旋緊密鱗葉</text>
       `),
       camellia: createSvgDataUrl(`
         <rect width="600" height="400" fill="#FDF2F8"/>
@@ -370,33 +367,6 @@
           <circle cx="0" cy="0" r="14" fill="#FACC15"/>
         </g>
         <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#881337">茶花｜油亮革質厚葉與重瓣花朵</text>
-      `),
-      alocasia: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#ECFDF5"/>
-        <path d="M290 370 Q285 260 300 180" stroke="#15803D" stroke-width="12" fill="none" stroke-linecap="round"/>
-        <path d="M300 75 C220 65 165 135 185 215 C205 280 275 315 300 325 C325 315 395 280 415 215 C435 135 380 65 300 75 Z" fill="#16A34A"/>
-        <path d="M300 85 L300 305 M300 140 L225 115 M300 140 L375 115 M300 195 L215 185 M300 195 L385 185" stroke="#86EFAC" stroke-width="4" fill="none"/>
-        <ellipse cx="255" cy="170" rx="18" ry="8" fill="#BAE6FD" opacity="0.85"/>
-        <text x="235" y="155" font-family="sans-serif" font-size="13" font-weight="bold" fill="#065F46">水滴散開無水珠</text>
-        <text x="30" y="365" font-family="sans-serif" font-size="22" font-weight="bold" fill="#064E3B">姑婆芋｜心形盾狀大葉（汁液有毒）</text>
-      `),
-      banyan: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#F0FDF4"/>
-        <ellipse cx="300" cy="135" rx="190" ry="85" fill="#15803D"/>
-        <ellipse cx="220" cy="150" rx="110" ry="60" fill="#166534"/>
-        <ellipse cx="380" cy="150" rx="110" ry="60" fill="#166534"/>
-        <rect x="275" y="180" width="50" height="165" rx="10" fill="#78350F"/>
-        <path d="M190 185 Q185 260 192 340 M225 190 Q230 270 222 340 M375 190 Q370 265 378 340 M410 185 Q415 260 408 340" stroke="#92400E" stroke-width="5" fill="none"/>
-        <text x="30" y="375" font-family="sans-serif" font-size="22" font-weight="bold" fill="#14532D">榕樹｜寬廣遮蔭樹冠與垂掛氣生根</text>
-      `),
-      birdnest: createSvgDataUrl(`
-        <rect width="600" height="400" fill="#F7FEE7"/>
-        <path d="M300 320 C240 240 160 170 130 110 C180 120 250 190 300 320 Z" fill="#4D7C0F"/>
-        <path d="M300 320 C360 240 440 170 470 110 C420 120 350 190 300 320 Z" fill="#65A30D"/>
-        <path d="M300 320 C275 210 260 120 275 65 C300 100 305 200 300 320 Z" fill="#84CC16"/>
-        <path d="M300 320 C325 210 340 120 325 65 C300 100 295 200 300 320 Z" fill="#4D7C0F"/>
-        <ellipse cx="300" cy="318" rx="45" ry="18" fill="#713F12"/>
-        <text x="30" y="372" font-family="sans-serif" font-size="22" font-weight="bold" fill="#365314">山蘇｜放射狀鳥巢葉叢（宿舍首選）</text>
       `),
       terminalia: createSvgDataUrl(`
         <rect width="600" height="400" fill="#F0F9FF"/>
@@ -431,7 +401,7 @@
     };
 
     /**
-     * 2. 內建完整 9 種淡江校園代表植物資料庫
+     * 2. 內建完整 6 種淡江校園代表植物資料庫
      */
     const plantsData = [
       {
@@ -446,11 +416,11 @@
         toxicityLevel: '全株與花蜜皆具毒性（含木藜蘆毒素）',
         microclimateHint: '宮燈大道向陽花圃常見，耐旱且葉面具細毛可減少水分蒸散。',
         appearance: '常綠或半常綠矮灌木，枝條分枝密集；葉片互生、呈橢圓或倒卵形，表面與葉背皆覆有明顯細絨毛，觸感略微粗糙；春季盛開粉紅、桃紅或白色漏斗狀花朵，花瓣內側常有深色蜜標斑點。',
-        campusSpots: '宮燈大道兩側花台、宮燈教室周邊陽光充足的步道邊緣。',
+        campusSpots: '宮燈大道兩側花台、宮燈教室周邊陽光充足且平坦好拍的步道邊緣。',
         seasonalNote: '每年 3 至 4 月為盛花期，形成淡江著名花海；非花期（夏秋冬）則維持翠綠茂密灌叢，透過葉表絨毛全年皆可辨識。',
-        microclimateAdapt: '宮燈大道白晝日照強烈且柏油路面熱輻射高，杜鵑花透過密集小葉與葉表細絨毛反射多餘強光、鎖住葉面 boundary layer 濕氣，展現優異的向陽耐旱能力。',
+        microclimateAdapt: '宮燈大道白晝日照強烈且路面熱輻射高，杜鵑花透過密集小葉與葉表細絨毛反射多餘強光、鎖住葉面濕氣，展現優異的向陽耐旱能力。',
         safetyWarning: '杜鵑花全株、花朵與花蜜均含有「木藜蘆毒素（Grayanotoxin）」。切勿模仿童年吸食其他花蜜的習慣去吸食杜鵑花蜜，誤食可能引起噁心嘔吐、血壓下降、頭暈甚至心律不整；家中有養貓狗的租屋族也嚴禁讓寵物啃咬。',
-        lookalikeTip: '校內「仙丹花」花蜜無毒可吸食，兩者分辨方式：仙丹花葉片對生、表面完全光滑無毛且花朵呈小十字圓球團狀；杜鵑花葉片有細絨毛、花朵為大型漏斗鐘形。',
+        lookalikeTip: '蛋捲廣場旁的「仙丹花」花蜜無毒可吸食，兩者分辨方式：仙丹花葉片對生、表面完全光滑無毛且花朵呈小十字圓球團狀；杜鵑花葉片有細絨毛、花朵為大型漏斗鐘形。',
         lifeApplications: [
           '校園空氣淨化與微氣候緩衝：密集灌叢能有效攔截宮燈大道揚塵並降低地面反光熱氣。',
           '寵物安全防護常識：了解常見景觀灌木毒性，避免在租屋處插花或種植對貓狗具高風險的植物。'
@@ -467,36 +437,36 @@
         suggestedTags: ['#有毒勿碰']
       },
       {
-        id: 'osmanthus',
-        name: '桂花',
+        id: 'dragon_juniper',
+        name: '龍柏',
         zone: '宮燈大道',
-        type: '矮灌木叢',
-        featureKey: 'osmanthus_leaf',
-        featureLabel: '葉片對生、邊緣有細小鋸齒，葉脈網狀明顯',
-        referenceImg: plantReferenceIllustrations.osmanthus,
+        type: '常綠針葉喬木',
+        featureKey: 'dragon_juniper_cone',
+        featureLabel: '樹形呈整齊圓錐尖塔狀，枝葉緊密向上螺旋生長且具鱗狀葉',
+        referenceImg: plantReferenceIllustrations.dragon_juniper,
         isToxic: false,
-        toxicityLevel: '安全無毒（可食用與泡茶）',
-        microclimateHint: '香氣淡雅清甜，葉片對生且葉緣帶細鋸齒，常種植於步道轉角。',
-        appearance: '常綠灌木或小喬木，樹皮灰白；葉片「對生」、革質呈長橢圓形，葉緣上半部常具細銳鋸齒，葉脈在葉面凹陷、葉背突起；秋季至春季常開出成簇淡黃或金黃色小花，散發濃郁清香。',
-        campusSpots: '牧羊草皮周邊花台、福園與宮燈大道轉角綠籬、文錙藝術中心旁步道。',
-        seasonalNote: '四季常綠，台灣氣候下從秋季（9月）一路斷續開花至隔年春季，涼爽微風吹過時香氣最為明顯。',
-        microclimateAdapt: '革質厚實的葉片表面具蠟質層，能抵禦淡水冬季濕冷海風與夏季強日照，在向陽或半日照步道皆能穩定生長。',
-        safetyWarning: '桂花全株安全無毒，乾燥花朵是台灣常見的天然食品香料，可用於沖泡桂花烏龍茶、製作桂花釀或甜點，對人體與寵物皆友善。',
-        lookalikeTip: '非花期可抓緊「葉片對生＋葉緣有細鋸齒＋葉脈網格立體」三大特徵，與互生且無鋸齒的榕樹、茶花區分。',
+        toxicityLevel: '安全無毒（具天然柏木芳樟香氣）',
+        microclimateHint: '整排種植於宮燈教室紅柱前方，圓錐形樹冠能有效緩衝陣風並隔絕道路噪音。',
+        appearance: '柏科常綠小喬木，樹幹直立、樹皮紅褐色呈縱向剝裂；整棵樹呈極具建築美感的「圓錐尖塔形」，側枝緊密向上螺旋扭轉抱合；成年枝條覆蓋細小緊貼的「鱗狀葉」，幼枝則帶有微刺狀針葉，揉碎枝葉會散發清新的柏木松脂香氣。',
+        campusSpots: '宮燈大道旁宮燈教室紅柱前方整排迎賓綠帶（與杜鵑花花台相鄰，平緩極易拍攝）。',
+        seasonalNote: '全年常綠、四季維持筆直深綠的圓錐輪廓，不受冬季落葉影響，春季嫩梢會抽出較鮮亮的翠綠色鱗葉。',
+        microclimateAdapt: '緊密包覆的細小鱗狀葉大幅降低水分蒸散速率，能同時耐受宮燈大道夏季強日照與淡水冬季濕冷東北季風，並形成一道天然防風與吸音綠牆。',
+        safetyWarning: '龍柏全株安全無毒，散發的天然柏木精油氣味清新舒緩；唯獨近距離觀察新生幼枝時針葉末端略帶微刺感，輕觸觀察即可、勿用力抓握。',
+        lookalikeTip: '在宮燈教室前只要看到「像綠色聖誕樹／尖塔一樣整齊排列、枝葉一圈圈向上螺旋抱合」的常綠樹，就是龍柏，與旁邊矮小開花的杜鵑花形成鮮明層次對比！',
         lifeApplications: [
-          '天然芳香療癒與舒壓：考試週走過宮燈大道時深呼吸桂花香，有助於舒緩緊繃情緒。',
-          '宿舍自製桂花茶飲：市售乾燥桂花搭配茶包沖泡，可取代高糖手搖飲，兼顧健康與生活儀式感。'
+          '建築防風與噪音吸音綠籬：整齊密集的圓錐樹冠能有效削弱穿堂風速並吸收道路環境噪音。',
+          '天然木質清香與景觀美學：自帶典雅古典氣息，常作為中式古典建築（如宮燈教室）與陽台盆景的經典配植。'
         ],
         dormGuide: {
           sunlight: 4,
-          water: '土乾再澆透（約 2～3 天 1 次）',
-          difficulty: '⭐⭐⭐⭐（耐旱強健，陽台盆栽首選）',
-          placement: '宿舍陽台或通風良好的向陽窗邊，每日需至少 4 小時散射或直射光。',
-          soilAndCare: '使用一般培養土混合珍珠石增加排水性，春秋季可補充少量有機緩釋肥。',
-          tips: '非常適合大學生在租屋陽台種植，開花時整個房間都會飄著天然清香！'
+          water: '極耐旱，盆土完全乾透再澆水（約 4～5 天 1 次）',
+          difficulty: '⭐⭐⭐⭐（耐旱耐寒，小品盆栽非常適合陽台）',
+          placement: '日照充足、通風良好的宿舍陽台或戶外窗台，切勿放在陰暗潮濕室內。',
+          soilAndCare: '需使用排水極佳的砂質壤土或顆粒混合土，最忌諱頻繁澆水導致盆底積水悶根。',
+          tips: '龍柏生長緩慢、樹形自然挺拔，平時不需要頻繁修剪，只要保持日照與通風就能維持翠綠！'
         },
-        observationTask: '觀察枝條上的葉片是不是「兩兩相對」生長？用手指輕摸葉片邊緣，能否感覺到細細的鋸齒狀觸感？',
-        suggestedTags: ['#香味療癒', '#適合放宿舍']
+        observationTask: '站在宮燈教室前退後幾步看整排龍柏的「尖塔圓錐輪廓」，再走近輕輕觸摸它的鱗狀葉片，感受一下向上螺旋包覆的立體質感與木質清香！',
+        suggestedTags: ['#香味療癒', '#適合放宿舍', '#降溫遮蔭']
       },
       {
         id: 'camellia',
@@ -510,11 +480,11 @@
         toxicityLevel: '安全無毒（觀賞與種子榨油價值）',
         microclimateHint: '即使在淡水濕冷的冬天也能優雅綻放，葉片油亮厚實。',
         appearance: '常綠灌木，分枝勻稱；葉片互生、卵形至橢圓形，質地厚實呈「革質」，葉面深綠油亮有明顯反光，葉緣具細鈍鋸齒；冬春季開出大而優雅的單瓣或重瓣紅、粉、白色花朵。',
-        campusSpots: '驚聲廣場圓形花壇周邊、宮燈大道尾端花圃與覺軒花園入口向陽區。',
+        campusSpots: '宮燈大道尾端花圃、驚聲廣場圓形花壇周邊向陽區。',
         seasonalNote: '每年 11 月至隔年 3 月（淡水最濕冷的冬季）為主要花期，花謝時常「整朵花冠完整掉落」，極具辨識度。',
         microclimateAdapt: '淡水冬季東北季風強勁且氣溫偏低，茶花厚實油亮的革質葉角質層能有效防止低溫寒害與風乾脫水。',
         safetyWarning: '茶花無毒且無刺，對人體與常見寵物均無危害，是安全友善的校園觀賞樹種。',
-        lookalikeTip: '茶花葉片比杜鵑花大且「完全無絨毛、表面油亮反光」，葉緣有細鈍齒（榕樹葉緣則完全平滑無鋸齒）。',
+        lookalikeTip: '茶花葉片比杜鵑花大且「完全無絨毛、表面油亮反光」，葉緣有細鈍齒，非常容易近距離拍攝辨識。',
         lifeApplications: [
           '天然護髮與保養油脂：油茶與山茶花種子提煉的山茶花油富含油酸，是天然護膚與髮油原料。',
           '冬季校園美學地標：在多數植物休眠的冬季提供鮮明色彩，適合拍攝質感生活攝影。'
@@ -531,118 +501,22 @@
         suggestedTags: ['#適合放宿舍']
       },
       {
-        id: 'alocasia',
-        name: '姑婆芋',
-        zone: '克難坡與覺軒花園',
-        type: '地面草本與蕨類',
-        featureKey: 'alocasia_leaf',
-        featureLabel: '大型心形或箭形綠葉，葉柄直接連在葉片邊緣凹口處',
-        referenceImg: plantReferenceIllustrations.alocasia,
-        isToxic: true,
-        toxicityLevel: '全株汁液具強刺激性與腐蝕性（含草酸鈣針晶）',
-        microclimateHint: '喜歡陰涼潮濕的坡地林下，葉片巨大以爭取林下微弱散射光。',
-        appearance: '多年生大型常綠草本，地下有粗壯肉質根莖；葉片巨大呈心形或廣卵形，葉柄長且直接連接於葉片基部邊緣的凹口處（非葉背中央），葉面翠綠光滑但無明顯蠟質白粉。',
-        campusSpots: '克難坡兩側濃密樹蔭下、校園建築物後方陰濕坡地與覺軒花園水池周邊。',
-        seasonalNote: '全年常綠生長，春夏雨季葉片特別碩大茂盛，偶爾抽出佛焰苞花序與鮮紅漿果（同樣有毒不可食）。',
-        microclimateAdapt: '克難坡林下陽光被高大喬木遮蔽，姑婆芋演化出寬大如傘的葉片面積，最大化捕捉林隙中的微弱散射光，並適應高濕度環境。',
-        safetyWarning: '全株汁液含有「草酸鈣針晶」與生物鹼，具強烈刺激性！誤食會導致口腔、咽喉劇痛、紅腫麻木甚至呼吸困難；皮膚接觸汁液也會引發紅腫發癢。若不慎誤觸，請立即用大量流動清水沖洗並盡速就醫，切勿催吐。',
-        lookalikeTip: '【野外求生必學：姑婆芋 vs. 可食用芋頭】1. 滴水測試：水滴在姑婆芋葉面會「散開成一片水膜」；水滴在芋頭葉面會「凝結成滾動的水珠」。2. 葉柄位置：姑婆芋葉柄連在「葉緣凹口」；芋頭葉柄連在「葉背中央（盾狀著生）」。',
-        lifeApplications: [
-          '野外健行防中毒必備技能：台灣每年皆有民眾誤將姑婆芋當成芋頭烹煮或包食物而中毒，學會水滴測試能保護自己與親友。',
-          '天然微氣候濕度指標：看到姑婆芋茂盛生長的地方，代表該區域土壤潮濕且遮蔭度高。'
-        ],
-        dormGuide: {
-          sunlight: 2,
-          water: '喜愛濕潤環境（約 2～3 天澆水 1 次）',
-          difficulty: '⭐⭐⭐⭐（極耐陰好養，但需注意汁液安全）',
-          placement: '室內明亮散射光處（客廳或書桌旁），避免陽光直射導致葉緣焦枯。',
-          soilAndCare: '一般保水良好的培養土即可，修剪老葉時務必戴上手套避免沾到汁液。',
-          tips: '雖然耐陰好顧，但因汁液具刺激性，不建議有寵物或幼兒同住的環境種植。'
-        },
-        observationTask: '觀察葉柄是連在「葉片邊緣凹口」還是「葉背正中央」？若身上有水瓶，試著滴一滴水在葉面上，看看水滴是散開還是滾成水珠！',
-        suggestedTags: ['#有毒勿碰', '#降溫遮蔭']
-      },
-      {
-        id: 'banyan',
-        name: '榕樹',
-        zone: '克難坡與覺軒花園',
-        type: '高大喬木',
-        featureKey: 'banyan_root',
-        featureLabel: '樹幹與枝條垂掛許多褐色鬚狀氣生根，樹冠寬廣濃密',
-        referenceImg: plantReferenceIllustrations.banyan,
-        isToxic: false,
-        toxicityLevel: '安全無毒（白色乳汁對敏感肌偶有輕微刺激）',
-        microclimateHint: '擁有垂掛氣生根與巨大傘狀樹冠，是校園天然降溫空調。',
-        appearance: '常綠大喬木，樹冠寬廣如巨傘；枝幹上常垂掛許多紅褐色細長「氣生根」，觸地後可長成支柱根；葉片互生、倒卵形或橢圓形，革質光滑全緣，折斷葉柄會滲出白色乳汁。',
-        campusSpots: '克難坡階梯兩側、覺軒花園主遮蔭區、五虎崗步道旁。',
-        seasonalNote: '全年常綠茂密，新葉萌發時常帶淡紅褐色嫩葉；隱頭果（榕果）全年皆可見，吸引白頭翁與五色鳥前來覓食。',
-        microclimateAdapt: '垂掛在空氣中的「氣生根」能直接吸收潮濕空氣中的水氣並輔助呼吸；濃密多層的葉冠可阻擋高達 80% 以上的太陽輻射，使樹下體感溫度比空曠處低 3～5°C。',
-        safetyWarning: '榕樹本身無毒，也是台灣常見盆景樹種；僅需注意折斷枝葉時流出的白色乳汁黏性較強，皮膚極度敏感者接觸後建議以肥皂洗手。',
-        lookalikeTip: '看到樹幹垂掛一束束咖啡色鬍鬚般的「氣生根」，且葉片光滑全緣、折斷有白汁，就能 100% 鎖定是榕樹。',
-        lifeApplications: [
-          '校園天然降溫與都市熱島緩解：炎夏爬克難坡時，榕樹林蔭是最重要的散熱微氣候走廊。',
-          '微型桌面盆景（人參榕）：縮小版的榕樹盆栽生命力極強，是大學生書桌常見的療癒系綠植。'
-        ],
-        dormGuide: {
-          sunlight: 3,
-          water: '土表乾了再澆透（約 3～4 天 1 次）',
-          difficulty: '⭐⭐⭐⭐⭐（生命力極強，小型人參榕超適合書桌）',
-          placement: '室內靠窗明亮處或陽台，避免長期放在完全無自然光的角落。',
-          soilAndCare: '排水良好的砂質壤土或培養土，偶爾用濕布擦拭葉面灰塵有助光合作用。',
-          tips: '剛買回宿舍的小榕樹盆栽切勿頻繁搬動位置，適應環境後幾乎不會枯死。'
-        },
-        observationTask: '抬頭看看枝幹上垂掛下來的褐色「氣生根」，觀察有些氣生根是不是已經伸進土裡變成支撐大樹的新樹幹？',
-        suggestedTags: ['#降溫遮蔭', '#適合放宿舍']
-      },
-      {
-        id: 'birdnest',
-        name: '山蘇',
-        zone: '克難坡與覺軒花園',
-        type: '地面草本與蕨類',
-        featureKey: 'birdnest_frond',
-        featureLabel: '長條劍形葉片從中心放射狀圍成一圈，像鳥巢一樣',
-        referenceImg: plantReferenceIllustrations.birdnest,
-        isToxic: false,
-        toxicityLevel: '安全無毒（嫩葉為台灣美味山菜）',
-        microclimateHint: '極度耐陰的林下蕨類，不需要直射陽光也能翠綠生長。',
-        appearance: '大型著生性蕨類，無明顯地上莖；長條披針形葉片從中心根狀莖向四周放射狀排列，中央形成如「鳥巢」般的凹槽，葉背常可見整齊排列的褐色線狀孢子囊群。',
-        campusSpots: '克難坡陰涼樹幹上與石壁旁、覺軒花園林下陰濕處。',
-        seasonalNote: '全年常綠，春夏季雨後中心會不斷抽出捲曲如問號般的嫩綠新葉。',
-        microclimateAdapt: '演化出「鳥巢狀」葉叢結構，能精準接住從樹冠滴落的雨水與飄落的枯葉，在樹幹或林下陰暗處自給自足形成腐植質養分庫。',
-        safetyWarning: '山蘇全株安全無毒，對貓狗寵物也完全友善；中心剛抽出的嫩綠捲葉更是熱炒店常見的爽脆山菜（野生校園植物請勿隨意採摘）。',
-        lookalikeTip: '葉片呈放射狀圓圈排列，翻開成熟葉片背面可看到整齊平行排列的「褐色線條狀孢子囊」，這是蕨類最標準的身分證。',
-        lifeApplications: [
-          '宿舍室內植栽首選冠軍：許多大學生租屋處採光不足，山蘇極度耐陰且能吸收室內二氧化碳、增加空氣濕度。',
-          '寵物友善植物：家裡有養貓狗的人可安心擺放，不怕誤食中毒。'
-        ],
-        dormGuide: {
-          sunlight: 1,
-          water: '保持盆土微濕（約 2～3 天 1 次），可噴水霧保濕',
-          difficulty: '⭐⭐⭐⭐⭐（宿舍室內無陽光也能活的超級新手植物）',
-          placement: '宿舍書桌、衣櫃旁或浴室通風窗邊皆可，嚴禁夏季陽光直射（葉片會曬黃）。',
-          soilAndCare: '使用透氣培養土混合樹皮或椰纖，澆水時沿著花盆邊緣澆，避免大量冷水直接灌進中心嫩芽導致「爛心」。',
-          tips: '只要記得「澆水澆土不灌心」，山蘇幾乎是零失敗率的宿舍室友！'
-        },
-        observationTask: '往山蘇叢的「正中心」看進去，找找看有沒有剛長出來、捲得像小問號一樣的嫩綠新葉？翻看老葉背面是否有整齊的褐色條紋？',
-        suggestedTags: ['#適合放宿舍', '#降溫遮蔭']
-      },
-      {
         id: 'terminalia',
         name: '小葉欖仁',
-        zone: '書卷廣場與商管周邊',
+        zone: '蛋捲廣場',
         type: '高大喬木',
         featureKey: 'terminalia_tier',
         featureLabel: '主幹筆直，側枝一輪一輪「水平分層」向外展開',
         referenceImg: plantReferenceIllustrations.terminalia,
         isToxic: false,
         toxicityLevel: '安全無毒',
-        microclimateHint: '書卷廣場風口區的主力樹種，水平分層枝幹能讓強風穿透不折斷。',
+        microclimateHint: '蛋捲廣場風口區的主力樹種，水平分層枝幹能讓強風穿透不折斷。',
         appearance: '落葉大喬木，樹幹挺拔筆直；側枝呈輪生狀「水平向四周展開」，形成一層層如塔狀或雨傘般的優雅幾何樹冠；小葉倒卵形，簇生於枝條末端。',
-        campusSpots: '書卷廣場（蛋捲廣場）外圍步道、商管大樓與松濤館周邊迎風廣場。',
+        campusSpots: '蛋捲廣場（書卷廣場）外圍平坦步道、商管大樓與松濤館周邊迎風廣場。',
         seasonalNote: '冬季（12～2月）葉片會轉黃落葉，露出極具建築美感的水平層次枝幹；3～4 月春季迅速抽出鮮嫩翠綠新葉。',
-        microclimateAdapt: '書卷廣場與商管大樓之間形成明顯的「建築風洞效應」，小葉欖仁透過細小葉片降低受風阻力，加上水平分層的彈性枝幹讓強風順利穿流，不易遭颱風吹折。',
+        microclimateAdapt: '蛋捲廣場與商管大樓之間形成明顯的「建築風洞效應」，小葉欖仁透過細小葉片降低受風阻力，加上水平分層的彈性枝幹讓強風順利穿流，不易遭颱風吹折。',
         safetyWarning: '小葉欖仁全株安全無毒，是台灣校園與行道樹中最受歡迎的環保樹種之一。',
-        lookalikeTip: '只要遠看整棵樹像「好幾層綠色盤子疊在一起」的水平輪生結構，就是小葉欖仁！',
+        lookalikeTip: '只要站在蛋捲廣場退後幾步抬頭看，整棵樹像「好幾層綠色盤子疊在一起」的水平輪生結構，就是小葉欖仁！',
         lifeApplications: [
           '建築風場緩衝與景觀美學：減緩高樓間的強風陣風，同時提供夏日清爽的斑駁樹蔭。',
           '四季物候觀察：秋冬落葉後不遮擋冬日暖陽，春夏濃蔭則阻隔烈日，是天然的節能建築夥伴。'
@@ -653,7 +527,7 @@
           difficulty: '⭐⭐（屬大型喬木，不適合一般室內小宿舍）',
           placement: '僅適合戶外大型陽台或庭院盆栽，室內光線不足會導致嚴重落葉。',
           soilAndCare: '需深厚排水良好的壤土與全日照環境。',
-          tips: '小葉欖仁屬於高大喬木，建議在校園廣場欣賞它的幾何樹形即可，宿舍可改選山蘇或桂花。'
+          tips: '小葉欖仁屬於高大喬木，建議在蛋捲廣場欣賞它的幾何樹形即可，宿舍可改選龍柏或茶花。'
         },
         observationTask: '退後幾步抬頭看整棵樹的輪廓，數數看它的樹枝總共分成幾層「水平圓盤」？觀察風吹過時小葉片是如何擺動卸力的？',
         suggestedTags: ['#降溫遮蔭']
@@ -661,20 +535,20 @@
       {
         id: 'ixora',
         name: '仙丹花',
-        zone: '書卷廣場與商管周邊',
+        zone: '蛋捲廣場',
         type: '矮灌木叢',
         featureKey: 'ixora_cluster',
         featureLabel: '葉片十字對生光滑無毛，頂端開出繡球般的橙紅小花團',
         referenceImg: plantReferenceIllustrations.ixora,
         isToxic: false,
         toxicityLevel: '安全無毒（花管基部可吸食微量甜美花蜜）',
-        microclimateHint: '極度耐高溫、耐強風與汽車廢氣，是商管周邊最強韌的灌木。',
+        microclimateHint: '極度耐高溫、耐強風與日曬，是蛋捲廣場與商管花台最強韌的灌木。',
         appearance: '常綠矮灌木，分枝多；葉片「十字對生」、呈長橢圓形，表面深綠光滑無毛且全緣；夏秋季枝頂開出數十朵小花聚集成圓球狀（聚繖花序），每朵小花有 4 枚十字排列花瓣與細長花冠筒。',
-        campusSpots: '商管大樓前花台、書卷廣場外圍陽光直射的綠籬帶。',
+        campusSpots: '蛋捲廣場外圍陽光直射綠籬帶、商管大樓前平坦花台。',
         seasonalNote: '花期極長，從春末（5月）一路盛開至深秋（11月），高溫陽光越充足花色越鮮豔。',
         microclimateAdapt: '葉片革質光滑且蒸散速率低，能承受水泥鋪面反射的高溫熱浪與廣場強風，是都市與校園耐候性最強的開花灌木。',
         safetyWarning: '仙丹花全株無毒！拔下單朵小花，輕拉出花冠筒底部的細絲並吸食基部，能品嘗到一滴清甜的天然花蜜（請注意清潔並勿過量採摘）。',
-        lookalikeTip: '記得與「杜鵑花」區分：仙丹花葉片完全光滑無毛、小花聚成圓球團；杜鵑花葉片有細絨毛且花蜜有毒不可吸食。',
+        lookalikeTip: '記得與宮燈大道的「杜鵑花」區分：仙丹花葉片完全光滑無毛、小花聚成圓球團；杜鵑花葉片有細絨毛且花蜜有毒不可吸食。',
         lifeApplications: [
           '蝴蝶與蜜蜂的校園蜜源補給站：吸引鳳蝶與粉蝶前來訪花，維持校園生物多樣性。',
           '天然綠籬與隔熱帶：密集栽植於建築物周邊，有效減少水泥牆面吸熱。'
@@ -693,7 +567,7 @@
       {
         id: 'camphor',
         name: '樟樹',
-        zone: '書卷廣場與商管周邊',
+        zone: '蛋捲廣場',
         type: '高大喬木',
         featureKey: 'camphor_vein',
         featureLabel: '葉片揉碎有濃郁樟腦清香，葉脈呈現「離基三出脈」',
@@ -702,14 +576,14 @@
         toxicityLevel: '天然精油可驅蟲，但蠶豆症（G6PD缺乏症）患者應避免接觸高濃度樟腦製品',
         microclimateHint: '全株富含天然樟腦精油，具防風、淨化空氣與天然驅蚊功效。',
         appearance: '常綠大喬木，樹皮有深縱裂紋；葉片互生、卵形至橢圓形，葉面光亮，最明顯特徵為葉片基部上方約 0.5 公分處分出三條主脈，稱為「離基三出脈」，脈腋常有小腺體；搓揉葉片立即散發清涼樟腦香氣。',
-        campusSpots: '商管大樓旁林蔭道、書卷廣場外圍與圖書館周邊。',
+        campusSpots: '蛋捲廣場外圍林蔭道、商管大樓與圖書館周邊平坦步道。',
         seasonalNote: '全年常綠，每年 2～3 月換葉期會出現滿樹紅黃新舊葉交織的壯觀景象，隨後開出淡黃綠色小花。',
         microclimateAdapt: '深根性且樹幹粗壯，抗風力極強；葉片分泌的揮發性芳香精油能抑制病蟲害侵襲，適應台灣多風多濕的氣候。',
         safetyWarning: '新鮮樟樹葉片搓揉聞香對一般人提神醒腦且無害，但需特別注意：患有「蠶豆症（G6PD缺乏症）」的同學，應避免接觸高濃度天然樟腦油或樟腦丸，以免誘發急性溶血反應。',
-        lookalikeTip: '不用等開花！只要摘一片落葉（或輕揉枝頭葉片）聞到「沙隆巴斯／樟腦」的清涼氣味，再看葉背基部「一分為三的葉脈（離基三出脈）」，馬上就能認出樟樹。',
+        lookalikeTip: '不用等開花！只要在蛋捲廣場周邊撿一片落葉（或輕揉低枝葉片）聞到「沙隆巴斯／樟腦」的清涼氣味，再看葉背基部「一分為三的葉脈（離基三出脈）」，馬上就能認出樟樹。',
         lifeApplications: [
           '天然驅蟲防蚊香包：撿拾校園乾淨落葉剪碎裝入透氣紗袋，放在宿舍衣櫃或書桌旁可天然驅蚊除臭（蠶豆症室友同住除外）。',
-          '高效防風與噪音屏障：高大濃密的樹冠能有效阻隔馬路車流噪音與強風。'
+          '高效防風與噪音屏障：高大濃密的樹冠能有效阻隔車流噪音與強風。'
         ],
         dormGuide: {
           sunlight: 5,
@@ -717,15 +591,15 @@
           difficulty: '⭐⭐（大型森林喬木，建議撿拾落葉製作天然香包即可）',
           placement: '戶外校園景觀樹種，不適合種在宿舍室內。',
           soilAndCare: '校園自然生長即可，不需要人工特別照料。',
-          tips: '在商管大樓旁撿幾片剛掉落的樟樹葉帶回宿舍，揉碎放在小碟子裡就是最天然的提神香氛！'
+          tips: '在蛋捲廣場旁撿幾片剛掉落的樟樹葉帶回宿舍，揉碎放在小碟子裡就是最天然的提神香氛！'
         },
-        observationTask: '撿起地上剛掉落的樟樹葉（或輕揉枝頭一片葉子），聞聞看是否有清涼的樟腦味？翻開葉背找找看「一分為三」的離基三出脈！',
+        observationTask: '撿起地上剛掉落的樟樹葉（或輕揉低枝一片葉子），聞聞看是否有清涼的樟腦味？翻開葉背找找看「一分為三」的離基三出脈！',
         suggestedTags: ['#天然防蟲', '#香味療癒', '#降溫遮蔭']
       }
     ];
 
     /**
-     * 3. 18 題生活情境決策問答題庫
+     * 3. 12 題生活情境決策問答題庫（每種植物 2 題）
      */
     const quizData = [
       {
@@ -738,7 +612,7 @@
           'C. 只有白色的杜鵑花有毒，粉紅色和桃紅色的可以安心吸食。'
         ],
         correctIndex: 0,
-        explanation: '杜鵑花全株與花蜜均含有木藜蘆毒素（Grayanotoxin），不可吸食；校園內花蜜可安心吸食的是葉片光滑無毛的「仙丹花」。'
+        explanation: '杜鵑花全株與花蜜均含有木藜蘆毒素（Grayanotoxin），不可吸食；蛋捲廣場旁花蜜可安心吸食的是葉片光滑無毛的「仙丹花」。'
       },
       {
         id: 'q1_azalea_2',
@@ -753,28 +627,28 @@
         explanation: '杜鵑花對貓咪與狗狗皆屬高危險有毒植物，誤食會造成嘔吐、流口水、虛弱甚至心律異常，養寵物家庭應避免擺放。'
       },
       {
-        id: 'q2_osmanthus_1',
-        plantId: 'osmanthus',
-        question: '在沒有開花的季節走過宮燈大道，你想確認眼前這叢灌木是不是可以泡茶的「桂花」，最準確的現場判斷方式是？',
+        id: 'q2_juniper_1',
+        plantId: 'dragon_juniper',
+        question: '宮燈教室紅柱前方整排種植了呈圓錐尖塔狀的「龍柏」，除了古典景觀美學外，它對校園微氣候還有什麼重要功能？',
         options: [
-          'A. 折斷枝條看有沒有流出白色黏稠乳汁。',
-          'B. 觀察葉片是否為「兩兩相對（對生）」且葉緣上半部帶有細小鋸齒。',
-          'C. 看看樹幹上是不是垂掛著許多咖啡色氣生根。'
+          'A. 緊密向上螺旋生長的鱗狀葉與圓錐樹冠能有效緩衝陣風、降低水分散失，並吸收道路環境噪音。',
+          'B. 因為龍柏冬天會把葉子全部掉光，讓教室看起來更涼快。',
+          'C. 龍柏會分泌大量甜美花蜜吸引校外蜜蜂聚集在教室門口。'
         ],
-        correctIndex: 1,
-        explanation: '桂花具備「葉片對生＋葉緣有細銳鋸齒＋網狀葉脈立體」三大全年不變特徵，即使非花期也能準確辨認。'
+        correctIndex: 0,
+        explanation: '龍柏全年常綠且枝葉緊密包覆，鱗狀葉蒸散率低，能在宮燈教室前方形成一道天然的防風、耐旱與隔音綠籬。'
       },
       {
-        id: 'q2_osmanthus_2',
-        plantId: 'osmanthus',
-        question: '你想在採光良好的宿舍陽台種一盆桂花，希望它能順利開花並散發天然清香，下列哪種照顧方式最正確？',
+        id: 'q2_juniper_2',
+        plantId: 'dragon_juniper',
+        question: '同學在租屋陽台種了一盆小品「龍柏」，因為怕它渴死而天天早晚大量澆水，結果發現底部鱗葉開始發黃枯萎，正確處理方式是？',
         options: [
-          'A. 放在完全照不到太陽的浴室角落，每天早晚各澆一次大水。',
-          'B. 放在通風且每日有充足日照的陽台，等盆土表面變乾後再一次澆透。',
-          'C. 用密封塑膠袋把整盆桂花罩起來保濕。'
+          'A. 龍柏極度耐旱怕積水，應立即停止頻繁澆水、倒掉底盤積水並移至全日照通風處，等土完全乾透再澆。',
+          'B. 把整盆龍柏搬進陰暗的浴室裡保濕，並再多加一倍的水。',
+          'C. 用吹風機熱風直接對著葉片吹乾。'
         ],
-        correctIndex: 1,
-        explanation: '桂花屬於向陽耐旱灌木，需要充足日照與良好通風才會順利分化花芽並散發濃郁香氣，澆水掌握「見乾見濕」原則即可。'
+        correctIndex: 0,
+        explanation: '龍柏屬於耐旱針葉樹種，最忌諱頻繁澆水導致根部缺氧爛根，養護關鍵為「全日照、強通風、土乾透再澆」。'
       },
       {
         id: 'q3_camellia_1',
@@ -801,93 +675,21 @@
         explanation: '茶花喜愛微濕但極度怕「積水爛根」，每次澆水後務必倒掉底盤多餘積水，並保持環境通風。'
       },
       {
-        id: 'q4_alocasia_1',
-        plantId: 'alocasia',
-        question: '社團到郊外烤肉露營時，同學在樹蔭下摘了一片大型心形綠葉想拿來包食材，你滴了一滴水在葉面上發現「水滴直接散開成一片水膜」，這代表什麼？',
-        options: [
-          'A. 這是可食用的「芋頭葉」，水滴散開代表非常新鮮乾淨。',
-          'B. 這是汁液有毒的「姑婆芋」！汁液含草酸鈣針晶，絕對不能用來包食物或食用。',
-          'C. 這是山蘇的葉子，可以直接生吃當沙拉。'
-        ],
-        correctIndex: 1,
-        explanation: '「水滴散開＝姑婆芋（有毒）；水滴凝結成滾動水珠＝可食用芋頭」！姑婆芋汁液含草酸鈣針晶，接觸食物會引起口腔喉嚨劇痛紅腫。'
-      },
-      {
-        id: 'q4_alocasia_2',
-        plantId: 'alocasia',
-        question: '同學在克難坡觀察植物時，不小心折斷姑婆芋葉柄，汁液沾到手背開始感到刺痛發癢，當下最正確的緊急處理方式是？',
-        options: [
-          'A. 立即前往洗手台用大量流動清水沖洗接觸部位，若仍紅腫不適則盡速就醫。',
-          'B. 用力抓癢並拿酒精棉片反覆用力摩擦傷口。',
-          'C. 含一口水去舔手背上的汁液把它擦掉。'
-        ],
-        correctIndex: 0,
-        explanation: '姑婆芋汁液含有針狀草酸鈣結晶，切忌揉搓或誤觸口眼，應第一時間以大量流動清水沖洗稀釋並視情況就醫。'
-      },
-      {
-        id: 'q5_banyan_1',
-        plantId: 'banyan',
-        question: '夏末中午爬克難坡滿頭大汗時，走進覺軒花園的「榕樹」樹蔭下立刻覺得涼爽許多，主要原因是什麼？',
-        options: [
-          'A. 榕樹寬廣濃密的樹冠能遮擋大量太陽輻射，且葉片蒸散作用能帶走周圍熱氣。',
-          'B. 榕樹樹幹內部會自動吹出冷氣。',
-          'C. 因為榕樹氣生根會把地表所有的空氣吸光。'
-        ],
-        correctIndex: 0,
-        explanation: '榕樹傘狀樹冠遮蔭率極高，配合植物蒸散降溫效應，能讓樹下微氣候體感溫度比空曠水泥地低 3～5°C。'
-      },
-      {
-        id: 'q5_banyan_2',
-        plantId: 'banyan',
-        question: '很多大學生喜歡在書桌放一盆迷你「人參榕」盆栽，下列哪個照顧習慣最能讓它健康長久？',
-        options: [
-          'A. 放在有明亮散射光的窗邊，等土表乾燥再澆水，且不要頻繁搬動擺放位置。',
-          'B. 每天搬去戶外大太陽下暴曬 8 小時，晚上再搬進冷氣房出風口直吹。',
-          'C. 每天在土裡倒半杯喝剩的含糖奶茶補充營養。'
-        ],
-        correctIndex: 0,
-        explanation: '榕樹適應力強但對環境位置變動敏感，固定放在明亮散射光處並適度澆水，就能維持翠綠茂盛。'
-      },
-      {
-        id: 'q6_birdnest_1',
-        plantId: 'birdnest',
-        question: '你的宿舍房間幾乎沒有陽光直射，只有室內日光燈與微弱窗邊散射光，想養一盆安全無毒又不易死的植物，最適合選哪一種？',
-        options: [
-          'A. 克難坡林下的「山蘇」（鳥巢蕨），極度耐陰且無毒好照顧。',
-          'B. 需要全日照強光的「小葉欖仁」。',
-          'C. 需要充足陽光才會開花的「仙丹花」。'
-        ],
-        correctIndex: 0,
-        explanation: '山蘇原本就生長在濃密森林樹蔭下，極度耐陰且無毒，是採光有限的大學生宿舍室內綠化首選。'
-      },
-      {
-        id: 'q6_birdnest_2',
-        plantId: 'birdnest',
-        question: '在宿舍照顧盆栽「山蘇」時，最容易讓新手把山蘇養死的「NG 澆水動作」是哪一個？',
-        options: [
-          'A. 沿著花盆邊緣把水澆進土壤裡。',
-          'B. 每次都把大量冷水直接往山蘇「正中心的鳥巢嫩芽」灌下去，導致積水爛心。',
-          'C. 用噴霧瓶在葉片周圍噴灑細小水霧保濕。'
-        ],
-        correctIndex: 1,
-        explanation: '山蘇的新葉都從正中心抽出，若直接把水灌進中心凹槽且室內通風不良，極易造成中心嫩芽腐爛（爛心）。'
-      },
-      {
-        id: 'q7_terminalia_1',
+        id: 'q4_terminalia_1',
         plantId: 'terminalia',
-        question: '書卷廣場（蛋捲廣場）與商管大樓之間常有強勁陣風，為什麼「小葉欖仁」種在這裡不容易被強風連根吹折？',
+        question: '蛋捲廣場（書卷廣場）與商管大樓之間常有強勁陣風，為什麼「小葉欖仁」種在這裡不容易被強風連根吹折？',
         options: [
           'A. 因為它的葉片細小受風面積小，且「水平分層」的輪生枝幹能讓強風順利穿透卸力。',
           'B. 因為它的葉片像香蕉葉一樣巨大，可以把風全部擋在外面。',
-          'C. 因為小葉欖仁冬天會長出像榕樹一樣的氣生根。'
+          'C. 因為小葉欖仁會分泌黏稠的樟腦油把地面黏住。'
         ],
         correctIndex: 0,
         explanation: '小葉欖仁透過細小葉片與層次分明的水平分枝結構降低風阻，是校園迎風面與防風林的絕佳樹種。'
       },
       {
-        id: 'q7_terminalia_2',
+        id: 'q4_terminalia_2',
         plantId: 'terminalia',
-        question: '冬天（1月）走過書卷廣場時，發現小葉欖仁樹枝上的葉子幾乎掉光，只剩一層層水平枝幹，這代表樹生病了嗎？',
+        question: '冬天（1月）走過蛋捲廣場時，發現小葉欖仁樹枝上的葉子幾乎掉光，只剩一層層水平枝幹，這代表樹生病了嗎？',
         options: [
           'A. 是的，代表這排樹全部枯死了。',
           'B. 不是！小葉欖仁屬於「落葉喬木」，冬季落葉減少水分散失並讓冬陽穿透，春天就會重新長出嫩綠新葉。',
@@ -897,9 +699,9 @@
         explanation: '小葉欖仁是典型的落葉大喬木，秋冬變黃落葉是正常的季節物候現象，到了 3 月春季就會迅速換上翠綠新裝。'
       },
       {
-        id: 'q8_ixora_1',
+        id: 'q5_ixora_1',
         plantId: 'ixora',
-        question: '在商管大樓前的花台看到橙紅色繡球狀花團的「仙丹花」，下列關於它的生活與安全特性何者正確？',
+        question: '在蛋捲廣場與商管大樓前的花台看到橙紅色繡球狀花團的「仙丹花」，下列關於它的生活與安全特性何者正確？',
         options: [
           'A. 全株安全無毒，拔下單朵十字形小花輕吸基部還能品嘗到一滴清甜花蜜。',
           'B. 汁液具有強腐蝕性，碰到皮膚會立刻起水泡。',
@@ -909,21 +711,21 @@
         explanation: '仙丹花安全無毒且極度耐高溫日照，小花基部有微量甜美花蜜，也是校園蝴蝶的重要蜜源植物。'
       },
       {
-        id: 'q8_ixora_2',
+        id: 'q5_ixora_2',
         plantId: 'ixora',
         question: '同學想在「完全照不到陽光的陰暗書桌」種一盆會開花的仙丹花，你會給他什麼實用建議？',
         options: [
-          'A. 仙丹花是強陽性植物，在陰暗書桌會徒長且不開花，建議移到全日照陽台，或改養耐陰的山蘇。',
+          'A. 仙丹花是強陽性植物，在陰暗書桌會徒長且不開花，建議移到全日照陽台，或改養半日照的茶花。',
           'B. 只要每天開檯燈照 10 分鐘就能開出滿盆紅花。',
           'C. 把它放進冰箱冷藏室就能促進開花。'
         ],
         correctIndex: 0,
-        explanation: '植物配置需「適地適種」，仙丹花需要全日照強光才能孕育花苞，陰暗室內環境應優先選擇山蘇或小榕樹。'
+        explanation: '植物配置需「適地適種」，仙丹花需要全日照強光才能孕育花苞，光線不足處應改選較耐陰的室內觀葉植物或半日照茶花。'
       },
       {
-        id: 'q9_camphor_1',
+        id: 'q6_camphor_1',
         plantId: 'camphor',
-        question: '夏天宿舍衣櫃容易有霉味與小蟲，同學想從商管周邊撿幾片乾淨的「樟樹」落葉自製天然驅蟲香包，但應先確認室友是否有哪種體質？',
+        question: '夏天宿舍衣櫃容易有霉味與小蟲，同學想從蛋捲廣場周邊撿幾片乾淨的「樟樹」落葉自製天然驅蟲香包，但應先確認室友是否有哪種體質？',
         options: [
           'A. 確認室友是否患有「蠶豆症（G6PD缺乏症）」，若有則應避免在室內放置高濃度樟腦製品。',
           'B. 確認室友是不是近視超過 500 度。',
@@ -933,13 +735,13 @@
         explanation: '樟樹富含天然樟腦精油具備優良驅蟲防蚊效果，但蠶豆症患者接觸高濃度樟腦可能誘發溶血反應，宿舍共用空間使用前應先體貼確認。'
       },
       {
-        id: 'q9_camphor_2',
+        id: 'q6_camphor_2',
         plantId: 'camphor',
-        question: '在非花期時，要如何快速向學弟妹證明商管大樓旁這棵高大喬木就是「樟樹」？',
+        question: '在非花期時，要如何快速向學弟妹證明蛋捲廣場旁這棵高大喬木就是「樟樹」？',
         options: [
           'A. 撿一片落葉輕揉聞到清涼「樟腦香氣」，並觀察葉背基部一分為三的「離基三出脈」。',
-          'B. 看看葉片是不是像鳥巢一樣從地面放射狀長出來。',
-          'C. 滴水在葉面上看水滴會不會散開。'
+          'B. 看看樹冠是不是呈尖塔圓錐狀且長滿鱗狀葉。',
+          'C. 看看花朵是不是橙紅色繡球狀花團。'
         ],
         correctIndex: 0,
         explanation: '「揉碎有樟腦清香＋葉背離基三出脈」是樟樹全年通用的兩大鐵證！'
@@ -947,135 +749,122 @@
     ];
 
     /**
-     * 4. 集滿全 9 種植物後的「終極生活綜合總測驗」
+     * 4. 集滿全 6 種植物後的「終極生活綜合總測驗」（5 題跨植物實戰決策）
      */
     const finalExamQuestions = [
       {
         id: 'fe_1',
         relatedPlantIds: ['azalea', 'ixora'],
-        question: '【綜合防毒辨識】你在校園步道同時看到兩種開花的灌木，A 植物葉片有細小絨毛、花朵為大型漏斗狀；B 植物葉片光滑無毛、小花聚成十字圓球團。請問哪一種「花蜜有毒絕對不能吸食」？',
+        question: '【綜合防毒辨識】你在宮燈大道與蛋捲廣場分別看到兩種開花灌木：A 植物葉片有細小絨毛、花朵為大型漏斗狀；B 植物葉片光滑無毛、小花聚成十字圓球團。請問哪一種「花蜜有毒絕對不能吸食」？',
         options: [
           'A. A 植物（杜鵑花）全株與花蜜皆含木藜蘆毒素，絕對不可吸食！',
           'B. B 植物（仙丹花）花蜜有劇毒，杜鵑花可以放心吃。',
           'C. 兩種都可以直接摘下來泡水喝。'
         ],
         correctIndex: 0,
-        explanation: '杜鵑花（葉有細絨毛）全株與花蜜有毒；仙丹花（葉光滑無毛）則無毒可吸食微量花蜜。'
+        explanation: '杜鵑花（宮燈大道，葉有細絨毛）全株與花蜜有毒；仙丹花（蛋捲廣場，葉光滑無毛）則無毒可吸食微量花蜜。'
       },
       {
         id: 'fe_2',
-        relatedPlantIds: ['birdnest', 'banyan', 'terminalia'],
-        question: '【宿舍植栽配置師】大一新生住在採光微弱、沒有陽台的宿舍單人房，想挑一盆「無毒、耐陰、不用天天曬太陽」的植物陪讀，下列哪個組合最理想？',
+        relatedPlantIds: ['dragon_juniper', 'ixora', 'terminalia'],
+        question: '【宿舍陽台植栽配置師】大一新生租屋處有一個「日照充足、通風良好」的陽台，想種一盆無毒、耐曬又耐旱的盆栽，下列哪個選擇最理想？',
         options: [
-          'A. 山蘇（鳥巢蕨）或迷你人參榕盆栽。',
-          'B. 小葉欖仁與杜鵑花。',
-          'C. 仙丹花與樟樹。'
+          'A. 宮燈大道的小品「龍柏」或蛋捲廣場的「仙丹花」。',
+          'B. 樹高可達十幾公尺的大型落葉喬木「小葉欖仁」或「樟樹」。',
+          'C. 對貓狗具高毒性的「杜鵑花」（室友有養貓）。'
         ],
         correctIndex: 0,
-        explanation: '山蘇與小型榕樹皆極度耐陰且無毒，非常適合室內光線有限的宿舍環境。'
+        explanation: '龍柏盆景與仙丹花皆為安全無毒且喜愛日照通風的耐旱植栽，非常適合陽台盆栽養護。'
       },
       {
         id: 'fe_3',
-        relatedPlantIds: ['alocasia', 'camphor'],
-        question: '【野外與生活安全急救】下列關於校園植物汁液與氣味的處理原則，何者「完全正確」？',
+        relatedPlantIds: ['camphor', 'azalea'],
+        question: '【校園生活安全守則】下列關於宮燈大道與蛋捲廣場植物的居家應用安全原則，何者「完全正確」？',
         options: [
-          'A. 誤觸姑婆芋汁液發癢時，應立即以大量流動清水沖洗；樟樹落葉雖可天然驅蟲，但蠶豆症室友同住時應避免使用高濃度樟腦。',
-          'B. 姑婆芋葉面水滴會滾成水珠，可以直接拿來包便當。',
-          'C. 樟樹葉片因為有毒，經過樹下時必須全程憋氣。'
+          'A. 樟樹落葉雖可自製天然驅蟲香包，但蠶豆症室友同住時應避免使用高濃度樟腦；養貓狗家庭則應避免在室內插植杜鵑花。',
+          'B. 杜鵑花枝葉無毒，剪回家插瓶可以給貓咪當點心啃咬。',
+          'C. 樟樹葉片因為有毒，經過蛋捲廣場時必須全程憋氣。'
         ],
         correctIndex: 0,
-        explanation: '姑婆芋水滴會散開且汁液具刺激性需清水沖洗；樟樹具天然驅蚊價值但需留意蠶豆症使用禁忌。'
+        explanation: '樟樹具天然驅蚊價值但需留意蠶豆症使用禁忌；杜鵑花對寵物具高毒性應避免室內擺放。'
       },
       {
         id: 'fe_4',
-        relatedPlantIds: ['banyan', 'terminalia'],
-        question: '【校園微氣候觀察員】同樣是淡江校園的高大喬木，為什麼「克難坡」多見氣生根與傘狀巨冠的榕樹，而「書卷廣場」風口則配置水平分層的小葉欖仁？',
+        relatedPlantIds: ['terminalia', 'dragon_juniper', 'camellia'],
+        question: '【校園微氣候觀察員】為什麼「蛋捲廣場」風口配置水平分層的「小葉欖仁」，而「宮燈教室」前整排種植圓錐尖塔狀的「龍柏」？',
         options: [
-          'A. 榕樹氣生根適應潮濕林下並提供強力遮蔭降溫；小葉欖仁小葉與水平分層枝幹能讓強風穿透、降低風阻。',
-          'B. 因為榕樹怕水，小葉欖仁喜歡泡在水裡。',
+          'A. 小葉欖仁小葉與水平分層枝幹能讓強風穿透卸力；龍柏緊密螺旋的鱗狀葉則能降低水分散失、緩衝陣風並吸收道路噪音。',
+          'B. 因為小葉欖仁冬天會開花，龍柏冬天會把葉子全部掉光。',
           'C. 純粹隨機亂種，與微氣候環境無關。'
         ],
         correctIndex: 0,
-        explanation: '植物形態與微氣候高度相扣：濕潤坡地適合氣生根與闊葉遮蔭，強風廣場則需要低風阻的水平輪生樹形。'
+        explanation: '植物形態與微氣候高度相扣：強風廣場需要低風阻的水平輪生樹形，而教室前方則需要緊密常綠的防風隔音綠牆。'
       },
       {
         id: 'fe_5',
-        relatedPlantIds: ['osmanthus', 'camellia'],
-        question: '【四季物候智慧】即使在沒有開花的季節，你依然能透過葉片特徵認出植物。下列「非花期葉片特徵配對」何者正確？',
+        relatedPlantIds: ['dragon_juniper', 'camellia', 'camphor'],
+        question: '【非花期植物辨識大師】即使在沒有開花的季節，你依然能透過樹形與葉片特徵認出植物。下列「特徵配對」何者正確？',
         options: [
-          'A. 桂花＝葉片對生且葉緣有細鋸齒；茶花＝葉片互生、厚實油亮革質；樟樹＝葉背離基三出脈且搓揉有香氣。',
-          'B. 桂花＝垂掛氣生根；茶花＝鳥巢放射狀葉叢；樟樹＝葉片長滿細絨毛。',
+          'A. 龍柏＝圓錐尖塔樹形與緊密螺旋鱗狀葉；茶花＝葉片互生、厚實油亮革質；樟樹＝葉背離基三出脈且搓揉有香氣。',
+          'B. 龍柏＝離基三出脈；茶花＝葉面長滿細絨毛；樟樹＝葉片十字對生。',
           'C. 所有植物沒有開花時葉子都長得一模一樣，完全無法分辨。'
         ],
         correctIndex: 0,
-        explanation: '掌握葉序（對生/互生）、葉脈（離基三出脈）、質地（革質/絨毛）與氣味，全年 365 天都能成為校園植物達人！'
+        explanation: '掌握樹冠輪廓（圓錐尖塔/水平分層）、葉脈（離基三出脈）、質地（鱗狀葉/革質/絨毛）與氣味，全年 365 天都能輕鬆辨識校園植物！'
       }
     ];
 
     /**
-     * 5. 6 枚實用能力認證徽章與狀態持久化管理
+     * 5. 5 枚實用能力認證徽章與狀態持久化管理
      */
     const badgesData = [
       {
         id: 'badge_antitoxin',
-        title: '野外防毒辨識師',
-        conditionText: '實拍收集「姑婆芋」與「杜鵑花」',
+        title: '花蜜防毒辨識師',
+        conditionText: '實拍收集「杜鵑花（有毒）」與「仙丹花（無毒）」對比辨識',
         icon: 'fa-shield-virus',
         color: 'bg-rose-100 text-rose-700 border-rose-200',
-        check: (state) => Boolean(state.collected['alocasia'] && state.collected['azalea'])
+        check: (state) => Boolean(state.collected['azalea'] && state.collected['ixora'])
       },
       {
         id: 'badge_dorm_green',
-        title: '宿舍綠手指',
-        conditionText: '收集任 2 種適合居家／宿舍種植的植物',
+        title: '宿舍陽台綠手指',
+        conditionText: '收集任 2 種適合居家／宿舍陽台盆栽養護的樹種（龍柏、茶花、仙丹花）',
         icon: 'fa-house-chimney-window',
         color: 'bg-emerald-100 text-emerald-700 border-emerald-200',
         check: (state) => {
-          const dormFriendly = ['osmanthus', 'camellia', 'banyan', 'birdnest', 'ixora'];
+          const dormFriendly = ['dragon_juniper', 'camellia', 'ixora'];
           const count = dormFriendly.filter(id => Boolean(state.collected[id])).length;
           return count >= 2;
         }
       },
       {
-        id: 'badge_microclimate',
-        title: '淡江微氣候觀察員',
-        conditionText: '三大微氣候區域各至少實拍 1 種植物',
-        icon: 'fa-compass',
-        color: 'bg-sky-100 text-sky-700 border-sky-200',
-        check: (state) => {
-          const z1 = ['azalea', 'osmanthus', 'camellia'].some(id => Boolean(state.collected[id]));
-          const z2 = ['alocasia', 'banyan', 'birdnest'].some(id => Boolean(state.collected[id]));
-          const z3 = ['terminalia', 'ixora', 'camphor'].some(id => Boolean(state.collected[id]));
-          return z1 && z2 && z3;
-        }
-      },
-      {
         id: 'badge_gongdeng',
-        title: '宮燈生態達人',
-        conditionText: '收集完宮燈大道全部 3 種代表植物',
+        title: '宮燈花廊探索達人',
+        conditionText: '收集完宮燈大道全部 3 種代表植物（杜鵑花、龍柏、茶花）',
         icon: 'fa-sun',
         color: 'bg-amber-100 text-amber-700 border-amber-200',
-        check: (state) => ['azalea', 'osmanthus', 'camellia'].every(id => Boolean(state.collected[id]))
+        check: (state) => ['azalea', 'dragon_juniper', 'camellia'].every(id => Boolean(state.collected[id]))
       },
       {
-        id: 'badge_quiz_master',
-        title: '生活知識決策王',
-        conditionText: '生活情境問答累計答對 4 題以上',
-        icon: 'fa-brain',
-        color: 'bg-purple-100 text-purple-700 border-purple-200',
-        check: (state) => (state.quizScore || 0) >= 4
+        id: 'badge_eggroll',
+        title: '蛋捲廣場風場觀察員',
+        conditionText: '收集完蛋捲廣場全部 3 種代表植物（小葉欖仁、仙丹花、樟樹）',
+        icon: 'fa-wind',
+        color: 'bg-sky-100 text-sky-700 border-sky-200',
+        check: (state) => ['terminalia', 'ixora', 'camphor'].every(id => Boolean(state.collected[id]))
       },
       {
         id: 'badge_all_master',
-        title: '淡江植物全圖鑑制霸',
-        conditionText: '實拍收集校園全部 9 種代表植物',
+        title: '宮燈×蛋捲全圖鑑制霸',
+        conditionText: '實拍收集兩大區域全部 6 種代表植物',
         icon: 'fa-crown',
-        color: 'bg-amber-100 text-amber-800 border-amber-300',
-        check: (state) => Object.keys(state.collected).length >= 9
+        color: 'bg-purple-100 text-purple-700 border-purple-200',
+        check: (state) => Object.keys(state.collected).length >= 6
       }
     ];
 
-    const STORAGE_KEY = 'tku_plant_explorer_v1';
+    const STORAGE_KEY = 'tku_plant_explorer_v4_authentic';
     const defaultState = {
       collected: {},
       quizScore: 0,
@@ -1148,9 +937,6 @@
     let showingReferenceToggle = false;
 
     let pendingPhotoBase64 = '';
-    let pendingZone = '宮燈大道';
-    let pendingType = '矮灌木叢';
-    let pendingFeature = 'azalea_leaf';
     let pendingQuickZoneFilter = '全部';
     let pendingSelectedPlantId = 'azalea';
     let matchedPlantForRecord = null;
@@ -1290,8 +1076,8 @@
       const iconEl = document.getElementById('confirm-icon');
       const btnEl = document.getElementById('confirm-action-btn');
 
-      titleEl.textContent = options.title || '重置所有測試進度？';
-      descEl.textContent = options.desc || '這將清除所有實拍照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。';
+      titleEl.textContent = options.title || '清除所有實拍與作答紀錄？';
+      descEl.textContent = options.desc || '這將清除所有真實拍攝照片、觀察筆記、問答紀錄與解鎖徽章，且無法復原。';
       iconEl.className = `fa-solid ${options.icon || 'fa-rotate-left'}`;
       btnEl.textContent = options.confirmText || '確定清除';
       pendingConfirmAction = options.onConfirm || confirmResetAll;
@@ -1320,7 +1106,7 @@
       appState = JSON.parse(JSON.stringify(defaultState));
       pendingPhotoBase64 = '';
       updateHeaderProgress();
-      showToast('已重置所有實拍進度與測驗紀錄', 'fa-rotate-left', 'text-sky-400');
+      showToast('已清除所有實拍與測驗紀錄', 'fa-rotate-left', 'text-sky-400');
       if (currentPage === 'admin') {
         renderAdminPage(document.getElementById('main-content'));
       } else {
@@ -1328,16 +1114,13 @@
       }
     }
 
-    /**
-     * 清除單一已收集植物的紀錄並導向重新收集
-     */
     function promptRecollectSinglePlant(plantId) {
       const plant = plantsData.find(p => p.id === plantId);
       if (!plant) return;
 
       openConfirmModal({
         title: `重新收集「${plant.name}」？`,
-        desc: `這將清除「${plant.name}」目前的實拍照片、觀察筆記與此花的 2 道問答紀錄，讓你可以重新拍攝解鎖並再次挑戰測驗（其他植物進度不受影響）。`,
+        desc: `這將清除「${plant.name}」目前的實拍照片、觀察筆記與此植物的 2 道問答紀錄，讓你可以重新拍攝解鎖並再次挑戰測驗（其他植物進度不受影響）。`,
         icon: 'fa-camera-rotate',
         confirmText: '清除並重新拍攝',
         onConfirm: () => executeRecollectSinglePlant(plantId)
@@ -1371,9 +1154,6 @@
 
       if (redirectToCamera) {
         pendingPhotoBase64 = '';
-        pendingZone = plant.zone;
-        pendingType = plant.type;
-        pendingFeature = plant.featureKey;
         pendingQuickZoneFilter = '全部';
         pendingSelectedPlantId = plant.id;
         showingReferenceToggle = false;
@@ -1381,7 +1161,7 @@
         showToast(`已清除「${plant.name}」紀錄，請重新實拍收集！`, 'fa-camera-rotate', 'text-sky-400');
         switchPage('camera', { presetPlantId: plant.id });
       } else {
-        showToast(`已從後台移除「${plant.name}」資料紀錄`, 'fa-trash-can', 'text-amber-400');
+        showToast(`已從後台移除「${plant.name}」真實資料紀錄`, 'fa-trash-can', 'text-amber-400');
         if (currentPage === 'admin') {
           renderAdminPage(document.getElementById('main-content'));
         }
@@ -1396,7 +1176,6 @@
 
       updateAdminHeaderUI(pageName === 'admin');
 
-      // 更新底部導覽列樣式
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const target = btn.getAttribute('data-nav');
         if (target === 'camera') return;
@@ -1432,7 +1211,7 @@
     }
 
     /**
-     * 8. 頁面 1：首頁（探索總覽）
+     * 8. 頁面 1：前台首頁（探索總覽）
      */
     function renderHomePage(container) {
       const collectedCount = Object.keys(appState.collected).length;
@@ -1442,22 +1221,15 @@
       const zones = [
         {
           name: '宮燈大道',
-          subtitle: '向陽開闊步道',
-          desc: '日照充足、熱輻射較高，分布耐旱觀花灌木與芳香植物（杜鵑花、桂花、茶花）。',
+          subtitle: '向陽開闊花廊 · 平坦好走好拍攝',
+          desc: '日照充足、步道寬敞安全，適合近距離觀察與拍攝觀花灌木與宮燈教室迎賓綠籬（杜鵑花、龍柏、茶花）。',
           icon: 'fa-sun',
           badgeBg: 'bg-amber-100 text-amber-700'
         },
         {
-          name: '克難坡與覺軒花園',
-          subtitle: '遮蔭潮濕林下',
-          desc: '高大樹冠遮蔽烈日、空氣濕潤，孕育耐陰蕨類、大型心形葉與氣生根植物（姑婆芋、榕樹、山蘇）。',
-          icon: 'fa-droplet',
-          badgeBg: 'bg-emerald-100 text-emerald-700'
-        },
-        {
-          name: '書卷廣場與商管周邊',
-          subtitle: '風口人工植栽',
-          desc: '建築物間強風迎風面，配置抗強風分層樹種與天然驅蟲防風林（小葉欖仁、仙丹花、樟樹）。',
+          name: '蛋捲廣場',
+          subtitle: '書卷廣場與商管周邊 · 開闊風口植栽',
+          desc: '建築物間開闊迎風廣場，動線平緩易取景，配置抗強風水平分層樹種與防蚊防風林（小葉欖仁、仙丹花、樟樹）。',
           icon: 'fa-wind',
           badgeBg: 'bg-sky-100 text-sky-700'
         }
@@ -1469,14 +1241,19 @@
           <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-morandi to-morandi-dark p-5 md:p-7 text-white shadow-md">
             <div class="absolute -right-8 -bottom-8 w-36 h-36 md:w-52 md:h-52 rounded-full bg-white/10"></div>
             <div class="relative z-10">
-              <span class="inline-block bg-white/20 backdrop-blur-xs text-[11px] md:text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2">
-                <i class="fa-solid fa-location-dot mr-1"></i>淡江大學淡水校園 · 實拍探索版
-              </span>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="inline-block bg-white/20 backdrop-blur-xs text-[11px] md:text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                  <i class="fa-solid fa-location-dot mr-1"></i>淡江大學淡水校園 · 宮燈大道 × 蛋捲廣場
+                </span>
+                <span class="inline-block bg-emerald-500/30 border border-white/25 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <i class="fa-solid fa-mobile-screen mr-1"></i>前台探索端
+                </span>
+              </div>
               <h2 class="text-lg md:text-2xl font-bold leading-snug tracking-tight">
                 淡江校園生態與生活植物智慧圖鑑
               </h2>
               <p class="text-xs md:text-sm text-white/90 mt-1.5 leading-relaxed">
-                拍下你的校園發現，帶走防毒、居家植栽與環境觀察力
+                在平坦好拍的宮燈大道與蛋捲廣場，實地拍下校園植物並即時同步至後台資料庫
               </p>
             </div>
           </section>
@@ -1497,10 +1274,10 @@
                 </div>
               </div>
               <div class="mt-3 flex items-center justify-between text-[11px] md:text-xs text-muted">
-                <span>${collectedCount === 0 ? '尚未拍攝任何植物，快開啟相機出發吧！' : collectedCount === 9 ? '🎉 恭喜集滿全部 9 種淡江代表植物！' : `已完成 ${percent}%，實拍照片將成為專屬封面`}</span>
+                <span>${collectedCount === 0 ? '尚未拍攝任何植物，請至現場實拍以建立真實紀錄！' : collectedCount === totalCount ? '🎉 恭喜集滿全部 6 種淡江代表植物！' : `已完成 ${percent}%，實拍照片已同步至後台資料庫`}</span>
                 ${collectedCount > 0 ? `<button onclick="switchPage('badges'); openShareCardModal();" class="text-morandi-dark font-bold underline shrink-0 ml-2">生成成果卡</button>` : ''}
               </div>
-              ${collectedCount === 9 ? `
+              ${collectedCount === totalCount ? `
                 <button onclick="openFinalExamModal()" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
                   <i class="fa-solid fa-crown"></i>
                   <span>${appState.finalExamCompleted ? '再次挑戰：全圖鑑終極生活總測驗' : '解鎖挑戰：開啟全圖鑑終極生活總測驗！'}</span>
@@ -1517,47 +1294,47 @@
             </button>
           </div>
 
-          <!-- 三大微氣候區域探索卡片 -->
+          <!-- 兩大微氣候區域探索卡片（電腦版雙欄並排） -->
           <section class="space-y-3 pt-1">
             <div class="flex items-center justify-between px-0.5">
-              <h3 class="text-sm md:text-base font-bold text-ink">三大校園微氣候探索區</h3>
+              <h3 class="text-sm md:text-base font-bold text-ink">兩大校園平緩好拍探索區</h3>
               <span class="text-[11px] md:text-xs text-muted">點擊篩選區域圖鑑</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               ${zones.map(z => {
                 const zonePlants = plantsData.filter(p => p.zone === z.name);
                 const zoneCollected = zonePlants.filter(p => Boolean(appState.collected[p.id])).length;
                 return `
-                  <div onclick="switchPage('dex', { dexFilter: '${z.name}' })" class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] hover:border-morandi/50 active:scale-[0.99] transition cursor-pointer flex md:flex-col items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl ${z.badgeBg} flex items-center justify-center shrink-0 mt-0.5">
+                  <div onclick="switchPage('dex', { dexFilter: '${z.name}' })" class="bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-[#EAE5DC] hover:border-morandi/50 active:scale-[0.99] transition cursor-pointer flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl ${z.badgeBg} flex items-center justify-center shrink-0 mt-0.5">
                       <i class="fa-solid ${z.icon} text-base"></i>
                     </div>
-                    <div class="flex-1 min-w-0 w-full">
+                    <div class="flex-1 min-w-0">
                       <div class="flex items-center justify-between gap-2">
-                        <h4 class="text-sm font-bold text-ink truncate">${z.name}</h4>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cream text-morandi-dark shrink-0">
+                        <h4 class="text-sm md:text-base font-bold text-ink truncate">${z.name}</h4>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-morandi-dark shrink-0">
                           ${zoneCollected}/${zonePlants.length} 已拍
                         </span>
                       </div>
                       <div class="text-[11px] font-medium text-morandi-dark mt-0.5">${z.subtitle}</div>
                       <p class="text-xs text-muted mt-1.5 leading-relaxed">${z.desc}</p>
                     </div>
-                    <i class="fa-solid fa-chevron-right text-xs text-muted/60 self-center md:hidden"></i>
+                    <i class="fa-solid fa-chevron-right text-xs text-muted/60 self-center"></i>
                   </div>
                 `;
               }).join('')}
             </div>
           </section>
 
-          <!-- 底部 Demo 重置與後台入口按鈕 -->
+          <!-- 底部前後台切換與清除入口 -->
           <div class="pt-4 pb-2 flex items-center justify-center gap-4 text-[11px]">
-            <button onclick="switchPage('admin')" class="text-morandi-dark hover:underline font-medium py-1 px-2">
-              <i class="fa-solid fa-database mr-1"></i>開啟後台資料管理畫面
+            <button onclick="switchPage('admin')" class="text-morandi-dark hover:underline font-semibold py-1 px-2">
+              <i class="fa-solid fa-database mr-1"></i>切換至後台資料畫面
             </button>
             <span class="text-muted/40">|</span>
             <button onclick="openConfirmModal()" class="text-muted/70 hover:text-rose-600 underline transition py-1 px-2">
-              重置所有測試進度
+              清除全部實拍紀錄
             </button>
           </div>
         </div>
@@ -1576,7 +1353,7 @@
         }
       }
 
-      const quickZones = ['全部', '宮燈大道', '克難坡與覺軒花園', '書卷廣場與商管周邊'];
+      const quickZones = ['全部', '宮燈大道', '蛋捲廣場'];
       const candidatePlants = pendingQuickZoneFilter === '全部'
         ? plantsData
         : plantsData.filter(p => p.zone === pendingQuickZoneFilter);
@@ -1592,9 +1369,9 @@
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base md:text-lg font-bold text-ink">實地拍攝與快速配對</h2>
-              <p class="text-xs text-muted">拍下照片後，直接點選長得一樣的植物即可</p>
+              <p class="text-xs text-muted">拍下真實照片後，直接點選對應植物並同步寫入資料庫</p>
             </div>
-            <span class="text-[11px] bg-softpink-light text-softpink-dark font-bold px-2.5 py-1 rounded-full">超直覺 2 步驟</span>
+            <span class="text-[11px] bg-softpink-light text-softpink-dark font-bold px-2.5 py-1 rounded-full">僅限真實拍攝</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
@@ -1621,7 +1398,7 @@
                       <i class="fa-solid fa-camera text-xl"></i>
                     </div>
                     <p class="text-xs font-semibold text-ink">尚未拍攝植物照片</p>
-                    <p class="text-[11px] text-muted mt-0.5">點擊下方按鈕開啟相機或從相簿選取</p>
+                    <p class="text-[11px] text-muted mt-0.5">點擊下方按鈕開啟相機或從相簿選取實拍照片</p>
                   </div>
                 `}
               </div>
@@ -1655,7 +1432,7 @@
               <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${quickZones.map(z => `
                   <button type="button" onclick="pendingQuickZoneFilter = '${z}'; renderCameraPage(document.getElementById('main-content'))" class="px-3 py-1 rounded-full text-[11px] whitespace-nowrap transition ${pendingQuickZoneFilter === z ? 'bg-morandi-light text-morandi-dark font-bold border border-morandi/40' : 'bg-cream text-muted'}">
-                    ${z === '全部' ? '全部 9 種' : z.replace('與覺軒花園', '').replace('與商管周邊', '')}
+                    ${z === '全部' ? '全部 6 種' : z}
                   </button>
                 `).join('')}
               </div>
@@ -1681,7 +1458,7 @@
                       </div>
                       <div class="p-1.5">
                         <div class="text-xs font-bold text-ink truncate">${item.name}</div>
-                        <div class="text-[9px] text-muted truncate">${item.zone.replace('與覺軒花園', '').replace('與商管周邊', '')}</div>
+                        <div class="text-[9px] text-muted truncate">${item.zone}</div>
                       </div>
                     </button>
                   `;
@@ -1727,7 +1504,7 @@
       const modal = document.getElementById('live-camera-modal');
       const video = document.getElementById('live-camera-video');
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('此瀏覽器不支援直接呼叫鏡頭，請改用右側系統相機按鈕', 'fa-triangle-exclamation', 'text-amber-400');
+        showToast('此瀏覽器不支援直接呼叫鏡頭，請改用右側相簿按鈕', 'fa-triangle-exclamation', 'text-amber-400');
         document.getElementById('native-camera-input')?.click();
         return;
       }
@@ -1828,7 +1605,7 @@
       container.innerHTML = `
         <div class="p-4 space-y-4 page-enter">
           <button onclick="switchPage('camera')" class="text-xs text-morandi-dark font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-left"></i>重新拍攝或調整特徵
+            <i class="fa-solid fa-arrow-left"></i>重新拍攝或調整選擇
           </button>
 
           <section class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EAE5DC]">
@@ -1892,7 +1669,7 @@
 
           <button type="button" onclick="saveObservationRecord()" class="w-full py-4 px-5 rounded-2xl bg-morandi hover:bg-morandi-dark text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
             <i class="fa-solid fa-bookmark"></i>
-            <span>儲存並建立我的專屬圖鑑</span>
+            <span>儲存並同步至前台圖鑑與後台資料庫</span>
           </button>
         </div>
       `;
@@ -1920,10 +1697,13 @@
 
       const now = new Date();
       const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       appState.collected[plant.id] = {
         photo: pendingPhotoBase64,
         date: dateStr,
+        time: timeStr,
+        recordedAt: now.toISOString(),
         zone: plant.zone,
         note: noteText,
         tags: [...selectedRecordTags]
@@ -1934,7 +1714,7 @@
       pendingPhotoBase64 = '';
       selectedDetailPlantId = plant.id;
 
-      showToast(`已將「${plant.name}」實拍封面收入圖鑑！`);
+      showToast(`已將「${plant.name}」真實拍攝紀錄寫入前後台資料庫！`);
       openPostRecordQuizModal(plant.id);
     }
 
@@ -1979,7 +1759,7 @@
       const isAnswered = typeof userChoice === 'number';
       const isCorrect = isAnswered && (userChoice === q.correctIndex);
       const hasNextQuestion = postRecordQuizIndex < plantQuestions.length - 1;
-      const isAllNineCollected = Object.keys(appState.collected).length >= plantsData.length;
+      const isAllCollected = Object.keys(appState.collected).length >= plantsData.length;
       const optionOrder = getShuffledOptionOrder(`prq_${q.id}`, q.options.length);
 
       body.innerHTML = `
@@ -2030,10 +1810,10 @@
                 <span>繼續挑戰第 ${postRecordQuizIndex + 2} 題</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </button>
-            ` : isAllNineCollected && !appState.finalExamCompleted ? `
+            ` : isAllCollected && !appState.finalExamCompleted ? `
               <button type="button" onclick="closePostRecordQuizModal()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
                 <i class="fa-solid fa-crown"></i>
-                <span>🎉 已集滿全部 9 種植物！進入終極生活總測驗</span>
+                <span>🎉 已集滿全部 6 種植物！進入終極生活總測驗</span>
               </button>
             ` : `
               <button type="button" onclick="closePostRecordQuizModal()" class="w-full py-3.5 px-4 rounded-2xl bg-morandi-dark text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition">
@@ -2063,7 +1843,7 @@
     }
 
     /**
-     * 12. 集滿全 9 種植物後的「終極生活綜合總測驗」
+     * 12. 集滿全 6 種植物後的「終極生活綜合總測驗」
      */
     let finalExamIndex = 0;
 
@@ -2174,10 +1954,10 @@
     }
 
     /**
-     * 13. 頁面 4-A：圖鑑庫列表頁（實拍封面替換）
+     * 13. 頁面 4-A：圖鑑庫列表頁
      */
     function renderDexPage(container) {
-      const filters = ['全部', '宮燈大道', '克難坡與覺軒花園', '書卷廣場與商管周邊'];
+      const filters = ['全部', '宮燈大道', '蛋捲廣場'];
       const filteredPlants = currentDexFilter === '全部'
         ? plantsData
         : plantsData.filter(p => p.zone === currentDexFilter);
@@ -2295,7 +2075,7 @@
                   <span class="text-[11px] text-white/80">${plant.type}</span>
                   <h2 class="text-xl font-bold leading-tight">${plant.name}</h2>
                 </div>
-                ${isCollected ? `<span class="text-[10px] bg-black/50 px-2.5 py-1 rounded-lg">${record.date} 拍攝</span>` : ''}
+                ${isCollected ? `<span class="text-[10px] bg-black/50 px-2.5 py-1 rounded-lg">${record.date} ${record.time || ''} 拍攝</span>` : ''}
               </div>
             </div>
 
@@ -2313,7 +2093,7 @@
               ${isCollected ? `
                 <button type="button" onclick="promptRecollectSinglePlant('${plant.id}')" class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
                   <i class="fa-solid fa-camera-rotate"></i>
-                  <span>清除此花收集紀錄並重新收集</span>
+                  <span>清除此植物收集紀錄並重新收集</span>
                 </button>
               ` : ''}
             </div>
@@ -2486,7 +2266,7 @@
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] flex items-center justify-between">
             <div>
               <h2 class="text-base font-bold text-ink">生活情境決策問答庫</h2>
-              <p class="text-xs text-muted mt-0.5">共 ${quizData.length} 題生活實戰決策，已拍植物將自動帶入實拍題圖</p>
+              <p class="text-xs text-muted mt-0.5">共 ${quizData.length} 題生活實戰決策，作答結果即時同步至後台</p>
             </div>
             <div class="text-right shrink-0">
               <div class="text-lg font-bold text-morandi-dark">${appState.quizScore} <span class="text-xs font-normal text-muted">/ ${quizData.length}</span></div>
@@ -2494,7 +2274,7 @@
             </div>
           </section>
 
-          ${collectedCount === 9 ? `
+          ${collectedCount === plantsData.length ? `
             <button onclick="openFinalExamModal()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
               <i class="fa-solid fa-crown"></i>
               <span>開啟全圖鑑制霸・終極生活綜合總測驗</span>
@@ -2667,18 +2447,18 @@
       const unlockedCount = appState.unlockedBadges.length;
 
       let rankTitle = '淡江自然見習生';
-      if (collectedCount >= 9 && appState.finalExamCompleted) rankTitle = '淡江植物全制霸大師';
-      else if (collectedCount >= 9) rankTitle = '淡江校園全圖鑑制霸者';
-      else if (collectedCount >= 6) rankTitle = '克難坡生態探索達人';
-      else if (collectedCount >= 3) rankTitle = '宮燈微氣候觀察員';
+      if (collectedCount >= plantsData.length && appState.finalExamCompleted) rankTitle = '宮燈×蛋捲全制霸大師';
+      else if (collectedCount >= plantsData.length) rankTitle = '淡江校園全圖鑑制霸者';
+      else if (collectedCount >= 4) rankTitle = '雙區微氣候探索達人';
+      else if (collectedCount >= 2) rankTitle = '校園生態觀察員';
 
       const now = new Date();
       document.getElementById('card-date').textContent =
         `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
       document.getElementById('card-rank-title').textContent = rankTitle;
-      document.getElementById('card-stat-plants').textContent = `${collectedCount} / 9`;
+      document.getElementById('card-stat-plants').textContent = `${collectedCount} / ${plantsData.length}`;
       document.getElementById('card-stat-quiz').textContent = `${appState.quizScore} / ${quizData.length} 題`;
-      document.getElementById('card-stat-badges').textContent = `${unlockedCount} / 6`;
+      document.getElementById('card-stat-badges').textContent = `${unlockedCount} / ${badgesData.length}`;
 
       const gridEl = document.getElementById('card-photo-grid');
       gridEl.innerHTML = plantsData.map(plant => {
@@ -2709,7 +2489,7 @@
         const latestRec = appState.collected[latestId];
         noteEl.textContent = `【${latestPlant.name}｜${latestRec.zone}】${latestRec.note}`;
       } else {
-        noteEl.textContent = '尚未拍下任何植物，快到淡江校園實地探索並留下你的第一則筆記吧！';
+        noteEl.textContent = '尚未拍下任何植物，快到宮燈大道或蛋捲廣場實地探索並留下你的第一則筆記吧！';
       }
 
       const badgeListEl = document.getElementById('card-badges-list');
@@ -2734,7 +2514,7 @@
     }
 
     /**
-     * 17. 頁面 7：後台資料管理與研究分析畫面
+     * 17. 頁面 7：後台資料畫面（100% 真實數據監控與實驗分析）
      */
     let adminZoneFilter = '全部';
 
@@ -2750,7 +2530,6 @@
         ? Math.round((appState.quizScore / answeredCount) * 100)
         : 0;
 
-      // 估算 localStorage 容量佔用 (KB)
       let storageKb = 0;
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || '';
@@ -2761,8 +2540,7 @@
 
       const zonesSummary = [
         { name: '宮燈大道', color: 'bg-amber-500' },
-        { name: '克難坡與覺軒花園', color: 'bg-emerald-600' },
-        { name: '書卷廣場與商管周邊', color: 'bg-sky-600' }
+        { name: '蛋捲廣場', color: 'bg-sky-600' }
       ].map(z => {
         const zPlants = plantsData.filter(p => p.zone === z.name);
         const zDone = zPlants.filter(p => Boolean(appState.collected[p.id])).length;
@@ -2779,21 +2557,21 @@
           <!-- 後台頂部橫幅 -->
           <section class="rounded-2xl bg-ink text-white p-5 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-1.5 bg-white/10 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
-                <i class="fa-solid fa-server"></i>
-                <span>TKU Eco-Field Admin Console · LocalStorage 即時同步</span>
+              <div class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                <i class="fa-solid fa-shield-check"></i>
+                <span>後台資料畫面 · 100% 實拍真實紀錄即時同步（無假資料）</span>
               </div>
               <h2 class="text-lg md:text-xl font-bold tracking-tight">後台資料監控與學習成效分析</h2>
-              <p class="text-xs text-white/75 mt-1">即時檢視學生校園實拍紀錄、微氣候分區覆蓋率、生活情境問答正確率與本機資料庫狀態</p>
+              <p class="text-xs text-white/75 mt-1">即時讀取使用者於前台實地拍攝的影像 Base64 紀錄、觀察筆記、雙區覆蓋率與情境問答成績</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
-              <button type="button" onclick="seedAdminDemoData()" class="px-3.5 py-2 rounded-xl bg-morandi hover:bg-morandi-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>匯入演示資料</span>
-              </button>
-              <button type="button" onclick="exportAdminJson()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+              <button type="button" onclick="exportAdminJson()" class="px-3.5 py-2 rounded-xl bg-morandi hover:bg-morandi-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
                 <i class="fa-solid fa-file-export"></i>
-                <span>匯出 JSON</span>
+                <span>匯出真實 JSON 報表</span>
+              </button>
+              <button type="button" onclick="switchPage('home')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>切換回前台畫面</span>
               </button>
             </div>
           </section>
@@ -2802,11 +2580,11 @@
           <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>實拍物種收集率</span>
+                <span>真實拍攝物種數</span>
                 <i class="fa-solid fa-camera text-morandi"></i>
               </div>
               <div class="text-xl font-bold text-ink">${collectedCount} <span class="text-xs font-normal text-muted">/ ${totalPlants} 種</span></div>
-              <div class="text-[11px] font-semibold text-morandi-dark mt-1">完成度 ${collectRate}%</div>
+              <div class="text-[11px] font-semibold text-morandi-dark mt-1">覆蓋完成度 ${collectRate}%</div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
@@ -2829,21 +2607,20 @@
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-xs text-muted mb-1">
-                <span>LocalStorage 容量</span>
+                <span>本機資料庫容量</span>
                 <i class="fa-solid fa-hard-drive text-sky-600"></i>
               </div>
               <div class="text-xl font-bold text-ink">${storageKb} <span class="text-xs font-normal text-muted">KB</span></div>
-              <div class="text-[11px] text-muted mt-1">600px JPEG 0.7 壓縮儲存</div>
+              <div class="text-[11px] text-muted mt-1">600px JPEG 0.7 真實壓縮儲存</div>
             </div>
           </section>
 
-          <!-- 三大微氣候分區覆蓋率 & 問答表現雙欄視覺化 -->
+          <!-- 兩大微氣候分區覆蓋率 & 資料管理操作 -->
           <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- 左欄：三大微氣候探索進度長條圖 -->
             <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs space-y-3.5">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                  <i class="fa-solid fa-chart-bar text-morandi"></i>三大微氣候區實拍覆蓋率
+                  <i class="fa-solid fa-chart-bar text-morandi"></i>兩大探索區實拍覆蓋率
                 </h3>
                 <span class="text-[11px] text-muted">每區 3 種代表植物</span>
               </div>
@@ -2862,42 +2639,41 @@
               </div>
             </div>
 
-            <!-- 右欄：研究實驗控制與快捷操作 -->
             <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#EAE5DC] shadow-2xs flex flex-col justify-between space-y-3">
               <div>
                 <h3 class="text-sm font-bold text-ink flex items-center gap-1.5 mb-1.5">
-                  <i class="fa-solid fa-sliders text-morandi"></i>專題展示與資料庫維護工具
+                  <i class="fa-solid fa-sliders text-morandi"></i>前後台資料同步與維護
                 </h3>
                 <p class="text-xs text-muted leading-relaxed">
-                  可於專題錄影或系統測試時快速寫入模擬實拍紀錄、下載 JSON 實驗數據，或一鍵清空恢復初始空白狀態。
+                  本系統嚴格採用前台實拍寫入機制，不提供任何預設假資料。請由前台相機拍攝真實植物後，於此處檢視同步紀錄或匯出 JSON 報表。
                 </p>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <button type="button" onclick="switchPage('camera')" class="py-2.5 px-3 rounded-xl bg-morandi-light text-morandi-dark font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-morandi hover:text-white transition">
                   <i class="fa-solid fa-camera"></i>
-                  <span>前往前台實拍</span>
+                  <span>前往前台實拍新增</span>
                 </button>
                 <button type="button" onclick="openConfirmModal()" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-rose-100 transition">
                   <i class="fa-solid fa-trash-can"></i>
-                  <span>清空全部資料</span>
+                  <span>清空全部紀錄</span>
                 </button>
               </div>
             </div>
           </section>
 
-          <!-- 9 種植物實拍與問答明細資料庫表格 -->
+          <!-- 6 種植物真實拍攝與問答明細資料庫表格 -->
           <section class="bg-white rounded-2xl border border-[#EAE5DC] shadow-2xs overflow-hidden">
             <div class="p-4 border-b border-[#EAE5DC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               <div>
                 <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                  <i class="fa-solid fa-table-list text-morandi"></i>校園植物實拍與問答明細表（共 9 筆物種）
+                  <i class="fa-solid fa-table-list text-morandi"></i>校園植物真實拍攝與問答明細表（共 6 筆物種）
                 </h3>
-                <p class="text-[11px] text-muted mt-0.5">檢視每種植物的實拍圖檔、觀察筆記、標籤與 2 題情境題作答結果</p>
+                <p class="text-[11px] text-muted mt-0.5">檢視每種植物的真實拍攝圖檔、時間戳記、觀察筆記與 2 題情境題作答結果</p>
               </div>
               <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                ${['全部', '宮燈大道', '克難坡與覺軒花園', '書卷廣場與商管周邊'].map(z => `
+                ${['全部', '宮燈大道', '蛋捲廣場'].map(z => `
                   <button type="button" onclick="adminZoneFilter='${z}'; renderAdminPage(document.getElementById('main-content'))" class="px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition ${adminZoneFilter === z ? 'bg-ink text-white font-bold' : 'bg-cream text-muted'}">
-                    ${z === '全部' ? '全部' : z.replace('與覺軒花園', '').replace('與商管周邊', '')}
+                    ${z}
                   </button>
                 `).join('')}
               </div>
@@ -2909,7 +2685,7 @@
                   <tr class="bg-cream/80 text-[11px] font-bold text-muted border-b border-[#EAE5DC]">
                     <th class="py-2.5 px-3.5">植物與區域</th>
                     <th class="py-2.5 px-3">實拍封面</th>
-                    <th class="py-2.5 px-3">狀態與日期</th>
+                    <th class="py-2.5 px-3">拍攝時間</th>
                     <th class="py-2.5 px-3">實地筆記與生活標籤</th>
                     <th class="py-2.5 px-3 text-center">隨堂測驗</th>
                     <th class="py-2.5 px-3.5 text-right">管理</th>
@@ -2935,20 +2711,21 @@
                           ${rec ? `
                             <img src="${rec.photo}" alt="${plant.name}" class="w-14 h-14 rounded-xl object-cover border border-[#E5E0D8] shadow-2xs" />
                           ` : `
-                            <div class="w-14 h-14 rounded-xl bg-cream border border-dashed border-[#D5CEC2] flex items-center justify-center text-[10px] text-muted">
-                              未拍攝
+                            <div class="w-14 h-14 rounded-xl bg-cream border border-dashed border-[#D5CEC2] flex items-center justify-center text-[10px] text-muted text-center px-1">
+                              尚未實拍
                             </div>
                           `}
                         </td>
                         <td class="py-3 px-3 align-top whitespace-nowrap">
                           ${rec ? `
                             <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                              <i class="fa-solid fa-check"></i>已收集
+                              <i class="fa-solid fa-check"></i>已實拍
                             </span>
-                            <div class="text-[11px] text-muted mt-1">${rec.date}</div>
+                            <div class="text-[11px] text-ink font-medium mt-1">${rec.date}</div>
+                            ${rec.time ? `<div class="text-[10px] text-muted">${rec.time}</div>` : ''}
                           ` : `
                             <span class="inline-flex items-center gap-1 text-[10px] font-medium text-muted bg-cream px-2 py-0.5 rounded-full">
-                              待探索
+                              待實地拍攝
                             </span>
                           `}
                         </td>
@@ -2959,7 +2736,7 @@
                               ${(rec.tags || []).map(t => `<span class="text-[9px] px-1.5 py-0.5 rounded bg-morandi-light text-morandi-dark font-semibold">${t}</span>`).join('')}
                             </div>
                           ` : `
-                            <span class="text-[11px] text-muted/70 italic">尚無筆記紀錄</span>
+                            <span class="text-[11px] text-muted/70 italic">尚無真實拍攝筆記</span>
                           `}
                         </td>
                         <td class="py-3 px-3 align-top text-center whitespace-nowrap">
@@ -2980,7 +2757,7 @@
                             </div>
                           ` : `
                             <button type="button" onclick="switchPage('camera', { presetPlantId: '${plant.id}' })" class="text-[11px] font-bold text-morandi hover:underline">
-                              去拍攝
+                              去前台實拍
                             </button>
                           `}
                         </td>
@@ -2996,71 +2773,36 @@
     }
 
     /**
-     * 後台專用：一鍵匯入 5 筆模擬實拍資料（方便簡報或測試後台數據分析）
-     */
-    function seedAdminDemoData() {
-      const sampleIds = ['azalea', 'osmanthus', 'alocasia', 'birdnest', 'camphor'];
-      const sampleNotes = {
-        azalea: '宮燈大道旁花台陽光很強，摸了葉背真的有細細的絨毛，提醒同學花蜜有毒不能吸！',
-        osmanthus: '走過牧羊草皮轉角就聞到淡淡桂花香，葉片兩兩相對且邊緣有細鋸齒。',
-        alocasia: '克難坡樹蔭下很大片的姑婆芋，滴水在葉面上真的直接散開成一片水膜，沒有凝結成水珠。',
-        birdnest: '覺軒花園陰涼樹幹旁的山蘇像鳥巢一樣圍成一圈，非常耐陰適合放在宿舍書桌。',
-        camphor: '商管大樓旁撿到樟樹落葉，揉碎有濃濃樟腦清香，葉背離基三出脈很清楚！'
-      };
-
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-
-      sampleIds.forEach(id => {
-        const plant = plantsData.find(p => p.id === id);
-        if (!plant) return;
-        appState.collected[id] = {
-          photo: plant.referenceImg,
-          date: dateStr,
-          zone: plant.zone,
-          note: sampleNotes[id],
-          tags: [...(plant.suggestedTags || [])]
-        };
-        const pQs = quizData.filter(q => q.plantId === id);
-        pQs.forEach((q, idx) => {
-          appState.quizAnswers[q.id] = idx === 0 ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
-        });
-      });
-
-      let score = 0;
-      quizData.forEach(q => {
-        if (appState.quizAnswers[q.id] === q.correctIndex) score += 1;
-      });
-      appState.quizScore = score;
-
-      evaluateBadges(false);
-      saveState();
-      renderAdminPage(document.getElementById('main-content'));
-      showToast('已匯入 5 筆模擬校園實拍與測驗數據！');
-    }
-
-    /**
-     * 後台專用：匯出 JSON 實驗數據報表
+     * 後台專用：匯出真實紀錄 JSON 實驗數據報表
      */
     function exportAdminJson() {
+      const collectedEntries = Object.entries(appState.collected);
+      if (collectedEntries.length === 0 && Object.keys(appState.quizAnswers).length === 0) {
+        showToast('目前尚無真實拍攝或測驗紀錄可匯出，請先至前台實拍！', 'fa-circle-info', 'text-amber-400');
+        return;
+      }
+
       const exportPayload = {
         exportedAt: new Date().toISOString(),
-        project: '淡江校園生態與生活植物智慧圖鑑',
+        project: '淡江校園生態與生活植物智慧圖鑑（宮燈大道×蛋捲廣場）',
+        authenticityPolicy: '100% Real Field Capture Data Only',
         summary: {
-          collectedPlantsCount: Object.keys(appState.collected).length,
+          collectedPlantsCount: collectedEntries.length,
           totalPlantsCount: plantsData.length,
           quizScore: appState.quizScore,
           quizAnsweredCount: Object.keys(appState.quizAnswers).length,
           unlockedBadges: appState.unlockedBadges,
           finalExamCompleted: appState.finalExamCompleted
         },
-        records: Object.entries(appState.collected).map(([plantId, rec]) => {
+        records: collectedEntries.map(([plantId, rec]) => {
           const plant = plantsData.find(p => p.id === plantId);
           return {
             plantId,
             plantName: plant ? plant.name : plantId,
             zone: rec.zone,
             date: rec.date,
+            time: rec.time || '',
+            recordedAt: rec.recordedAt || '',
             tags: rec.tags,
             note: rec.note
           };
@@ -3072,12 +2814,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `tku-plant-explorer-data-${Date.now()}.json`;
+      a.download = `tku-plant-real-data-${Date.now()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('已下載 JSON 實驗數據報表！');
+      showToast('已下載真實探索紀錄 JSON 報表！');
     }
 
     /**
