@@ -26,7 +26,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 48px;
+      padding-bottom: 40px;
     }
     header {
       background: var(--surface);
@@ -34,10 +34,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: 12px 18px;
+      padding: 14px 18px;
     }
     .header-inner {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -46,12 +46,12 @@
       gap: 10px;
     }
     .brand h1 {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--primary-dark);
       letter-spacing: 0.5px;
     }
     .brand p {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
     .nav-tabs {
@@ -65,7 +65,7 @@
       color: var(--text);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
       font-weight: 600;
       transition: 0.2s;
@@ -76,39 +76,9 @@
       border-color: var(--primary);
     }
     main {
-      max-width: 1140px;
-      margin: 18px auto;
+      max-width: 1120px;
+      margin: 20px auto;
       padding: 0 16px;
-    }
-    .user-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow);
-    }
-    .user-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .user-select {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary-dark);
     }
     .progress-card {
       background: var(--surface);
@@ -123,7 +93,9 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .progress-bar-wrap { flex: 1 1 260px; }
+    .progress-bar-wrap {
+      flex: 1 1 260px;
+    }
     .progress-label {
       display: flex;
       justify-content: space-between;
@@ -231,10 +203,26 @@
       align-items: baseline;
       gap: 6px;
     }
-    .card-title-row h3 { font-size: 1.08rem; color: var(--primary-dark); }
-    .sci-name { font-size: 0.75rem; font-style: italic; color: var(--muted); text-align: right; }
-    .card-desc { font-size: 0.85rem; color: var(--text); }
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .card-title-row h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+    .sci-name {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--muted);
+      text-align: right;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
     .meta-tag {
       font-size: 0.74rem;
       background: var(--surface-soft);
@@ -252,16 +240,12 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.83rem;
+      padding: 9px 12px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
       transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -302,7 +286,13 @@
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
-    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
     .preview-box {
       width: 100%;
       height: 210px;
@@ -317,7 +307,12 @@
     }
     .preview-box img { width: 100%; height: 100%; object-fit: cover; }
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
     .form-group input, .form-group textarea {
       width: 100%;
       padding: 9px 12px;
@@ -378,11 +373,15 @@
       text-align: center;
       opacity: 0.5;
     }
-    .badge-item.unlocked { opacity: 1; border-color: var(--accent); box-shadow: var(--shadow); }
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
     .badge-icon { font-size: 2rem; margin-bottom: 6px; }
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
@@ -391,54 +390,31 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: var(--shadow);
     }
-    .stat-num { font-size: 1.55rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
-    .admin-panel-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
+    .stat-num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
     table {
       width: 100%;
       border-collapse: collapse;
       background: var(--surface);
       border-radius: var(--radius);
       overflow: hidden;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
     }
     th, td {
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      vertical-align: middle;
     }
     th { background: var(--surface-soft); font-weight: 600; }
     .thumb-mini { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+    .admin-select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.85rem;
     }
-    .pill-ok { background: #e6f3ec; color: var(--success); }
-    .pill-wait { background: var(--surface-soft); color: var(--muted); }
-    .bar-mini-wrap {
-      width: 100%;
-      max-width: 130px;
-      height: 8px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-    .bar-mini-fill { height: 100%; background: var(--primary); }
   </style>
 </head>
 <body>
@@ -447,35 +423,23 @@
   <div class="header-inner">
     <div class="brand">
       <h1>淡江校園生態與生活植物智慧圖鑑</h1>
-      <p>宮燈大道（4種）× 蛋捲廣場（4種）｜趣味冷知識探索與學習分析系統</p>
+      <p>宮燈大道（4種）× 蛋捲廣場（4種）｜100% 實地探索紀錄</p>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchView('guide', this)">🌿 實地圖鑑</button>
       <button class="nav-btn" onclick="switchView('final', this)">🎓 畢業總測驗</button>
       <button class="nav-btn" onclick="switchView('badges', this)">🏅 認證徽章</button>
-      <button class="nav-btn" onclick="switchView('admin', this)">📊 全體後台數據</button>
+      <button class="nav-btn" onclick="switchView('admin', this)">📊 後台數據</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- ANONYMOUS SESSION BAR (NO NAME INPUT REQUIRED) -->
-  <div class="user-bar">
-    <div class="user-bar-left">
-      <span>👤 當前匿名探索階段：</span>
-      <select class="user-select" id="userSwitcher" onchange="switchUser(this.value)"></select>
-      <button class="btn btn-outline" onclick="createNextGuestSession()">＋ 開啟下一位訪客紀錄</button>
-    </div>
-    <div style="font-size:0.8rem; color:var(--muted);">
-      免填個資自動編號建檔，至「全體後台數據」可檢視所有使用者的完整紀錄
-    </div>
-  </div>
-
   <!-- Progress Bar -->
   <div class="progress-card">
     <div class="progress-bar-wrap">
       <div class="progress-label">
-        <span id="progressTitle">目前探索進度（須完成現場實拍＋冷知識小測驗）</span>
+        <span>實地探索收集進度（須完成現場實拍＋冷知識測驗）</span>
         <span id="progressText">0 / 8 種</span>
       </div>
       <div class="progress-track">
@@ -500,94 +464,63 @@
   <!-- VIEW 2: FINAL GRADUATION QUIZ -->
   <section id="view-final" class="view-section">
     <div class="progress-card" style="display:block;">
-      <h2 style="font-size:1.15rem; color:var(--primary-dark); margin-bottom:6px;">🎓 淡江校園植物冷知識達人｜畢業總測驗（5題）</h2>
-      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">集滿 8 種實地植物紀錄後即可挑戰，答對 4 題以上就能獲得認證徽章並同步寫入後台！</p>
+      <h2 style="font-size:1.15rem; color:var(--primary-dark); margin-bottom:6px;">🎓 淡江植物冷知識探索員｜畢業總測驗（5題）</h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">集滿 8 種實地植物紀錄後即可挑戰，答對 4 題以上將核發專屬認證成果卡。</p>
       <div id="finalQuizContainer"></div>
     </div>
   </section>
 
   <!-- VIEW 3: BADGES -->
   <section id="view-badges" class="view-section">
-    <h2 style="font-size:1.1rem; margin-bottom:14px; color:var(--primary-dark);">🏅 當前訪客學習成就徽章</h2>
+    <h2 style="font-size:1.1rem; margin-bottom:14px; color:var(--primary-dark);">🏅 學習成就認證徽章</h2>
     <div class="badge-grid" id="badgeGrid"></div>
   </section>
 
-  <!-- VIEW 4: ALL USERS ADMIN BACKEND -->
+  <!-- VIEW 4: ADMIN BACKEND (ALL USERS RECORD) -->
   <section id="view-admin" class="view-section">
-    <div class="stat-grid" id="adminGlobalStats"></div>
+    <div class="stat-grid" id="adminStats"></div>
 
-    <div class="admin-panel-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <div>
-          <h2 style="font-size:1.05rem; color:var(--primary-dark);">👥 全體使用者使用紀錄總覽（匿名受測者彙整）</h2>
-          <p style="font-size:0.8rem; color:var(--muted);">系統自動以匿名流水號記錄每位使用者的實拍與冷知識作答歷程，無需輸入個人姓名</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <label class="btn btn-outline" style="margin:0;">
-            📥 匯入其他裝置 CSV 合併
-            <input type="file" accept=".csv" hidden onchange="importCSV(event)" />
-          </label>
-          <button class="btn btn-primary" onclick="exportAllUsersCSV()">📤 匯出全體使用者總報表 (CSV)</button>
-          <button class="btn btn-danger" onclick="resetDatabase()">重設後台資料</button>
-        </div>
-      </div>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>匿名訪客編號</th>
-              <th>實拍完成進度</th>
-              <th>冷知識測驗總分</th>
-              <th>畢業總測驗</th>
-              <th>最後活動時間</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="allUsersTableBody"></tbody>
-        </table>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <h2 style="font-size:1.05rem; color:var(--primary-dark);">👥 所有使用者紀錄總覽</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="startNewSession()">＋ 新增下一位匿名訪客</button>
+        <button class="btn btn-primary" onclick="exportCSV()">匯出全體 CSV 報表</button>
+        <button class="btn btn-danger" onclick="resetAllData()">清除全部資料</button>
       </div>
     </div>
-
-    <div class="admin-panel-box">
-      <h2 style="font-size:1.02rem; color:var(--primary-dark); margin-bottom:4px;">📈 全體使用者｜各植物冷知識答題表現分析</h2>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">彙整所有使用者的答題正確率，作為教學設計與實驗視覺化圖表依據</p>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>探索區域</th>
-              <th>植物名稱</th>
-              <th>全體完成人次</th>
-              <th>冷知識測驗平均答對率</th>
-              <th>趣味冷知識重點</th>
-            </tr>
-          </thead>
-          <tbody id="plantAnalyticsBody"></tbody>
-        </table>
-      </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>匿名訪客</th>
+            <th>收集進度</th>
+            <th>冷知識測驗總分</th>
+            <th>畢業總測驗</th>
+            <th>最後時間</th>
+          </tr>
+        </thead>
+        <tbody id="allUsersBody"></tbody>
+      </table>
     </div>
 
-    <div class="admin-panel-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <h2 style="font-size:1.02rem; color:var(--primary-dark);">🔍 單一訪客實拍與筆記明細檢視</h2>
-        <select class="user-select" id="adminDetailUserSelect" onchange="renderSingleUserDetail(this.value)"></select>
-      </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>探索區域</th>
-              <th>植物名稱</th>
-              <th>實拍縮圖</th>
-              <th>微觀察筆記與環境標籤</th>
-              <th>冷知識測驗</th>
-              <th>採集時間</th>
-            </tr>
-          </thead>
-          <tbody id="adminSingleDetailBody"></tbody>
-        </table>
-      </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <h2 style="font-size:1.05rem; color:var(--primary-dark);">📋 實拍與觀察明細</h2>
+      <select class="admin-select" id="detailUserSelect" onchange="renderDetailTable(this.value)"></select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>探索區域</th>
+            <th>植物名稱</th>
+            <th>實拍縮圖</th>
+            <th>微觀察筆記與標籤</th>
+            <th>冷知識測驗</th>
+            <th>紀錄時間</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
     </div>
   </section>
 </main>
@@ -596,7 +529,7 @@
 <div class="modal-backdrop" id="plantModal">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="modalTitle">植物實拍與冷知識小測驗</h3>
+      <h3 id="modalTitle">植物實拍與觀察紀錄</h3>
       <button class="close-btn" onclick="closeModal()">&times;</button>
     </div>
 
@@ -641,18 +574,17 @@ const PLANTS = [
     name: "杜鵑花",
     sci: "Rhododendron spp.",
     spot: "宮燈教室花圃兩側",
-    focus: "花瓣小斑點是蜜蜂的「降落跑道」、春天爆量開花俗稱滿山紅",
     desc: "春季盛開粉白與桃紅花朵，花瓣內側常有深色小斑點，像是幫蜜蜂畫好的「花蜜降落跑道」。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="68" r="34" fill="#d98a9c" opacity="0.25"/><path d="M100 68 C85 35, 115 35, 100 68 C130 50, 135 80, 100 68 C122 98, 92 105, 100 68 C78 105, 68 85, 100 68 C65 65, 75 40, 100 68" fill="#d97b93"/><circle cx="100" cy="68" r="6" fill="#8c3b52"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：仔細看杜鵑花最上面的那片花瓣，常常長滿深紅色小斑點，猜猜這是幹嘛用的？",
+        q: "冷知識：仔細看杜鵑花最上面的花瓣，常常長滿深紅色小斑點，猜猜這是幹嘛用的？",
         opts: ["幫蜜蜂指路的「花蜜降落跑道」", "被毛毛蟲咬出來的洞", "花朵曬傷長出來的雀斑"],
         ans: 0,
         exp: "這些小斑點就像機場跑道燈一樣，專門告訴蜜蜂：「往這邊飛就有甜滋滋的花蜜喝喔！」"
       },
       {
-        q: "冷知識 2：杜鵑花在古時候有個超霸氣的別名叫「滿山紅」，原因其實很直白，你猜是為什麼？",
+        q: "冷知識：杜鵑花在古時候有個超直白的別名叫「滿山紅」，原因是什麼？",
         opts: ["春天一開花就把整座山頭染得紅通通", "它的樹幹砍開裡面是紅色的", "葉子掉到水裡會把溪水變紅"],
         ans: 0,
         exp: "野生杜鵑花一旦到了春天花季會整片山坡同時大爆開，遠看就像整座山都變紅了一樣！"
@@ -665,18 +597,17 @@ const PLANTS = [
     name: "龍柏",
     sci: "Juniperus chinensis 'Kaizuka'",
     spot: "宮燈教室紅柱前方綠帶",
-    focus: "樹冠天生像「綠色霜淇淋」螺旋向上、揉葉子有鉛筆木頭香",
     desc: "樹冠像一支向上旋轉的「綠色霜淇淋」，葉片像細小魚鱗緊貼枝條，輕捏會有淡淡木頭清香。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><path d="M100 18 L72 112 L128 112 Z" fill="#4f6f52"/><path d="M100 32 L78 92 L122 92 Z" fill="#638766"/><rect x="95" y="112" width="10" height="16" fill="#6d5643"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：宮燈教室紅柱前的龍柏長得像一支向上旋轉的「綠色霜淇淋」，這個螺旋造型是怎麼來的？",
-        opts: ["它天生枝條就會自己螺旋向上長", "園藝叔叔每天拿電棒捲幫它捲的", "被淡水強風吹到打結變形的"],
+        q: "冷知識：宮燈教室紅柱前的龍柏長得像一支向上旋轉的「綠色霜淇淋」，這個造型是怎麼來的？",
+        opts: ["它天生枝條就會自己螺旋向上長", "園藝師每天拿電棒捲幫它捲的", "被淡水強風吹到打結變形的"],
         ans: 0,
         exp: "龍柏天生就自帶「螺旋生長」的基因，不用刻意綁鐵絲，長大就會像一團向上竄升的綠色火焰！"
       },
       {
-        q: "冷知識 2：輕輕捏一下龍柏的綠色葉片再聞聞手指，會聞到哪一種日常熟悉的味道？",
+        q: "冷知識：輕輕捏一下龍柏的綠色葉片再聞聞手指，會聞到哪一種日常熟悉的味道？",
         opts: ["削鉛筆時那種清新的木頭與松柏香", "像大蒜一樣辛辣的味道", "像香蕉一樣甜甜的水果味"],
         ans: 0,
         exp: "龍柏屬於柏科植物，枝葉含有天然木質精油，揉一揉就會散發出超療癒的森林木頭香！"
@@ -689,18 +620,17 @@ const PLANTS = [
     name: "茶花",
     sci: "Camellia japonica",
     spot: "宮燈大道旁林蔭花台",
-    focus: "花謝時「整朵完整掉地上」、日本武士文化中的禁忌之花",
     desc: "葉片厚實油亮、邊緣有細細小鋸齒，秋冬綻放重瓣紅花，最特別的是花謝時會「整朵完整」掉在地上。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="70" r="30" fill="#c85a53"/><circle cx="100" cy="70" r="20" fill="#dd736c"/><circle cx="100" cy="70" r="8" fill="#e6b85c"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：走在宮燈大道樹下常看到地上有「整朵完整掉落」的紅花，猜猜它是哪種花？",
+        q: "冷知識：走在宮燈大道樹下常看到地上有「整朵完整掉落」的紅花，猜猜它是哪種花？",
         opts: ["茶花（花瓣跟花蕊連在一起整朵掉）", "櫻花（花瓣一片一片像下雪飄落）", "蒲公英（變成白色毛球飛走）"],
         ans: 0,
         exp: "大部分的花是花瓣一片片散落，但茶花的花瓣底座跟花蕊連成一體，要掉就整朵一起掉下來！"
       },
       {
-        q: "冷知識 2：正因為茶花凋謝時「整朵完整掉下來」，在古代日本武士文化中因此被視為不吉利，原因很戲劇化，你猜是什麼？",
+        q: "冷知識：因為茶花凋謝時「整朵完整掉下來」，在古代日本武士文化中因此被忌諱，原因很戲劇化，你猜是什麼？",
         opts: ["畫面太像「整顆頭掉下來」", "武士看到紅花會過敏打噴嚏", "茶花味道太香會讓武士睡著"],
         ans: 0,
         exp: "茶花連同花萼整朵「啪」一聲掉在地上的畫面，讓古代日本武士聯想到斷頭，因此在武士間相當忌諱！"
@@ -713,18 +643,17 @@ const PLANTS = [
     name: "木麻黃",
     sci: "Casuarina equisetifolia",
     spot: "宮燈大道靠停車場側防風林帶",
-    focus: "綠色細絲其實是「可以一節節拔開的枝條」、小果實像迷你松果",
-    desc: "枝梢垂掛一節節細絲狀綠色小枝（可以一節一節拔開），樹上還會結出像「迷你松果」的可愛小果實。",
+    desc: "枝梢垂掛一節節細絲狀綠色小枝（可以一節節拔開），樹上還會結出像「迷你松果」的可愛小果實。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><line x1="100" y1="22" x2="100" y2="122" stroke="#6b5344" stroke-width="7"/><path d="M100 35 L65 85 M100 35 L135 85 M100 52 L60 102 M100 52 L140 102 M100 24 L80 72 M100 24 L120 72" stroke="#5b7a5e" stroke-width="2.5" stroke-dasharray="6 3"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：在宮燈大道撿起木麻黃掉落的「綠色細絲」，拉一拉竟然可以「一節一節拔開」！這條細絲其實是什麼？",
+        q: "冷知識：在宮燈大道撿起木麻黃掉落的「綠色細絲」，拉一拉竟然可以「一節一節拔開」！這條細絲其實是什麼？",
         opts: ["偽裝成葉子的綠色小樹枝", "樹上長出來的綠色頭髮", "掉落的綠色小蟲子"],
         ans: 0,
         exp: "為了不在淡水強風下蒸發太多水分，木麻黃把真正的葉子縮小到幾乎看不見，改用一節節綠色小樹枝幫忙行光合作用！"
       },
       {
-        q: "冷知識 2：低頭在木麻黃樹下尋寶時，常會撿到一顆顆褐色小果實，它長得最像下列哪一種東西？",
+        q: "冷知識：低頭在木麻黃樹下尋寶時，常會撿到一顆顆褐色小果實，它長得最像下列哪一種東西？",
         opts: ["縮小版的「迷你小松果」", "一顆綠色的奇異果", "長滿長刺的紅毛丹"],
         ans: 0,
         exp: "木麻黃的乾燥木質小果實長得跟迷你松果一模一樣，很多人會撿回家做成可愛的文創吊飾！"
@@ -737,18 +666,17 @@ const PLANTS = [
     name: "小葉欖仁",
     sci: "Terminalia mantaly",
     spot: "蛋捲廣場（書卷廣場）步道旁",
-    focus: "樹枝像「一層一層綠色雨傘」、葉片只有手指頭大",
     desc: "主幹筆直，側枝像「一層一層綠色雨傘」水平向外展開，葉片迷你可愛，秋冬轉黃落葉前超有詩意。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><line x1="100" y1="22" x2="100" y2="124" stroke="#6b5344" stroke-width="6"/><ellipse cx="100" cy="36" rx="34" ry="8" fill="#6b8e6e"/><ellipse cx="100" cy="58" rx="52" ry="10" fill="#587a5b"/><ellipse cx="100" cy="82" rx="66" ry="11" fill="#4f6f52"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：站在蛋捲廣場抬頭看小葉欖仁，它的樹枝排列方式超級整齊，遠看最像什麼？",
+        q: "冷知識：站在蛋捲廣場抬頭看小葉欖仁，它的樹枝排列方式超級整齊，遠看最像什麼？",
         opts: ["一層一層疊起來的「綠色大陽傘」", "亂七八糟打結的毛線球", "全部垂直往下垂的柳樹"],
         ans: 0,
         exp: "小葉欖仁的側枝會一輪一輪水平往外長，就像好幾層綠色雨傘疊在一起，線條超級療癒！"
       },
       {
-        q: "冷知識 2：既然它叫「小葉」欖仁，那原本的「大葉欖仁」葉子到底有多大？",
+        q: "冷知識：既然它叫「小葉」欖仁，那原本的「大葉」欖仁葉子到底有多大？",
         opts: ["大到以前台灣人會拿它當天然餐盤包食物", "比米粒還要小", "跟一棟大樓一樣高"],
         ans: 0,
         exp: "原生大葉欖仁的葉片比手掌還大很多，早期常被拿來當包裝紙；而小葉欖仁的葉片只有手指頭大小，掉在地上也很好掃！"
@@ -761,18 +689,17 @@ const PLANTS = [
     name: "仙丹花",
     sci: "Ixora chinensis",
     spot: "書卷廣場與商管大樓花壇邊緣",
-    focus: "小時候拔花管吸甜甜花蜜、4片花瓣十字小花擠成繡球",
     desc: "數十朵 4 片花瓣的小花擠成一顆橘紅色小繡球，是許多人童年放學路上拔來吸花蜜的回憶植物。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="64" r="32" fill="#d96b43"/><circle cx="88" cy="54" r="7" fill="#eb8a63"/><circle cx="112" cy="56" r="7" fill="#eb8a63"/><circle cx="94" cy="74" r="7" fill="#eb8a63"/><circle cx="110" cy="72" r="7" fill="#eb8a63"/><rect x="97" y="94" width="6" height="26" fill="#4f6f52"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：很多小朋友下課經過仙丹花叢時，都會偷偷拔一朵小花放進嘴巴吸尾巴，他們在吸什麼？",
+        q: "冷知識：很多小朋友下課經過仙丹花叢時，都會偷偷拔一朵小花放進嘴巴吸尾巴，他們在吸什麼？",
         opts: ["細長花管底部藏著的一滴甜甜花蜜", "裡面有酸酸的檸檬汁", "裡面有氣泡水"],
         ans: 0,
         exp: "仙丹花細細長長的花管底部藏著一小滴清甜花蜜，拔出花芯輕輕一吸就喝得到，是超經典的童年零食！"
       },
       {
-        q: "冷知識 2：仙丹花看起來像一顆圓圓的紅繡球，其實它是由幾十朵超迷你的小花擠在一起組成的，每朵小花有幾片花瓣？",
+        q: "冷知識：仙丹花看起來像一顆圓圓的紅繡球，其實它是由幾十朵超迷你的小花擠在一起組成的，每朵小花有幾片花瓣？",
         opts: ["4 片（排成可愛的十字形）", "100 片", "只有 1 片"],
         ans: 0,
         exp: "每朵仙丹小花都有 4 片小花瓣排成十字形，幾十朵聚在一起就變成飽滿喜氣的紅繡球啦！"
@@ -785,18 +712,17 @@ const PLANTS = [
     name: "樟樹",
     sci: "Cinnamomum camphora",
     spot: "商管大樓與蛋捲廣場周邊林蔭",
-    focus: "揉葉子有阿嬤衣櫃「樟腦丸」味、早期防蟲救星",
     desc: "高大常綠喬木，樹皮有深深的縱向裂紋，撿起落葉搓一搓就能聞到熟悉的「樟腦」清香。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><circle cx="100" cy="56" r="40" fill="#4f6f52"/><circle cx="76" cy="66" r="26" fill="#5e8261"/><circle cx="124" cy="66" r="26" fill="#5e8261"/><rect x="93" y="88" width="14" height="34" fill="#5c4738"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：在蛋捲廣場樹下撿起一片樟樹葉子揉碎聞聞看，會聞到哪一種超有年代感的熟悉氣味？",
+        q: "冷知識：在蛋捲廣場樹下撿起一片樟樹葉子揉碎聞聞看，會聞到哪一種超有年代感的熟悉氣味？",
         opts: ["阿嬤木頭衣櫃裡「樟腦丸」的清涼香氣", "剛烤好的巧克力餅乾味", "鹹鹹的海水味"],
         ans: 0,
         exp: "樟樹葉片和木頭裡都含有天然樟腦精油，搓一搓就會散發出跟天然樟腦丸一模一樣的防蟲清香！"
       },
       {
-        q: "冷知識 2：台灣早期曾是全世界最大的「樟腦」產地，以前的人提煉樟腦最常用來做什麼？",
+        q: "冷知識：台灣早期曾是全世界最大的「樟腦」產地，以前的人提煉樟腦最常用來做什麼？",
         opts: ["放進衣櫃防蟲防蛀、製作清涼藥膏", "加進珍珠奶茶裡面當配料", "拿來洗衣服當柔軟精"],
         ans: 0,
         exp: "樟腦天然的香氣能驅趕衣魚和蟑螂，也能做成清涼鎮痛的萬金油與藥膏，是台灣歷史上超重要的寶藏樹種！"
@@ -809,18 +735,17 @@ const PLANTS = [
     name: "榕樹",
     sci: "Ficus microcarpa",
     spot: "書卷廣場與商管大樓交界石砌花台旁",
-    focus: "折斷葉子會流「白色牛奶汁」、花朵躲在果實裡面靠小蜂授粉",
     desc: "樹幹垂掛成束褐色「鬍鬚」（氣生根），折斷葉柄會流出白色乳汁，果實裡面還藏著看不見的小花。",
     svg: `<svg viewBox="0 0 200 140" width="160"><rect width="200" height="140" fill="#efece4"/><ellipse cx="100" cy="48" rx="64" ry="30" fill="#4f6f52"/><path d="M92 70 L84 122 M108 70 L116 122 M100 68 L100 122" stroke="#6d5643" stroke-width="8"/><path d="M66 64 L66 108 M74 68 L74 114 M128 66 L128 112 M136 62 L136 104" stroke="#8b6f56" stroke-width="2"/></svg>`,
     quizzes: [
       {
-        q: "冷知識 1：如果不小心折斷榕樹的葉子或小樹枝，傷口處會冒出一滴什麼顏色的液體？",
+        q: "冷知識：如果不小心折斷榕樹的葉子或小樹枝，傷口處會冒出一滴什麼顏色的液體？",
         opts: ["像白色牛奶一樣的乳汁", "像葡萄汁一樣紫色的汁液", "亮晶晶的金色油滴"],
         ans: 0,
         exp: "榕樹全身都有白色乳汁，一旦受傷就會立刻流出來幫傷口封口，而且苦苦黏黏的還能防止蟲子偷吃！"
       },
       {
-        q: "冷知識 2：大家幾乎沒看過榕樹開出漂亮花朵，但它卻能結出許多圓圓的小果實，它的花到底躲在哪裡？",
+        q: "冷知識：大家幾乎沒看過榕樹開出漂亮花朵，但它卻能結出許多圓圓的小果實，它的花到底躲在哪裡？",
         opts: ["全部躲在圓圓的小果實裡面，靠迷你「榕小蜂」鑽進去授粉", "只有半夜 12 點才會偷偷開在樹根底下", "榕樹其實是靠魔法直接變出果實的"],
         ans: 0,
         exp: "榕樹的花全部包在密閉的小果實（隱花果）裡面，體型比芝麻還小的「榕小蜂」會從果實底部的迷你小洞鑽進去幫忙授粉喔！"
@@ -830,7 +755,7 @@ const PLANTS = [
 ];
 
 const BADGES = [
-  { id: "first", icon: "🌱", title: "初探校園綠意", desc: "完成第 1 種植物實拍與冷知識挑戰", check: (r) => Object.keys(r).length >= 1 },
+  { id: "first", icon: "🌱", title: "初探校園綠意", desc: "完成第 1 種植物實地拍攝與冷知識挑戰", check: (r) => Object.keys(r).length >= 1 },
   { id: "gongdeng", icon: "🏮", title: "宮燈大道守護者", desc: "集滿宮燈大道全部 4 種植物（含木麻黃）", check: (r) => ["azalea","juniper","camellia","casuarina"].every(id => r[id]) },
   { id: "eggroll", icon: "📜", title: "蛋捲廣場觀察家", desc: "集滿蛋捲廣場全部 4 種植物（含榕樹）", check: (r) => ["terminalia","ixora","camphor","banyan"].every(id => r[id]) },
   { id: "master", icon: "🌿", title: "全校八種制霸", desc: "完成全校 8 種植物實拍與 16 題冷知識", check: (r) => Object.keys(r).length === PLANTS.length },
@@ -865,95 +790,53 @@ const FINAL_QUIZ = [
   }
 ];
 
-function makeSampleThumb(label, bg) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><rect width="240" height="160" fill="${bg}"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold">${label}</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" fill="#eef3ee" font-family="sans-serif" font-size="11">淡江現場實拍紀錄</text></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
-function getInitialDatabase() {
+function getEmptyDB() {
   return {
-    activeUserId: "u_001",
+    currentUserId: "guest_01",
     users: {
-      "u_001": {
-        id: "u_001",
-        name: "訪客 #001（當前裝置）",
+      "guest_01": {
+        id: "guest_01",
+        label: "訪客 #01",
         records: {},
         finalPassed: false,
         finalScore: 0,
-        lastActive: "尚未開始採集"
-      },
-      "u_002": {
-        id: "u_002",
-        name: "訪客 #002",
-        records: {
-          azalea: { photo: makeSampleThumb("杜鵑花實拍", "#b56576"), note: "花瓣上真的有幫蜜蜂指路的小斑點跑道", tags: "宮燈大道, 蜜蜂跑道", quizScore: 2, timestamp: "2026/12/13 14:12:08" },
-          juniper: { photo: makeSampleThumb("龍柏實拍", "#4f6f52"), note: "長得像綠色霜淇淋，捏葉子有鉛筆木頭香", tags: "宮燈大道, 綠色霜淇淋", quizScore: 2, timestamp: "2026/12/13 14:15:40" },
-          camellia: { photo: makeSampleThumb("茶花實拍", "#a44a3f"), note: "樹下真的有整朵完整掉下來的紅茶花", tags: "宮燈大道, 整朵落花", quizScore: 2, timestamp: "2026/12/13 14:19:22" },
-          casuarina: { photo: makeSampleThumb("木麻黃實拍", "#5b7a5e"), note: "綠色細絲真的可以一節一節拔開，超神奇", tags: "宮燈大道, 迷你松果", quizScore: 2, timestamp: "2026/12/13 14:23:05" },
-          terminalia: { photo: makeSampleThumb("小葉欖仁實拍", "#6b8e6e"), note: "一層一層像綠色大陽傘，葉子只有手指頭大", tags: "蛋捲廣場, 綠色陽傘", quizScore: 2, timestamp: "2026/12/13 14:28:11" },
-          ixora: { photo: makeSampleThumb("仙丹花實拍", "#c85a32"), note: "4片花瓣十字小花擠成紅繡球，童年吸花蜜回憶", tags: "蛋捲廣場, 吸花蜜", quizScore: 2, timestamp: "2026/12/13 14:31:49" },
-          camphor: { photo: makeSampleThumb("樟樹實拍", "#3a533d"), note: "葉子搓一搓真的有阿嬤衣櫃樟腦丸的味道", tags: "蛋捲廣場, 樟腦清香", quizScore: 2, timestamp: "2026/12/13 14:35:17" },
-          banyan: { photo: makeSampleThumb("榕樹實拍", "#4a634d"), note: "氣生根超長，折斷葉柄真的會流白色牛奶汁", tags: "蛋捲廣場, 白色乳汁", quizScore: 2, timestamp: "2026/12/13 14:39:02" }
-        },
-        finalPassed: true,
-        finalScore: 5,
-        lastActive: "2026/12/13 14:41:30"
-      },
-      "u_003": {
-        id: "u_003",
-        name: "訪客 #003",
-        records: {
-          azalea: { photo: makeSampleThumb("杜鵑花實拍", "#b56576"), note: "花瓣內側有深色斑點，葉片摸起來毛毛的", tags: "宮燈大道", quizScore: 2, timestamp: "2026/12/13 15:05:14" },
-          casuarina: { photo: makeSampleThumb("木麻黃實拍", "#5b7a5e"), note: "第一次知道細絲不是葉子而是綠色小樹枝", tags: "宮燈大道, 綠色小枝", quizScore: 2, timestamp: "2026/12/13 15:10:33" },
-          camphor: { photo: makeSampleThumb("樟樹實拍", "#3a533d"), note: "樹皮裂紋很深，揉葉子有淡淡樟腦香", tags: "蛋捲廣場", quizScore: 1, timestamp: "2026/12/13 15:18:45" },
-          banyan: { photo: makeSampleThumb("榕樹實拍", "#4a634d"), note: "原來榕樹的花躲在果實裡面靠榕小蜂授粉", tags: "蛋捲廣場, 榕小蜂", quizScore: 2, timestamp: "2026/12/13 15:24:10" }
-        },
-        finalPassed: false,
-        finalScore: 0,
-        lastActive: "2026/12/13 15:24:10"
+        lastActive: "尚未開始"
       }
     }
   };
 }
 
-const STORAGE_KEY = "tku_plant_trivia_db_v1";
-let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || getInitialDatabase();
+const STORAGE_KEY = "tku_plant_guide_empty_init_v1";
+let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || getEmptyDB();
 let currentFilter = "ALL";
 let activePlantId = null;
 let tempPhotoData = "";
 let tempQuizAnswers = {};
-let inspectedAdminUserId = db.activeUserId;
+let selectedDetailUserId = db.currentUserId;
 
-function saveDB() {
+function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
   renderAll();
 }
 
-function getActiveUser() {
-  return db.users[db.activeUserId] || Object.values(db.users)[0];
+function getCurrentUser() {
+  return db.users[db.currentUserId] || Object.values(db.users)[0];
 }
 
-function switchUser(userId) {
-  db.activeUserId = userId;
-  inspectedAdminUserId = userId;
-  saveDB();
-}
-
-function createNextGuestSession() {
-  const nextNum = Object.keys(db.users).length + 1;
-  const padded = String(nextNum).padStart(3, "0");
-  const newId = "u_" + Date.now();
-  db.users[newId] = {
-    id: newId,
-    name: `訪客 #${padded}`,
+function startNewSession() {
+  const num = Object.keys(db.users).length + 1;
+  const id = "guest_" + Date.now();
+  db.users[id] = {
+    id,
+    label: `訪客 #${String(num).padStart(2, "0")}`,
     records: {},
     finalPassed: false,
     finalScore: 0,
     lastActive: new Date().toLocaleString("zh-TW", { hour12: false })
   };
-  db.activeUserId = newId;
-  inspectedAdminUserId = newId;
-  saveDB();
+  db.currentUserId = id;
+  selectedDetailUserId = id;
+  saveState();
 }
 
 function switchView(viewName, btn) {
@@ -973,16 +856,10 @@ function filterZone(zone, btn) {
 }
 
 function renderAll() {
-  const user = getActiveUser();
-  const userList = Object.values(db.users);
-
-  const switcher = document.getElementById("userSwitcher");
-  switcher.innerHTML = userList.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${u.name}（${Object.keys(u.records).length}/8）</option>`).join("");
-
+  const user = getCurrentUser();
   const count = Object.keys(user.records).length;
   const pct = Math.round((count / PLANTS.length) * 100);
-  document.getElementById("progressTitle").textContent = `【${user.name}】實地探索收集進度（須完成現場實拍＋冷知識小測驗）`;
-  document.getElementById("progressText").textContent = `${count} / ${PLANTS.length} 種 (${pct}%)`;
+  document.getElementById("progressText").textContent = `${count} / ${PLANTS.length} 種`;
   document.getElementById("progressFill").style.width = pct + "%";
 
   const finalBtn = document.getElementById("unlockFinalBtn");
@@ -991,7 +868,7 @@ function renderAll() {
     finalBtn.textContent = user.finalPassed ? `🎓 已通過總測驗 (${user.finalScore}/5)` : "🎓 已集滿 8 種！點此進行畢業總測驗";
   } else {
     finalBtn.disabled = true;
-    finalBtn.textContent = `再收集 ${PLANTS.length - count} 種解鎖畢業總測驗`;
+    finalBtn.textContent = `集滿 8 種解鎖畢業總測驗`;
   }
 
   renderPlantGrid();
@@ -1000,7 +877,7 @@ function renderAll() {
 }
 
 function renderPlantGrid() {
-  const user = getActiveUser();
+  const user = getCurrentUser();
   const grid = document.getElementById("plantGrid");
   const list = currentFilter === "ALL" ? PLANTS : PLANTS.filter(p => p.zone === currentFilter);
   grid.innerHTML = list.map(p => {
@@ -1024,7 +901,7 @@ function renderPlantGrid() {
           </div>
           <div class="card-actions">
             <button class="btn btn-primary btn-full" onclick="openPlantModal('${p.id}')">
-              ${rec ? "檢視實拍紀錄 / 複習冷知識" : "📷 現場實拍＋冷知識小測驗"}
+              ${rec ? "檢視實拍紀錄 / 複習測驗" : "📷 現場實拍＋冷知識測驗"}
             </button>
           </div>
         </div>
@@ -1035,11 +912,11 @@ function renderPlantGrid() {
 
 function openPlantModal(plantId) {
   activePlantId = plantId;
-  const user = getActiveUser();
+  const user = getCurrentUser();
   const plant = PLANTS.find(p => p.id === plantId);
   const rec = user.records[plantId];
 
-  document.getElementById("modalTitle").textContent = `【${plant.zone}】${plant.name}｜${user.name}`;
+  document.getElementById("modalTitle").textContent = `【${plant.zone}】${plant.name}｜實拍與冷知識測驗`;
   tempPhotoData = rec ? rec.photo : "";
   tempQuizAnswers = rec ? { ...rec.quizAnswers } : {};
 
@@ -1095,7 +972,7 @@ function renderModalQuizzes(plant) {
     const chosen = tempQuizAnswers[qIdx];
     return `
       <div class="quiz-box">
-        <div class="quiz-q">${qObj.q}</div>
+        <div class="quiz-q">Q${qIdx + 1}. ${qObj.q}</div>
         ${indexedOpts.map(o => {
           let cls = "quiz-opt";
           if (chosen !== undefined) {
@@ -1119,14 +996,14 @@ function answerModalQuiz(qIdx, origIdx) {
 }
 
 function savePlantRecord() {
-  const user = getActiveUser();
+  const user = getCurrentUser();
   const plant = PLANTS.find(p => p.id === activePlantId);
   if (!tempPhotoData) {
     alert("請先「開啟相機現場實拍」或「從相簿選取實拍照」（嚴禁無照片送出）！");
     return;
   }
   if (Object.keys(tempQuizAnswers).length < plant.quizzes.length) {
-    alert("請先完成本植物的 2 題趣味冷知識小測驗！");
+    alert("請先完成本植物的 2 題冷知識小測驗！");
     return;
   }
   let score = 0;
@@ -1144,26 +1021,26 @@ function savePlantRecord() {
     timestamp: nowStr
   };
   user.lastActive = nowStr;
-  inspectedAdminUserId = user.id;
-  saveDB();
+  selectedDetailUserId = user.id;
+  saveState();
   closeModal();
 }
 
 function clearSinglePlant() {
   if (!confirm("確定要清除這筆植物實拍紀錄並重新收集嗎？")) return;
-  const user = getActiveUser();
+  const user = getCurrentUser();
   delete user.records[activePlantId];
   user.finalPassed = false;
-  saveDB();
+  saveState();
   closeModal();
 }
 
 function renderFinalQuiz() {
-  const user = getActiveUser();
+  const user = getCurrentUser();
   const container = document.getElementById("finalQuizContainer");
   const count = Object.keys(user.records).length;
   if (count < PLANTS.length) {
-    container.innerHTML = `<p style="color:var(--danger); font-weight:600;">【${user.name}】目前僅收集 ${count} / ${PLANTS.length} 種植物，請先完成所有實地拍攝與冷知識小測驗後再來挑戰！</p>`;
+    container.innerHTML = `<p style="color:var(--danger); font-weight:600;">目前僅收集 ${count} / ${PLANTS.length} 種植物，請先完成所有實地拍攝與冷知識測驗後再來挑戰！</p>`;
     return;
   }
   container.innerHTML = FINAL_QUIZ.map((item, idx) => `
@@ -1175,7 +1052,7 @@ function renderFinalQuiz() {
         </label>
       `).join("")}
     </div>
-  `).join("") + `<button class="btn btn-primary" style="width:100%;" onclick="submitFinalQuiz()">送出畢業總測驗並寫入後台</button><div id="finalResultBox" style="margin-top:14px;"></div>`;
+  `).join("") + `<button class="btn btn-primary" style="width:100%;" onclick="submitFinalQuiz()">送出畢業總測驗並領取認證</button><div id="finalResultBox" style="margin-top:14px;"></div>`;
 }
 
 function submitFinalQuiz() {
@@ -1188,25 +1065,25 @@ function submitFinalQuiz() {
     }
     if (Number(picked.value) === FINAL_QUIZ[i].ans) score++;
   }
-  const user = getActiveUser();
+  const user = getCurrentUser();
   user.finalPassed = score >= 4;
   user.finalScore = score;
   user.lastActive = new Date().toLocaleString("zh-TW", { hour12: false });
-  saveDB();
+  saveState();
 
   const resBox = document.getElementById("finalResultBox");
   resBox.innerHTML = `
     <div style="background:#eef3ee; border:1px solid var(--primary); border-radius:12px; padding:16px;">
       <h3 style="color:var(--primary-dark); margin-bottom:6px;">
-        ${score >= 4 ? `🎉 恭喜 ${user.name} 通過！淡江冷知識植物王認證成功` : "💪 再接再厲！答對 4 題以上即可獲得畢業認證"}
+        ${score >= 4 ? "🎉 恭喜通過！淡江冷知識植物王認證成功" : "💪 再接再厲！答對 4 題以上即可獲得畢業認證"}
       </h3>
-      <p style="font-size:0.9rem;">總測驗得分：<strong>${score} / 5 題</strong>（已自動同步至全體後台資料庫）</p>
+      <p style="font-size:0.9rem;">總測驗得分：<strong>${score} / 5 題</strong>（涵蓋宮燈大道 4 種＋蛋捲廣場 4 種植物）</p>
     </div>
   `;
 }
 
 function renderBadges() {
-  const user = getActiveUser();
+  const user = getCurrentUser();
   const grid = document.getElementById("badgeGrid");
   grid.innerHTML = BADGES.map(b => {
     const unlocked = b.check(user.records, user);
@@ -1226,100 +1103,50 @@ function renderBadges() {
 function renderAdmin() {
   const users = Object.values(db.users);
   const totalUsers = users.length;
-  const totalPlantRecords = users.reduce((sum, u) => sum + Object.keys(u.records).length, 0);
-  const avgProgressPct = totalUsers ? Math.round((totalPlantRecords / (totalUsers * PLANTS.length)) * 100) : 0;
-
-  let totalEarnedQuiz = 0;
-  let totalPossibleQuiz = 0;
+  const totalRecords = users.reduce((sum, u) => sum + Object.keys(u.records).length, 0);
+  let totalQuizScore = 0;
+  let maxQuizScore = 0;
   users.forEach(u => {
     Object.values(u.records).forEach(r => {
-      totalEarnedQuiz += (r.quizScore || 0);
-      totalPossibleQuiz += 2;
+      totalQuizScore += (r.quizScore || 0);
+      maxQuizScore += 2;
     });
   });
-  const avgAccuracy = totalPossibleQuiz ? Math.round((totalEarnedQuiz / totalPossibleQuiz) * 100) : 0;
-  const passedUsers = users.filter(u => u.finalPassed).length;
 
-  document.getElementById("adminGlobalStats").innerHTML = `
-    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">系統總使用人數</div><div class="stat-num">${totalUsers} 位</div></div>
-    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">全體平均探索進度</div><div class="stat-num">${avgProgressPct}%</div></div>
-    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">冷知識測驗平均答對率</div><div class="stat-num">${avgAccuracy}%</div></div>
-    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">完成畢業總測驗認證</div><div class="stat-num">${passedUsers} / ${totalUsers} 位</div></div>
+  document.getElementById("adminStats").innerHTML = `
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">累計使用人數</div><div class="stat-num">${totalUsers} 位</div></div>
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">累計實拍紀錄數</div><div class="stat-num">${totalRecords} 筆</div></div>
+    <div class="stat-card"><div style="font-size:0.8rem; color:var(--muted);">全體冷知識測驗得分</div><div class="stat-num">${totalQuizScore} / ${maxQuizScore}</div></div>
   `;
 
-  document.getElementById("allUsersTableBody").innerHTML = users.map(u => {
+  document.getElementById("allUsersBody").innerHTML = users.map(u => {
     const c = Object.keys(u.records).length;
-    const pct = Math.round((c / PLANTS.length) * 100);
-    const qEarned = Object.values(u.records).reduce((s, r) => s + (r.quizScore || 0), 0);
-    const qMax = c * 2;
+    const qSum = Object.values(u.records).reduce((s, r) => s + (r.quizScore || 0), 0);
     return `
       <tr>
-        <td><strong>${u.name}</strong></td>
-        <td>
-          <div class="bar-mini-wrap"><div class="bar-mini-fill" style="width:${pct}%"></div></div>
-          <strong>${c}/8</strong> (${pct}%)
-        </td>
-        <td>${qEarned} / ${qMax} 題</td>
-        <td>
-          <span class="pill ${u.finalPassed ? 'pill-ok' : 'pill-wait'}">
-            ${u.finalPassed ? `✓ 通過 (${u.finalScore}/5)` : (c === 8 ? "待挑戰" : "收集未滿")}
-          </span>
-        </td>
+        <td><strong>${u.label}</strong></td>
+        <td>${c} / ${PLANTS.length} 種</td>
+        <td>${qSum} / ${c * 2} 題</td>
+        <td>${u.finalPassed ? `✓ 通過 (${u.finalScore}/5)` : "未通過"}</td>
         <td>${u.lastActive}</td>
-        <td>
-          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="inspectUserInAdmin('${u.id}')">
-            檢視明細
-          </button>
-        </td>
       </tr>
     `;
   }).join("");
 
-  document.getElementById("plantAnalyticsBody").innerHTML = PLANTS.map(p => {
-    let attempts = 0;
-    let scoreSum = 0;
-    users.forEach(u => {
-      if (u.records[p.id]) {
-        attempts++;
-        scoreSum += (u.records[p.id].quizScore || 0);
-      }
-    });
-    const acc = attempts ? Math.round((scoreSum / (attempts * 2)) * 100) : 0;
-    return `
-      <tr>
-        <td>${p.zone}</td>
-        <td><strong>${p.name}</strong></td>
-        <td>${attempts} / ${totalUsers} 人</td>
-        <td>
-          <div class="bar-mini-wrap"><div class="bar-mini-fill" style="width:${acc}%"></div></div>
-          ${attempts ? acc + "%" : "尚無資料"}
-        </td>
-        <td style="color:var(--muted);">${p.focus}</td>
-      </tr>
-    `;
-  }).join("");
-
-  const detailSelect = document.getElementById("adminDetailUserSelect");
-  if (!db.users[inspectedAdminUserId]) inspectedAdminUserId = users[0].id;
-  detailSelect.innerHTML = users.map(u => `<option value="${u.id}" ${u.id === inspectedAdminUserId ? 'selected' : ''}>${u.name}（${Object.keys(u.records).length}/8）</option>`).join("");
-  renderSingleUserDetail(inspectedAdminUserId);
+  const select = document.getElementById("detailUserSelect");
+  if (!db.users[selectedDetailUserId]) selectedDetailUserId = users[0].id;
+  select.innerHTML = users.map(u => `<option value="${u.id}" ${u.id === selectedDetailUserId ? 'selected' : ''}>${u.label}（${Object.keys(u.records).length}/8）</option>`).join("");
+  renderDetailTable(selectedDetailUserId);
 }
 
-function inspectUserInAdmin(userId) {
-  inspectedAdminUserId = userId;
-  document.getElementById("adminDetailUserSelect").value = userId;
-  renderSingleUserDetail(userId);
-  document.getElementById("adminSingleDetailBody").scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function renderSingleUserDetail(userId) {
-  inspectedAdminUserId = userId;
+function renderDetailTable(userId) {
+  selectedDetailUserId = userId;
   const u = db.users[userId];
-  const tbody = document.getElementById("adminSingleDetailBody");
+  const tbody = document.getElementById("adminTableBody");
   tbody.innerHTML = PLANTS.map(p => {
     const r = u.records[p.id];
     if (!r) {
-      return `<tr><td>${p.zone}</td><td><strong>${p.name}</strong></td><td colspan="4" style="color:var(--muted);">該訪客尚未完成此植物現場實拍</td></tr>`;
+      return `<tr><td>${p.zone}</td><td><strong>${p.name}</strong></td><td colspan="4" style="color:var(--muted);">尚未完成現場實拍與測驗</td></tr>`;
     }
     return `
       <tr>
@@ -1334,76 +1161,30 @@ function renderSingleUserDetail(userId) {
   }).join("");
 }
 
-function exportAllUsersCSV() {
-  let csv = "\uFEFF匿名訪客編號,探索區域,植物名稱,學名,微觀察筆記,標籤,冷知識測驗得分,畢業總測驗狀態,採集時間\n";
+function exportCSV() {
+  let csv = "\uFEFF訪客編號,區域,植物名稱,學名,微觀察筆記,標籤,冷知識測驗得分,採集時間\n";
   Object.values(db.users).forEach(u => {
-    const gradStatus = u.finalPassed ? `通過(${u.finalScore}/5)` : "未通過/未考";
     PLANTS.forEach(p => {
       const r = u.records[p.id];
       if (r) {
-        csv += `"${u.name}","${p.zone}","${p.name}","${p.sci}","${r.note.replace(/"/g,'""')}","${r.tags}","${r.quizScore}/2","${gradStatus}","${r.timestamp}"\n`;
+        csv += `"${u.label}","${p.zone}","${p.name}","${p.sci}","${r.note.replace(/"/g,'""')}","${r.tags}","${r.quizScore}/2","${r.timestamp}"\n`;
       } else {
-        csv += `"${u.name}","${p.zone}","${p.name}","${p.sci}","未完成","","0/2","${gradStatus}",""\n`;
+        csv += `"${u.label}","${p.zone}","${p.name}","${p.sci}","未完成","","0/2",""\n`;
       }
     });
   });
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "淡江植物智慧圖鑑_全體匿名訪客後台總表.csv";
+  a.download = "淡江植物智慧圖鑑_全體使用紀錄.csv";
   a.click();
 }
 
-function importCSV(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(evt) {
-    const lines = evt.target.result.split(/\r?\n/).slice(1).filter(Boolean);
-    let importedUsers = new Set();
-    lines.forEach(line => {
-      const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
-      if (!cols || cols.length < 9) return;
-      const clean = cols.map(c => c.replace(/^"|"$/g, "").replace(/""/g, '"'));
-      const [uName, zone, pName, sci, note, tags, qScoreStr, gradStr, ts] = clean;
-      if (!uName || note === "未完成") return;
-
-      let targetUser = Object.values(db.users).find(u => u.name === uName);
-      if (!targetUser) {
-        const uid = "u_imp_" + Math.random().toString(36).slice(2, 8);
-        targetUser = { id: uid, name: uName, records: {}, finalPassed: false, finalScore: 0, lastActive: ts || "" };
-        db.users[uid] = targetUser;
-      }
-      importedUsers.add(uName);
-      const plant = PLANTS.find(p => p.name === pName);
-      if (plant) {
-        const qScore = parseInt(qScoreStr, 10) || 0;
-        targetUser.records[plant.id] = {
-          photo: makeSampleThumb(`${pName}（CSV匯入）`, "#4f6f52"),
-          note,
-          tags,
-          quizScore: qScore,
-          timestamp: ts
-        };
-        targetUser.lastActive = ts || targetUser.lastActive;
-      }
-      if (gradStr && gradStr.startsWith("通過")) {
-        targetUser.finalPassed = true;
-        const m = gradStr.match(/\((\d+)\/5\)/);
-        if (m) targetUser.finalScore = Number(m[1]);
-      }
-    });
-    saveDB();
-    alert(`已成功匯入並合併 ${importedUsers.size} 位訪客的實驗紀錄！`);
-  };
-  reader.readAsText(file, "UTF-8");
-}
-
-function resetDatabase() {
-  if (!confirm("確定要將後台資料庫恢復為預設狀態嗎？")) return;
-  db = getInitialDatabase();
-  inspectedAdminUserId = db.activeUserId;
-  saveDB();
+function resetAllData() {
+  if (!confirm("確定要清空所有實拍與測驗紀錄嗎？此動作無法復原。")) return;
+  db = getEmptyDB();
+  selectedDetailUserId = db.currentUserId;
+  saveState();
 }
 
 renderAll();
