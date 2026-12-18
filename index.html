@@ -1105,9 +1105,27 @@
     let pendingConfirmAction = null;
     let shuffledOptionsCache = {};
 
-    // 後台篩選狀態（完全由真實採集與作答數據即時統計，無任何假資料）
+    // 後台篩選狀態
     let adminZoneFilter = '全部';
     let adminSearchQuery = '';
+
+    // 【重要】請把下面引號裡的網址換成你部署好的 Google Apps Script 網頁應用程式網址
+    const GAS_API_URL = '貼上你的_WEB_APP_URL_到這裡';
+
+    // 雲端後台快取狀態
+    let cloudAnalyticsData = null;
+    let isLoadingCloudAdmin = false;
+
+    // 靜默上傳紀錄到 Google 試算表
+    function sendToGoogleSheet(payload) {
+      if (!GAS_API_URL || GAS_API_URL.includes('貼上你的')) return;
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        mode: 'no-cors', // 避免 Google Apps Script CORS 阻擋
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.warn('雲端同步失敗:', err));
+    }
 
     function getShuffledOptionOrder(questionKey, optionCount) {
       if (!shuffledOptionsCache[questionKey] || shuffledOptionsCache[questionKey].length !== optionCount) {
@@ -1809,6 +1827,18 @@
       };
 
       saveState();
+
+      // 同步上傳實拍文字紀錄到 Google 試算表（不含 Base64 圖片避免超過試算表字數上限）
+      sendToGoogleSheet({
+        type: 'record',
+        plantId: plant.id,
+        plantName: plant.name,
+        zone: plant.zone,
+        date: dateStr,
+        tags: [...selectedRecordTags],
+        note: noteText
+      });
+
       evaluateBadges(true);
       pendingPhotoBase64 = '';
       selectedDetailPlantId = plant.id;
@@ -1937,6 +1967,15 @@
         appState.quizScore += 1;
       }
       saveState();
+
+      // 同步上傳問答紀錄到 Google 試算表
+      sendToGoogleSheet({
+        type: 'quiz',
+        plantId: q.plantId,
+        questionId: q.id,
+        isCorrect: optionIndex === q.correctIndex
+      });
+
       evaluateBadges(true);
       renderPostRecordQuizContent();
     }
@@ -2476,6 +2515,15 @@
       }
 
       saveState();
+
+      // 同步上傳問答紀錄到 Google 試算表
+      sendToGoogleSheet({
+        type: 'quiz',
+        plantId: question.plantId,
+        questionId: question.id,
+        isCorrect: optionIndex === question.correctIndex
+      });
+
       evaluateBadges(true);
       renderQuizPage(document.getElementById('main-content'));
     }
@@ -2614,56 +2662,85 @@
     }
 
     /**
-     * 17. 頁面 7：後台數據管理中心（純真實使用者操作數據，零假資料）
+     * 17. 頁面 7：後台數據管理中心（讀取 Google 試算表全體使用者總統計）
      */
+    async function fetchCloudAnalytics(container) {
+      if (!GAS_API_URL || GAS_API_URL.includes('貼上你的')) {
+        showToast('尚未設定 Google Apps Script 網址，目前僅顯示本機資料', 'fa-triangle-exclamation', 'text-amber-400');
+        return;
+      }
+      isLoadingCloudAdmin = true;
+      renderAdminPage(container, true);
+      try {
+        const res = await fetch(GAS_API_URL);
+        const json = await res.json();
+        if (json.status === 'ok') {
+          cloudAnalyticsData = json;
+          showToast(`已同步雲端資料（共 ${json.records.length} 筆實拍紀錄）`, 'fa-cloud-arrow-down', 'text-emerald-400');
+        }
+      } catch (err) {
+        console.error('讀取雲端試算表失敗:', err);
+        showToast('讀取雲端試算表失敗，請檢查部署權限是否設為「所有人」', 'fa-circle-xmark', 'text-rose-400');
+      } finally {
+        isLoadingCloudAdmin = false;
+        renderAdminPage(container, true);
+      }
+    }
+
     function buildRealAnalyticsSnapshot() {
-      const collectedEntries = Object.entries(appState.collected || {});
-      const totalCaptures = collectedEntries.length;
+      // 優先使用雲端試算表的全體資料；若尚未載入則退回本機資料
+      const isCloud = Boolean(cloudAnalyticsData);
+      const records = isCloud
+        ? cloudAnalyticsData.records.map(r => ({
+            ...r,
+            photo: '' // 雲端只存文字欄位
+          }))
+        : Object.entries(appState.collected || {}).map(([plantId, rec]) => {
+            const plantObj = plantsData.find(p => p.id === plantId);
+            return {
+              plantId,
+              plantName: plantObj ? plantObj.name : plantId,
+              zone: rec.zone || (plantObj ? plantObj.zone : ''),
+              date: rec.date || '-',
+              note: rec.note || '',
+              tags: Array.isArray(rec.tags) ? rec.tags : [],
+              photo: rec.photo || ''
+            };
+          });
 
-      const records = collectedEntries.map(([plantId, rec]) => {
-        const plantObj = plantsData.find(p => p.id === plantId);
-        return {
-          plantId,
-          plantName: plantObj ? plantObj.name : plantId,
-          zone: rec.zone || (plantObj ? plantObj.zone : ''),
-          date: rec.date || '-',
-          note: rec.note || '',
-          tags: Array.isArray(rec.tags) ? rec.tags : [],
-          photo: rec.photo || ''
-        };
-      });
+      const quizzes = isCloud
+        ? cloudAnalyticsData.quizzes
+        : Object.keys(appState.quizAnswers || {}).map(qId => {
+            const qObj = quizData.find(item => item.id === qId);
+            return {
+              plantId: qObj ? qObj.plantId : '',
+              questionId: qId,
+              isCorrect: qObj ? appState.quizAnswers[qId] === qObj.correctIndex : false
+            };
+          });
 
-      const answeredIds = Object.keys(appState.quizAnswers || {});
-      const totalQuizAttempts = answeredIds.length;
-      const totalQuizCorrect = answeredIds.filter(qId => {
-        const qObj = quizData.find(item => item.id === qId);
-        return qObj && appState.quizAnswers[qId] === qObj.correctIndex;
-      }).length;
+      const totalCaptures = records.length;
+      const totalQuizAttempts = quizzes.length;
+      const totalQuizCorrect = quizzes.filter(q => q.isCorrect).length;
       const avgQuizRate = totalQuizAttempts > 0 ? Math.round((totalQuizCorrect / totalQuizAttempts) * 100) : 0;
 
       const plantStats = plantsData.map(plant => {
-        const isCaptured = Boolean(appState.collected[plant.id]);
-        const rec = appState.collected[plant.id];
-        const plantQuestions = quizData.filter(q => q.plantId === plant.id);
-        let qAttempts = 0;
-        let qCorrect = 0;
-        plantQuestions.forEach(q => {
-          if (typeof appState.quizAnswers[q.id] === 'number') {
-            qAttempts += 1;
-            if (appState.quizAnswers[q.id] === q.correctIndex) qCorrect += 1;
-          }
-        });
+        const pRecords = records.filter(r => r.plantId === plant.id);
+        const pQuizzes = quizzes.filter(q => q.plantId === plant.id);
+        const qAttempts = pQuizzes.length;
+        const qCorrect = pQuizzes.filter(q => q.isCorrect).length;
         const accuracyRate = qAttempts > 0 ? Math.round((qCorrect / qAttempts) * 100) : null;
-        const noteLen = isCaptured && rec.note ? rec.note.length : 0;
+        const totalNoteLen = pRecords.reduce((sum, r) => sum + (r.note ? r.note.length : 0), 0);
+        const avgNoteLen = pRecords.length > 0 ? Math.round(totalNoteLen / pRecords.length) : 0;
 
         return {
           ...plant,
-          count: isCaptured ? 1 : 0,
+          count: pRecords.length,
           accuracyRate,
           qAttempts,
           qCorrect,
-          avgNoteLen: noteLen,
-          date: isCaptured ? rec.date : '-'
+          avgNoteLen,
+          date: pRecords.length > 0 ? pRecords[pRecords.length - 1].date : '-'
         };
       });
 
@@ -2672,17 +2749,12 @@
         const zonePlants = plantsData.filter(p => p.zone === zName);
         const count = records.filter(r => r.zone === zName).length;
         const percent = totalCaptures > 0 ? Math.round((count / totalCaptures) * 100) : 0;
-        return {
-          name: zName,
-          count,
-          maxPossible: zonePlants.length,
-          percent
-        };
+        return { name: zName, count, maxPossible: zonePlants.length, percent };
       });
 
       const tagCountsMap = {};
       records.forEach(r => {
-        r.tags.forEach(t => {
+        (r.tags || []).forEach(t => {
           tagCountsMap[t] = (tagCountsMap[t] || 0) + 1;
         });
       });
@@ -2690,12 +2762,9 @@
         .map(([tag, count]) => ({ tag, count }))
         .sort((a, b) => b.count - a.count);
 
-      const finalExamAnsweredCount = Object.keys(appState.finalExamAnswers || {}).length;
-      const finalExamCorrectCount = finalExamQuestions.filter(
-        q => appState.finalExamAnswers[q.id] === q.correctIndex
-      ).length;
-
       return {
+        isCloud,
+        updatedAt: isCloud ? cloudAnalyticsData.updatedAt : '本機即時',
         records,
         totalCaptures,
         totalQuizAttempts,
@@ -2704,13 +2773,16 @@
         plantStats,
         zoneStats,
         tagRanking,
-        unlockedBadgeCount: appState.unlockedBadges.length,
-        finalExamAnsweredCount,
-        finalExamCorrectCount
+        unlockedBadgeCount: appState.unlockedBadges.length
       };
     }
 
-    function renderAdminPage(container) {
+    function renderAdminPage(container, skipAutoFetch = false) {
+      if (!skipAutoFetch && !cloudAnalyticsData && !isLoadingCloudAdmin && GAS_API_URL && !GAS_API_URL.includes('貼上你的')) {
+        fetchCloudAnalytics(container);
+        return;
+      }
+
       evaluateBadges(false);
       const data = buildRealAnalyticsSnapshot();
 
@@ -2720,7 +2792,7 @@
         const matchKw = !kw ||
           rec.plantName.toLowerCase().includes(kw) ||
           rec.note.toLowerCase().includes(kw) ||
-          rec.tags.some(t => t.toLowerCase().includes(kw));
+          (rec.tags || []).some(t => t.toLowerCase().includes(kw));
         return matchZone && matchKw;
       });
 
@@ -2730,15 +2802,21 @@
           <section class="bg-ink text-white rounded-2xl p-4 md:p-5 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[10px] font-bold tracking-wider">REAL-TIME DATA</span>
-                <span class="text-[11px] text-white/70">僅統計真實操作產生之紀錄</span>
+                <span class="px-2 py-0.5 rounded-md ${data.isCloud ? 'bg-emerald-500/25 text-emerald-300' : 'bg-amber-400/20 text-amber-300'} text-[10px] font-bold tracking-wider">
+                  ${data.isCloud ? 'CLOUD SYNCED' : 'LOCAL MODE'}
+                </span>
+                <span class="text-[11px] text-white/70">最後更新：${data.updatedAt}</span>
               </div>
               <h2 class="text-base md:text-xl font-bold mt-1 flex items-center gap-2">
                 <i class="fa-solid fa-chart-pie text-amber-300"></i>
-                <span>淡江植物智慧圖鑑・後台數據管理中心</span>
+                <span>淡江植物智慧圖鑑・全體後台數據中心</span>
               </h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button onclick="fetchCloudAnalytics(document.getElementById('main-content'))" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition">
+                <i class="fa-solid ${isLoadingCloudAdmin ? 'fa-spinner fa-spin' : 'fa-rotate'}"></i>
+                <span>${isLoadingCloudAdmin ? '讀取中...' : '重新整理雲端'}</span>
+              </button>
               <button onclick="exportAdminCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition">
                 <i class="fa-solid fa-file-csv"></i>
                 <span>匯出 CSV</span>
@@ -2753,63 +2831,62 @@
             </div>
           </section>
 
-          <!-- 4 大核心真實數據 KPI 卡片 -->
+          <!-- 核心 KPI 卡片 -->
           <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-muted text-xs mb-1">
-                <span>真實實拍紀錄數</span>
+                <span>累計實拍紀錄總數</span>
                 <i class="fa-solid fa-camera text-morandi"></i>
               </div>
-              <div class="text-xl md:text-2xl font-bold text-ink">${data.totalCaptures} <span class="text-xs font-normal text-muted">/ ${plantsData.length} 種</span></div>
-              <div class="text-[10px] text-morandi-dark mt-1">完成度 ${Math.round((data.totalCaptures / plantsData.length) * 100)}%</div>
+              <div class="text-xl md:text-2xl font-bold text-ink">${data.totalCaptures} <span class="text-xs font-normal text-muted">筆</span></div>
+              <div class="text-[10px] text-morandi-dark mt-1">${data.isCloud ? '跨裝置全體累計' : '僅本機紀錄'}</div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-muted text-xs mb-1">
-                <span>已解鎖植物徽章</span>
-                <i class="fa-solid fa-award text-amber-500"></i>
+                <span>累計問答作答次數</span>
+                <i class="fa-solid fa-list-check text-amber-500"></i>
               </div>
-              <div class="text-xl md:text-2xl font-bold text-ink">${data.unlockedBadgeCount} <span class="text-xs font-normal text-muted">/ ${badgesData.length} 枚</span></div>
-              <div class="text-[10px] text-amber-700 mt-1">一花一徽章即時認證</div>
+              <div class="text-xl md:text-2xl font-bold text-ink">${data.totalQuizAttempts} <span class="text-xs font-normal text-muted">題次</span></div>
+              <div class="text-[10px] text-amber-700 mt-1">答對 ${data.totalQuizCorrect} 題次</div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-muted text-xs mb-1">
-                <span>生活問答答對率</span>
+                <span>整體問答答對率</span>
                 <i class="fa-solid fa-circle-check text-emerald-600"></i>
               </div>
               <div class="text-xl md:text-2xl font-bold text-ink">${data.totalQuizAttempts > 0 ? data.avgQuizRate + '%' : '尚無作答'}</div>
-              <div class="text-[10px] text-emerald-700 mt-1">答對 ${data.totalQuizCorrect} / 已作答 ${data.totalQuizAttempts} 題</div>
+              <div class="text-[10px] text-emerald-700 mt-1">全體平均表現</div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
               <div class="flex items-center justify-between text-muted text-xs mb-1">
-                <span>終極綜合總測驗</span>
-                <i class="fa-solid fa-crown text-rose-500"></i>
+                <span>資料來源狀態</span>
+                <i class="fa-solid fa-database text-rose-500"></i>
               </div>
-              <div class="text-lg md:text-xl font-bold text-ink mt-0.5">${appState.finalExamCompleted ? '已完成制霸' : data.finalExamAnsweredCount > 0 ? `作答中 (${data.finalExamAnsweredCount}/5)` : '尚未開啟'}</div>
-              <div class="text-[10px] text-muted mt-1">${appState.finalExamCompleted ? `總測驗答對 ${data.finalExamCorrectCount} / 5 題` : '集滿 8 種植物後解鎖'}</div>
+              <div class="text-base md:text-lg font-bold text-ink mt-1">${data.isCloud ? 'Google 試算表' : '本機瀏覽器'}</div>
+              <div class="text-[10px] text-muted mt-1">${data.isCloud ? '已成功連線' : '請填入 GAS 網址'}</div>
             </div>
           </section>
 
-          <!-- 兩大微氣候區域進度 + 熱門生活標籤分佈 -->
+          <!-- 兩大區域比例 + 熱門標籤 -->
           <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs space-y-3">
               <h3 class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
-                <i class="fa-solid fa-map-location-dot text-morandi"></i>兩大微氣候區域真實採集進度
+                <i class="fa-solid fa-map-location-dot text-morandi"></i>兩大微氣候區域採集佔比
               </h3>
               <div class="space-y-3">
                 ${data.zoneStats.map((z, idx) => {
                   const barColors = ['bg-amber-500', 'bg-sky-500'];
-                  const zoneFillPct = Math.round((z.count / z.maxPossible) * 100);
                   return `
                     <div>
                       <div class="flex items-center justify-between text-xs mb-1">
                         <span class="font-semibold text-ink">${z.name}</span>
-                        <span class="text-muted">${z.count} / ${z.maxPossible} 種（${zoneFillPct}%）</span>
+                        <span class="text-muted">${z.count} 筆（佔 ${z.percent}%）</span>
                       </div>
                       <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
-                        <div class="h-full ${barColors[idx % barColors.length]} rounded-full transition-all duration-500" style="width: ${zoneFillPct}%"></div>
+                        <div class="h-full ${barColors[idx % barColors.length]} rounded-full transition-all duration-500" style="width: ${z.percent}%"></div>
                       </div>
                     </div>
                   `;
@@ -2819,7 +2896,7 @@
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs space-y-3">
               <h3 class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
-                <i class="fa-solid fa-tags text-softpink-dark"></i>真實勾選生活標籤統計
+                <i class="fa-solid fa-tags text-softpink-dark"></i>熱門勾選生活標籤排行
               </h3>
               ${data.tagRanking.length > 0 ? `
                 <div class="space-y-2">
@@ -2838,46 +2915,37 @@
                 </div>
               ` : `
                 <div class="bg-cream/80 rounded-xl p-4 text-center text-xs text-muted">
-                  目前尚無標籤紀錄，完成植物拍攝並勾選標籤後將即時統計於此。
+                  目前尚無標籤紀錄。
                 </div>
               `}
             </div>
           </section>
 
-          <!-- 8 種植物收集與學習表現明細表 -->
+          <!-- 8 種植物收集次數與問答明細表 -->
           <section class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
-                <i class="fa-solid fa-table-list text-morandi"></i>全校 8 種代表植物收集與問答明細表
-              </h3>
-              <span class="text-[11px] text-muted">即時同步本機紀錄</span>
-            </div>
-
+            <h3 class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
+              <i class="fa-solid fa-table-list text-morandi"></i>全校 8 種代表植物累計採集與問答明細表
+            </h3>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-[#E5E0D8] text-muted bg-cream/60">
                     <th class="py-2.5 px-3 rounded-tl-xl font-bold">植物名稱</th>
                     <th class="py-2.5 px-3 font-bold">所屬微氣候區</th>
-                    <th class="py-2.5 px-3 font-bold text-center">收集狀態</th>
+                    <th class="py-2.5 px-3 font-bold text-center">累計被拍次數</th>
                     <th class="py-2.5 px-3 font-bold text-center">問答答對率</th>
-                    <th class="py-2.5 px-3 rounded-tr-xl font-bold text-right">筆記字數</th>
+                    <th class="py-2.5 px-3 rounded-tr-xl font-bold text-right">平均筆記字數</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#F0ECE3]">
                   ${data.plantStats.map(p => `
                     <tr class="hover:bg-cream/40 transition">
-                      <td class="py-2.5 px-3 font-bold text-ink">
-                        <div class="flex items-center gap-2">
-                          <span>${p.name}</span>
-                          ${p.isToxic ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">有毒</span>' : ''}
-                        </div>
-                      </td>
+                      <td class="py-2.5 px-3 font-bold text-ink">${p.name}</td>
                       <td class="py-2.5 px-3 text-muted">${p.zone}</td>
                       <td class="py-2.5 px-3 text-center">
-                        ${p.count > 0
-                          ? `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">已收集 (${p.date})</span>`
-                          : `<span class="inline-block px-2 py-0.5 rounded-full bg-cream text-muted text-[10px]">未收集</span>`}
+                        <span class="inline-block px-2 py-0.5 rounded-full ${p.count > 0 ? 'bg-emerald-100 text-emerald-800 font-bold' : 'bg-cream text-muted'} text-[10px]">
+                          ${p.count} 筆
+                        </span>
                       </td>
                       <td class="py-2.5 px-3 text-center">
                         ${p.accuracyRate !== null ? `
@@ -2894,71 +2962,57 @@
             </div>
           </section>
 
-          <!-- 真實觀察筆記與實拍照紀錄列表 -->
+          <!-- 所有同學的觀察筆記列表 -->
           <section class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h3 class="text-xs md:text-sm font-bold text-ink flex items-center gap-1.5">
-                <i class="fa-solid fa-clipboard-check text-morandi"></i>實地微觀察筆記與照片紀錄（共 ${filteredRecords.length} 筆）
+                <i class="fa-solid fa-clipboard-check text-morandi"></i>全部觀察筆記明細（共 ${filteredRecords.length} 筆）
               </h3>
               <div class="flex flex-wrap items-center gap-2">
-                <select onchange="adminZoneFilter = this.value; renderAdminPage(document.getElementById('main-content'))" class="text-xs bg-cream border border-[#E5E0D8] rounded-xl px-2.5 py-1.5 text-ink focus:outline-none">
+                <select onchange="adminZoneFilter = this.value; renderAdminPage(document.getElementById('main-content'), true)" class="text-xs bg-cream border border-[#E5E0D8] rounded-xl px-2.5 py-1.5 text-ink">
                   <option value="全部" ${adminZoneFilter === '全部' ? 'selected' : ''}>全部微氣候區</option>
                   <option value="宮燈大道" ${adminZoneFilter === '宮燈大道' ? 'selected' : ''}>宮燈大道</option>
                   <option value="書卷廣場與商管周邊" ${adminZoneFilter === '書卷廣場與商管周邊' ? 'selected' : ''}>書卷廣場與商管周邊</option>
                 </select>
-                <input type="text" value="${adminSearchQuery}" oninput="adminSearchQuery = this.value; renderAdminPage(document.getElementById('main-content'))" placeholder="搜尋植物、標籤或筆記..." class="text-xs bg-cream border border-[#E5E0D8] rounded-xl px-3 py-1.5 text-ink focus:outline-none focus:border-morandi w-44" />
+                <input type="text" value="${adminSearchQuery}" oninput="adminSearchQuery = this.value; renderAdminPage(document.getElementById('main-content'), true)" placeholder="搜尋植物、標籤或筆記..." class="text-xs bg-cream border border-[#E5E0D8] rounded-xl px-3 py-1.5 text-ink w-44" />
               </div>
             </div>
 
             ${filteredRecords.length === 0 ? `
-              <div class="bg-cream/70 rounded-2xl p-8 text-center space-y-2 border border-dashed border-[#D5CEC2]">
-                <div class="w-11 h-11 rounded-full bg-white text-morandi mx-auto flex items-center justify-center shadow-2xs">
-                  <i class="fa-solid fa-database"></i>
-                </div>
-                <p class="text-xs font-bold text-ink">${data.totalCaptures === 0 ? '目前後台尚無任何實拍紀錄（0 筆）' : '沒有符合篩選條件的觀察紀錄'}</p>
-                <p class="text-[11px] text-muted">${data.totalCaptures === 0 ? '請前往「相機辨識」實地拍攝並儲存植物，後台將立即同步顯示真實數據！' : '請嘗試切換微氣候區域或清除搜尋關鍵字。'}</p>
+              <div class="bg-cream/70 rounded-2xl p-8 text-center text-xs text-muted border border-dashed border-[#D5CEC2]">
+                目前沒有符合條件的觀察紀錄。
               </div>
             ` : `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${filteredRecords.map(rec => `
-                  <div class="bg-cream/60 rounded-2xl p-3.5 border border-[#EAE5DC] flex gap-3 items-start">
-                    <img src="${rec.photo}" alt="${rec.plantName}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-white shadow-2xs bg-ink" />
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between gap-1">
-                        <span class="text-xs font-bold text-ink truncate">${rec.plantName}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold shrink-0">實拍已存檔</span>
-                      </div>
-                      <div class="text-[10px] text-muted mt-0.5">${rec.zone} · ${rec.date}</div>
-                      <p class="text-xs text-ink mt-1.5 leading-relaxed bg-white p-2 rounded-xl border border-[#EAE5DC]">${rec.note}</p>
-                      <div class="flex flex-wrap gap-1 mt-1.5">
-                        ${rec.tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-morandi-light text-morandi-dark font-semibold">${t}</span>`).join('')}
-                      </div>
+                ${filteredRecords.slice().reverse().map(rec => `
+                  <div class="bg-cream/60 rounded-2xl p-3.5 border border-[#EAE5DC] space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-ink">${rec.plantName}</span>
+                      <span class="text-[10px] text-muted">${rec.zone} · ${rec.date}</span>
+                    </div>
+                    <p class="text-xs text-ink leading-relaxed bg-white p-2.5 rounded-xl border border-[#EAE5DC]">${rec.note}</p>
+                    <div class="flex flex-wrap gap-1">
+                      ${(rec.tags || []).map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-morandi-light text-morandi-dark font-semibold">${t}</span>`).join('')}
                     </div>
                   </div>
                 `).join('')}
               </div>
             `}
           </section>
-
-          <div class="text-center pt-1 pb-2">
-            <button onclick="openConfirmModal()" class="text-xs text-rose-600 hover:underline font-semibold py-1.5 px-3">
-              <i class="fa-solid fa-trash-can mr-1"></i>清空所有真實測試數據並恢復初始空狀態
-            </button>
-          </div>
         </div>
       `;
     }
 
     function exportAdminCSV() {
       const data = buildRealAnalyticsSnapshot();
-      const headers = ['紀錄類型', '植物名稱', '微氣候區域', '拍攝日期', '生活標籤', '觀察筆記內容'];
+      const headers = ['資料來源', '植物名稱', '微氣候區域', '拍攝日期', '生活標籤', '觀察筆記內容'];
       const rows = data.records.map(r => [
-        '真實實拍紀錄',
+        data.isCloud ? '雲端試算表全體紀錄' : '本機實拍紀錄',
         r.plantName,
         r.zone,
         r.date,
-        r.tags.join(' '),
-        r.note.replace(/\r?\n/g, ' ')
+        (r.tags || []).join(' '),
+        (r.note || '').replace(/\r?\n/g, ' ')
       ]);
 
       const csvContent = '\uFEFF' + [headers, ...rows]
@@ -2976,22 +3030,20 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`已成功匯出 CSV 報表（共 ${rows.length} 筆真實紀錄）！`, 'fa-file-csv', 'text-emerald-400');
+      showToast(`已成功匯出 CSV 報表（共 ${rows.length} 筆紀錄）！`, 'fa-file-csv', 'text-emerald-400');
     }
 
     function exportAdminJSON() {
       const data = buildRealAnalyticsSnapshot();
       const exportPayload = {
         exportedAt: new Date().toISOString(),
+        source: data.isCloud ? 'Google Sheets Cloud' : 'LocalStorage',
         summary: {
           totalCaptures: data.totalCaptures,
           totalPlants: plantsData.length,
-          unlockedBadgeCount: data.unlockedBadgeCount,
-          totalBadges: badgesData.length,
           totalQuizAttempts: data.totalQuizAttempts,
           totalQuizCorrect: data.totalQuizCorrect,
-          avgQuizRate: data.avgQuizRate,
-          finalExamCompleted: appState.finalExamCompleted
+          avgQuizRate: data.avgQuizRate
         },
         plantStats: data.plantStats.map(({ referenceImg, ...rest }) => rest),
         records: data.records.map(({ photo, ...rest }) => ({
