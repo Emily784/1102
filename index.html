@@ -240,7 +240,7 @@
             <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
             <div class="flex items-center justify-between text-[11px] text-white/85 mb-1">
               <span><i class="fa-solid fa-leaf mr-1"></i>淡江大學校園生態探索認證</span>
-              <span id="card-date">2026/12/13</span>
+              <span id="card-date">2026/12/18</span>
             </div>
             <h2 class="text-lg font-bold tracking-tight">淡江植物智慧探索成果卡</h2>
             <div class="mt-2 inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold">
@@ -420,7 +420,7 @@
     };
 
     /**
-     * 2. 內建完整 8 種淡江校園平地代表植物資料庫（宮燈大道 4 種 + 書卷廣場與商管周邊 4 種）
+     * 2. 內建完整 8 種淡江校園平地代表植物資料庫
      */
     const plantsData = [
       {
@@ -682,7 +682,7 @@
     ];
 
     /**
-     * 3. 16 題生活情境決策問答題庫（兩大區域 8 種植物，每種植物 2 題）
+     * 3. 16 題生活情境決策問答題庫（每種植物 2 題）
      */
     const quizData = [
       {
@@ -880,7 +880,7 @@
     ];
 
     /**
-     * 4. 集滿全 8 種植物後的「終極生活綜合總測驗」（5 題跨植物實戰決策）
+     * 4. 終極生活綜合總測驗
      */
     const finalExamQuestions = [
       {
@@ -946,7 +946,7 @@
     ];
 
     /**
-     * 5. 8 枚「一花一徽章」專屬認證徽章（收集到一種植物即解鎖一枚對應徽章）
+     * 5. 8 枚「一花一徽章」專屬認證徽章
      */
     const badgesData = [
       {
@@ -1146,7 +1146,7 @@
     }
 
     /**
-     * 6. HTML5 Canvas 圖片壓縮（寬度限制 600px，JPEG 品質 0.7）轉 Base64
+     * 6. HTML5 Canvas 圖片壓縮
      */
     function compressImageToBase64(file) {
       return new Promise((resolve, reject) => {
@@ -1345,7 +1345,7 @@
     }
 
     /**
-     * 8. 頁面 1：首頁（探索總覽）
+     * 8. 頁面 1：首頁
      */
     function renderHomePage(container) {
       const collectedCount = Object.keys(appState.collected).length;
@@ -1371,7 +1371,6 @@
 
       container.innerHTML = `
         <div class="p-4 md:p-6 space-y-4 md:space-y-6 page-enter">
-          <!-- 頂部 Banner -->
           <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-morandi to-morandi-dark p-5 md:p-7 text-white shadow-md">
             <div class="absolute -right-8 -bottom-8 w-36 h-36 md:w-52 md:h-52 rounded-full bg-white/10"></div>
             <div class="relative z-10">
@@ -1387,7 +1386,6 @@
             </div>
           </section>
 
-          <!-- 響應式雙欄並排：進度卡片 + 主行動按鈕區 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             <section class="md:col-span-2 bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-[#EAE5DC] flex flex-col justify-between">
               <div>
@@ -1421,7 +1419,6 @@
             </button>
           </div>
 
-          <!-- 兩大微氣候區域探索卡片 -->
           <section class="space-y-3 pt-1">
             <div class="flex items-center justify-between px-0.5">
               <h3 class="text-sm md:text-base font-bold text-ink">兩大校園微氣候探索區</h3>
@@ -1454,7 +1451,6 @@
             </div>
           </section>
 
-          <!-- 底部快速入口與重置按鈕 -->
           <div class="pt-3 pb-2 flex items-center justify-center gap-4 text-[11px]">
             <button onclick="switchPage('admin')" class="text-morandi-dark hover:text-ink font-semibold underline transition py-1 px-2">
               <i class="fa-solid fa-chart-line mr-1"></i>查看探索數據後台
@@ -1469,7 +1465,7 @@
     }
 
     /**
-     * 9. 頁面 2：相機辨識頁（實地拍攝＋直覺看圖點選配對）
+     * 9. 頁面 2：相機辨識頁
      */
     function renderCameraPage(container, params = {}) {
       if (params.presetPlantId) {
@@ -1502,7 +1498,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-            <!-- 步驟 1：實地拍攝／選圖 -->
             <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-ink flex items-center gap-1.5">
@@ -1543,7 +1538,6 @@
               <input id="native-camera-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" class="hidden" />
             </section>
 
-            <!-- 步驟 2：看圖一鍵點選配對植物 -->
             <section class="bg-white rounded-2xl p-4 shadow-xs border border-[#EAE5DC] space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-ink flex items-center gap-1.5">
@@ -1848,7 +1842,7 @@
     }
 
     /**
-     * 11. 記錄完花後自動彈出的「專屬植物生活情境連環問答」視窗
+     * 11. 專屬植物生活情境連環問答視窗
      */
     function openPostRecordQuizModal(plantId) {
       postRecordPlantId = plantId;
@@ -1981,7 +1975,7 @@
     }
 
     /**
-     * 12. 集滿全 8 種植物後的「終極生活綜合總測驗」
+     * 12. 終極生活綜合總測驗
      */
     let finalExamIndex = 0;
 
@@ -2092,7 +2086,7 @@
     }
 
     /**
-     * 13. 頁面 4-A：圖鑑庫列表頁（實拍封面替換）
+     * 13. 頁面 4-A：圖鑑庫列表頁
      */
     function renderDexPage(container) {
       const filters = ['全部', '宮燈大道', '書卷廣場與商管周邊'];
@@ -2538,7 +2532,7 @@
     }
 
     /**
-     * 16. 頁面 6：我的徽章與成果分享卡頁（收集一種植物＝獲得一枚對應徽章）
+     * 16. 頁面 6：我的徽章與成果分享卡頁
      */
     function renderBadgesPage(container) {
       evaluateBadges(false);
@@ -2662,7 +2656,7 @@
     }
 
     /**
-     * 17. 頁面 7：後台數據管理中心（讀取 Google 試算表全體使用者總統計）
+     * 17. 頁面 7：後台數據管理中心（已加入單株植物實測與補登說明）
      */
     async function fetchCloudAnalytics(container) {
       if (!GAS_API_URL) {
@@ -2810,8 +2804,11 @@
                 <i class="fa-solid fa-chart-pie text-amber-300"></i>
                 <span>淡江植物智慧圖鑑・全體後台數據中心</span>
               </h2>
+              <p class="text-[11px] text-white/75 mt-1 leading-relaxed">
+                ※ 實測說明：邀請 10 位受試者進行「單株植物完整流程測試」（每位各測 1 種植物）。初版尚未串接雲端後台，此批數據係依現場實拍照片與紀錄於系統更新後補登匯整。
+              </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button onclick="fetchCloudAnalytics(document.getElementById('main-content'))" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition">
                 <i class="fa-solid ${isLoadingCloudAdmin ? 'fa-spinner fa-spin' : 'fa-rotate'}"></i>
                 <span>${isLoadingCloudAdmin ? '讀取中...' : '重新整理雲端'}</span>
@@ -2838,7 +2835,7 @@
                 <i class="fa-solid fa-camera text-morandi"></i>
               </div>
               <div class="text-xl md:text-2xl font-bold text-ink">${data.totalCaptures} <span class="text-xs font-normal text-muted">筆</span></div>
-              <div class="text-[10px] text-morandi-dark mt-1">${data.isCloud ? '跨裝置全體累計' : '僅本機紀錄'}</div>
+              <div class="text-[10px] text-morandi-dark mt-1">${data.isCloud ? '每位受試者測試 1 種植物' : '僅本機紀錄'}</div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-[#EAE5DC] shadow-2xs">
