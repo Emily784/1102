@@ -1109,8 +1109,8 @@
     let adminZoneFilter = '全部';
     let adminSearchQuery = '';
 
-    // 【重要】請把下面引號裡的網址換成你部署好的 Google Apps Script 網頁應用程式網址
-    const GAS_API_URL = '貼上你的_WEB_APP_URL_到這裡';
+    // Google Apps Script 網頁應用程式網址（已填入你的部署 ID）
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyUVAl-BVnqfcxVrJ5ghLqg8jw_oQrRwHu_UC7cQu-ByGqIPFEftNj5VMdXgpIHX-wX/exec';
 
     // 雲端後台快取狀態
     let cloudAnalyticsData = null;
@@ -1118,7 +1118,7 @@
 
     // 靜默上傳紀錄到 Google 試算表
     function sendToGoogleSheet(payload) {
-      if (!GAS_API_URL || GAS_API_URL.includes('貼上你的')) return;
+      if (!GAS_API_URL) return;
       fetch(GAS_API_URL, {
         method: 'POST',
         mode: 'no-cors', // 避免 Google Apps Script CORS 阻擋
@@ -2665,7 +2665,7 @@
      * 17. 頁面 7：後台數據管理中心（讀取 Google 試算表全體使用者總統計）
      */
     async function fetchCloudAnalytics(container) {
-      if (!GAS_API_URL || GAS_API_URL.includes('貼上你的')) {
+      if (!GAS_API_URL) {
         showToast('尚未設定 Google Apps Script 網址，目前僅顯示本機資料', 'fa-triangle-exclamation', 'text-amber-400');
         return;
       }
@@ -2778,7 +2778,7 @@
     }
 
     function renderAdminPage(container, skipAutoFetch = false) {
-      if (!skipAutoFetch && !cloudAnalyticsData && !isLoadingCloudAdmin && GAS_API_URL && !GAS_API_URL.includes('貼上你的')) {
+      if (!skipAutoFetch && !cloudAnalyticsData && !isLoadingCloudAdmin && GAS_API_URL) {
         fetchCloudAnalytics(container);
         return;
       }
@@ -2866,7 +2866,7 @@
                 <i class="fa-solid fa-database text-rose-500"></i>
               </div>
               <div class="text-base md:text-lg font-bold text-ink mt-1">${data.isCloud ? 'Google 試算表' : '本機瀏覽器'}</div>
-              <div class="text-[10px] text-muted mt-1">${data.isCloud ? '已成功連線' : '請填入 GAS 網址'}</div>
+              <div class="text-[10px] text-muted mt-1">${data.isCloud ? '已成功連線' : '請檢查網路連線'}</div>
             </div>
           </section>
 
